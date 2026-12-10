@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (toggle in header). Default: dark (matches locked design). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-950: #060a1a;
+  --color-navy-900: #0a1128;
+  --color-navy-850: #0d1530;
+  --color-navy-800: #111c3f;
+  --color-navy-700: #1a2547;
+  --color-navy-600: #24315e;
+  --color-gold-300: #f0c75e;
+  --color-gold-400: #e3b341;
+  --color-gold-500: #d9a441;
+  --color-gold-600: #b8892e;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a1128;
+}
+
+.dark {
+  --background: #0a1128;
+  --foreground: #f4f6fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Subtle grid pattern for the dark hero (Calk24-style, no photo asset needed). */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(227, 179, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(227, 179, 65, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* German number inputs: keep spinners off for a clean calculator look. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
