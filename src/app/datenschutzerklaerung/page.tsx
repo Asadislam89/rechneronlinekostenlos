@@ -91,10 +91,8 @@ export default function Page() {
             möglichst zuverlässigen Darstellung unserer Website.
           </p>
           <p className="mt-2">
-            <em>
-              Hinweis: Der Hosting-Anbieter wird vor dem Live-Start hier namentlich
-              ergänzt.
-            </em>
+            Unser Hosting-Anbieter ist die Vercel Inc., 440 N Barranca
+            Avenue #4133, Covina, CA 91723, USA.
           </p>
         </section>
 
