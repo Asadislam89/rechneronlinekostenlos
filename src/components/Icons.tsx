@@ -48,6 +48,12 @@ export function CalcIcon({ slug, className = "h-8 w-8" }: { slug: string; classN
           <path d="M16 9v7l5 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
+    case "stundenlohnrechner":
+      return (
+        <svg {...common}>
+          <path d="M8 5h16l-8 11 8 11H8l8-11z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>

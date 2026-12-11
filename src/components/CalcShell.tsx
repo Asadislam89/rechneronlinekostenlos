@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { arbeitszeit, bruttoNetto, evalExpr, fmtEUR, fmtNum, mwst, prozentwert } from "@/lib/calc";
+import { arbeitszeit, bruttoNetto, evalExpr, fmtEUR, fmtNum, mwst, prozentwert, stundenlohn } from "@/lib/calc";
 
 /** Live-Beispiele für die Startseiten-Karten — aus den echten Rechenfunktionen
     berechnet (keine hartcodierten Zahlen), Standardeingaben der Tools. */
@@ -18,6 +18,10 @@ function liveExample(slug: string): { main: string; sub?: string } | null {
       const r = arbeitszeit("08:30", "17:00", 30, 8);
       return { main: `08:30 – 17:00 mit 30 min Pause = ${fmtNum(r.arbeitDezimal, 1)} h` };
     }
+    case "stundenlohnrechner": {
+      const r = stundenlohn({ monatsbrutto: 3000, wochenstunden: 40, urlaubstage: 30 });
+      return { main: `3.000 € brutto → ${fmtEUR(r.stundenlohn)} €/Std.`, sub: "Bei 40 Std./Woche, 173,33 Std./Monat" };
+    }
     case "taschenrechner-online": {
       const v = evalExpr("1234+567-90") ?? 0;
       return { main: `1.234 + 567 − 90 = ${fmtEUR(v, 0)}` };
@@ -27,7 +31,7 @@ function liveExample(slug: string): { main: string; sub?: string } | null {
   }
 }
 import { CALCULATORS, SITE, type CalculatorMeta, type FaqItem } from "@/lib/data";
-import { calcUrl, relatedCalculators } from "@/lib/data";
+import { calcBySlug, calcUrl, relatedCalculators } from "@/lib/data";
 import { BookIcon, CalcIcon, CheckIcon, ChevronIcon, FormulaIcon, ShieldIcon } from "./Icons";
 
 function JsonLd({ data }: { data: unknown }) {
@@ -111,8 +115,12 @@ export function Faq({ items, id = "faq" }: { items: FaqItem[]; id?: string }) {
   );
 }
 
-export function RelatedCalculators({ currentSlug }: { currentSlug: string }) {
-  const related = relatedCalculators(currentSlug);
+export function RelatedCalculators({ currentSlug, slugs }: { currentSlug: string; slugs?: string[] }) {
+  const related = slugs
+    ? slugs
+        .map((s) => calcBySlug(s))
+        .filter((c): c is CalculatorMeta => Boolean(c))
+    : relatedCalculators(currentSlug);
   return (
     <section aria-labelledby="verwandte-titel">
       <h2 id="verwandte-titel" className="text-2xl font-bold">

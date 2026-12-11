@@ -13,6 +13,11 @@
  * - MwSt-Sätze: § 12 UStG (19 % Normalsatz, 7 % ermäßigt)
  * - Arbeitszeit: § 3 ArbZG (max. 8 Std./Tag), § 4 ArbZG
  *   (Pause 30 Min. ab 6 Std., 45 Min. ab 9 Std.)
+ * - Mindestlohn / Minijob (geprüft am 11. Dezember 2026):
+ *   Fünfte Mindestlohnanpassungsverordnung (MiLoV5), BGBl. 2025 I Nr. 268 —
+ *   13,90 € ab 01.01.2026, 14,60 € ab 01.01.2027 (BMAS);
+ *   Minijob-Grenze 603 €/Monat (2026), 633 €/Monat (ab 01.01.2027),
+ *   Minijob-Zentrale (13,90 € × 130 ÷ 3 = 603 €)
  *
  * HINWEIS: Die Brutto-Netto-Berechnung ist eine vereinfachte
  * Lohnsteuer-Schätzung (kein amtlicher Programmablaufplan des BMF).
@@ -327,4 +332,85 @@ export function evalExpr(expr: string): number | null {
   const result = parseAddSub();
   if (result === null || pos !== tokens.length) return null;
   return Number.isFinite(result) ? result : null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Stundenlohnrechner (Mindestlohn / Minijob)                          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Gesetzlicher Mindestlohn und Minijob-Grenze.
+ * Geprüft am 11. Dezember 2026 (BMAS / Minijob-Zentrale, siehe Kopfkommentar).
+ */
+export const MINDESTLOHN = {
+  jahr2026: 13.9, // €/Std. ab 01.01.2026
+  jahr2027: 14.6, // €/Std. ab 01.01.2027
+  minijobGrenze2026: 603, // €/Monat 2026
+  minijobGrenze2027: 633, // €/Monat ab 01.01.2027
+} as const;
+
+/** Stunden im Monat bei Wochenstunden: Wochenstunden × 13 ÷ 3 (52 Wochen ÷ 12 Monate). */
+export function monatsstunden(wochenstunden: number): number {
+  return (wochenstunden * 13) / 3;
+}
+
+export interface StundenlohnInput {
+  monatsbrutto: number; // €/Monat
+  wochenstunden: number;
+  urlaubstage: number; // pro Jahr; 0 = kein Urlaub abgezogen
+  nettoMonat?: number; // optional: Netto-Monatsgehalt für Netto-Stundenlohn
+}
+
+export interface StundenlohnResult {
+  stundenlohn: number; // Brutto-Stundenlohn
+  monatsstunden: number;
+  monatsbrutto: number;
+  jahresbrutto: number;
+  jahresstunden: number; // Wochenstunden × 52
+  urlaubsstunden: number; // Urlaubstage × (Wochenstunden / 5) — Annahme: 5-Tage-Woche
+  gearbeiteteStunden: number; // Jahresstunden − Urlaubsstunden
+  effektiv: number; // effektiver Stundenlohn: Jahresbrutto ÷ gearbeitete Stunden
+  nettoStundenlohn: number | null;
+  abstand2026: number; // Stundenlohn − Mindestlohn 2026 (€/Std.)
+  abstand2027: number; // Stundenlohn − Mindestlohn 2027 (€/Std.)
+  minijob2026: boolean; // Monatsbrutto ≤ 603 €
+  minijobMaxStunden: number; // 603 € ÷ 13,90 € = max. Stunden/Monat zum Mindestlohn
+}
+
+export function stundenlohn(inp: StundenlohnInput): StundenlohnResult {
+  const ms = monatsstunden(inp.wochenstunden);
+  const stundenlohnWert = ms > 0 ? inp.monatsbrutto / ms : 0;
+  const jahresbrutto = inp.monatsbrutto * 12;
+  const jahresstunden = inp.wochenstunden * 52;
+  const tagesstunden = inp.wochenstunden / 5; // Annahme: 5-Tage-Woche
+  const urlaubsstunden = inp.urlaubstage * tagesstunden;
+  const gearbeitet = Math.max(0, jahresstunden - urlaubsstunden);
+  const effektiv = gearbeitet > 0 ? jahresbrutto / gearbeitet : 0;
+  return {
+    stundenlohn: stundenlohnWert,
+    monatsstunden: ms,
+    monatsbrutto: inp.monatsbrutto,
+    jahresbrutto,
+    jahresstunden,
+    urlaubsstunden,
+    gearbeiteteStunden: gearbeitet,
+    effektiv,
+    nettoStundenlohn:
+      inp.nettoMonat != null && inp.nettoMonat > 0 && ms > 0
+        ? inp.nettoMonat / ms
+        : null,
+    abstand2026: stundenlohnWert - MINDESTLOHN.jahr2026,
+    abstand2027: stundenlohnWert - MINDESTLOHN.jahr2027,
+    minijob2026:
+      inp.monatsbrutto > 0 && inp.monatsbrutto <= MINDESTLOHN.minijobGrenze2026,
+    minijobMaxStunden:
+      MINDESTLOHN.minijobGrenze2026 / MINDESTLOHN.jahr2026,
+  };
+}
+
+/** Monats- und Jahresgehalt aus einem Stundenlohn (Umkehrung). */
+export function gehaltAusStundenlohn(stundenlohnWert: number, wochenstunden: number) {
+  const ms = monatsstunden(wochenstunden);
+  const monatsbrutto = stundenlohnWert * ms;
+  return { monatsstunden: ms, monatsbrutto, jahresbrutto: monatsbrutto * 12 };
 }

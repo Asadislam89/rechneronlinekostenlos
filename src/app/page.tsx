@@ -10,7 +10,7 @@ import { CalcIcon, CheckIcon } from "@/components/Icons";
 export const metadata: Metadata = {
   title: "Kostenlose Online-Rechner für Deutschland",
   description:
-    "Brutto-Netto-Rechner 2026, Prozentrechner, Mehrwertsteuer-Rechner, Arbeitszeitrechner und Taschenrechner — kostenlos, ohne Anmeldung, direkt im Browser.",
+    "Brutto-Netto-Rechner 2026, Stundenlohnrechner, Prozentrechner, Mehrwertsteuer-Rechner, Arbeitszeitrechner und Taschenrechner — kostenlos, ohne Anmeldung, direkt im Browser.",
   alternates: { canonical: SITE.url },
 };
 
@@ -43,6 +43,7 @@ function HomeJsonLd() {
 
 const POPULAR_PILLS = [
   { label: "Brutto-Netto-Rechner 2026", href: "/rechner/brutto-netto-rechner-2026", icon: "€" },
+  { label: "Stundenlohnrechner", href: "/rechner/stundenlohnrechner", icon: "€" },
   { label: "Prozentrechner", href: "/rechner/prozentrechner", icon: "%" },
   { label: "Mehrwertsteuer-Rechner", href: "/rechner/mehrwertsteuer-rechner", icon: "§" },
   { label: "Arbeitszeitrechner", href: "/rechner/arbeitszeitrechner", icon: "◷" },
@@ -58,7 +59,7 @@ export default function Home() {
         <div className="hero-dots">
           <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:py-20">
             <span className="inline-block rounded-full border border-gold-400/60 bg-gold-500/15 px-4 py-1.5 text-sm font-bold text-gold-400">
-              5 kostenlose Rechner
+              6 kostenlose Rechner
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Der richtige Rechner für jede Frage.
@@ -203,6 +204,10 @@ export default function Home() {
         <p className="mt-2 text-center text-xs">
           <Link href={calcUrl("brutto-netto-rechner-2026")} className="underline hover:text-gold-600 dark:hover:text-gold-300">
             Brutto-Netto-Rechner 2026
+          </Link>
+          {" · "}
+          <Link href={calcUrl("stundenlohnrechner")} className="underline hover:text-gold-600 dark:hover:text-gold-300">
+            Stundenlohnrechner
           </Link>
           {" · "}
           <Link href={calcUrl("prozentrechner")} className="underline hover:text-gold-600 dark:hover:text-gold-300">

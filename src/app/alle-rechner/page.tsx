@@ -58,6 +58,11 @@ export default function Page() {
               <td className="py-2">Arbeit & Gehalt</td>
             </tr>
             <tr className="border-b border-navy-900/10 dark:border-white/10">
+              <td className="py-2 pr-3 font-semibold"><a href="/rechner/stundenlohnrechner" className="underline hover:text-gold-600 dark:hover:text-gold-300">Stundenlohnrechner</a></td>
+              <td className="py-2 pr-3">Stundenlohn</td>
+              <td className="py-2">Arbeit & Gehalt</td>
+            </tr>
+            <tr className="border-b border-navy-900/10 dark:border-white/10">
               <td className="py-2 pr-3 font-semibold"><a href="/rechner/taschenrechner-online" className="underline hover:text-gold-600 dark:hover:text-gold-300">Taschenrechner online</a></td>
               <td className="py-2 pr-3">Mathe</td>
               <td className="py-2">Mathe & Alltag</td>

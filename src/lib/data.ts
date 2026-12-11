@@ -11,8 +11,8 @@ export const SITE = {
   email: "johnazball@gmail.com",
   inhaber: "Asad Islam",
   adresse: "604 C. Hoare, San Juan, Puerto Rico 00907",
-  updated: "10. Dezember 2026",
-  updatedShort: "10.12.2026",
+  updated: "11. Dezember 2026",
+  updatedShort: "11.12.2026",
 } as const;
 
 export interface FaqItem {
@@ -72,6 +72,16 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["arbeitszeitrechner", "arbeitszeit berechnen", "überstunden berechnen", "dezimalstunden"],
   },
   {
+    slug: "stundenlohnrechner",
+    title: "Stundenlohnrechner",
+    shortTitle: "Stundenlohn",
+    description:
+      "Gehalt in Stundenlohn umrechnen — mit Mindestlohn-Vergleich 2026/2027 und Minijob-Check.",
+    category: "Arbeit & Gehalt",
+    categories: ["Arbeit & Gehalt"],
+    keywords: ["stundenlohnrechner", "stundenlohn berechnen", "mindestlohn 2026", "mindestlohn 2027", "gehalt in stundenlohn umrechnen"],
+  },
+  {
     slug: "taschenrechner-online",
     title: "Taschenrechner online",
     shortTitle: "Taschenrechner",
@@ -93,7 +103,7 @@ export const CATEGORIES: Category[] = [
   {
     name: "Arbeit & Gehalt",
     description: "Gehalt, Arbeitszeit und alles rund um den Job.",
-    count: 2,
+    count: 3,
   },
   {
     name: "Prozent & Rabatt",
@@ -215,6 +225,29 @@ export const FAQ_ARBEITSZEIT: FaqItem[] = [
   {
     q: "Zählt die Pause zur Arbeitszeit?",
     a: "Nein. Pausen sind keine Arbeitszeit und werden von der Anwesenheitszeit abgezogen — außer Ihr Arbeitsvertrag regelt etwas anderes.",
+  },
+];
+
+export const FAQ_STUNDENLOHN: FaqItem[] = [
+  {
+    q: "Wie berechnet man den Stundenlohn aus dem Monatsgehalt?",
+    a: "Stundenlohn = Monatsbrutto × 3 ÷ 13 ÷ Wochenstunden. Beispiel: 3.000 € × 3 ÷ 13 ÷ 40 Std. = 17,31 € pro Stunde. Die 13 ÷ 3 kommt von 52 Wochen im Jahr geteilt durch 12 Monate.",
+  },
+  {
+    q: "Wie viele Arbeitsstunden hat ein Monat?",
+    a: "Monatsstunden = Wochenstunden × 13 ÷ 3. Bei 40 Stunden pro Woche sind das 173,33 Stunden im Monat, bei 35 Stunden 151,67 Stunden und bei 30 Stunden 130,00 Stunden.",
+  },
+  {
+    q: "Wie hoch ist der gesetzliche Mindestlohn 2026 und 2027?",
+    a: "Der gesetzliche Mindestlohn beträgt 13,90 € brutto pro Stunde ab 1. Januar 2026 und steigt auf 14,60 € ab 1. Januar 2027 (Fünfte Mindestlohnanpassungsverordnung, MiLoV5).",
+  },
+  {
+    q: "Ab wann ist ein Job ein Minijob?",
+    a: "Ein Minijob mit Verdienstgrenze liegt vor, wenn das regelmäßige monatliche Arbeitsentgelt 603 € nicht übersteigt (2026). Ab 1. Januar 2027 steigt die Grenze auf 633 €. Bei Mindestlohn entsprechen 603 € etwa 43,4 Stunden im Monat — rund 10 Stunden pro Woche.",
+  },
+  {
+    q: "Was ist der effektive Stundenlohn?",
+    a: "Der effektive Stundenlohn teilt das Jahresbrutto durch die tatsächlich gearbeiteten Stunden (Jahresstunden minus Urlaub). Beispiel: 3.000 € Monatsbrutto bei 40 Std./Woche und 30 Urlaubstagen = 36.000 € ÷ 1.840 Std. = 19,57 € pro Stunde.",
   },
 ];
 
