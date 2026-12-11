@@ -1,30 +1,33 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (toggle in header). Default: dark (matches locked design). */
+/* Class-based dark mode (toggle in header). Default: light (Smaragd). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-navy-950: #060a1a;
-  --color-navy-900: #0a1128;
-  --color-navy-850: #0d1530;
-  --color-navy-800: #111c3f;
-  --color-navy-700: #1a2547;
-  --color-navy-600: #24315e;
-  --color-gold-300: #f0c75e;
-  --color-gold-400: #e3b341;
-  --color-gold-500: #d9a441;
-  --color-gold-600: #b8892e;
+  /* Smaragd-Fintech: tiefe Smaragd-Töne statt Navy, Lime statt Gold.
+     Die Klassennamen (navy-*, gold-*) bleiben, damit alle Komponenten
+     unverändert weiterlaufen — nur die Werte ändern sich. */
+  --color-navy-950: #032117;
+  --color-navy-900: #052e23;
+  --color-navy-850: #0a5c44;
+  --color-navy-800: #0e6b4e;
+  --color-navy-700: #147a5c;
+  --color-navy-600: #1b8a6a;
+  --color-gold-300: #dcf8a4;
+  --color-gold-400: #c8f04a;
+  --color-gold-500: #b8e62e;
+  --color-gold-600: #3f7a0a;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a1128;
+  --background: #e9f1e9;
+  --foreground: #0c2b21;
 }
 
 .dark {
-  --background: #0a1128;
+  --background: #052e23;
   --foreground: #f4f6fb;
 }
 
@@ -38,12 +41,21 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Subtle grid pattern for the dark hero (Calk24-style, no photo asset needed). */
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(227, 179, 65, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(227, 179, 65, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* Smaragd-Hero: Verlauf von tiefem Smaragd zu hellerem Smaragd.
+   Im Dark Mode eine dunklere Variante, damit der Toggle die ganze
+   Seite sichtbar umschaltet (Header, Hero und Footer inklusive). */
+.hero-smaragd {
+  background: linear-gradient(135deg, #052e23 0%, #0a5c44 100%);
+}
+
+.dark .hero-smaragd {
+  background: linear-gradient(135deg, #02231a 0%, #06402e 100%);
+}
+
+/* Dezentes Punkte-Muster für den Hero (kein Foto-Asset nötig). */
+.hero-dots {
+  background-image: radial-gradient(rgba(184, 230, 46, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 /* German number inputs: keep spinners off for a clean calculator look. */

@@ -107,10 +107,10 @@ export default function Page() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">
             Ein Nettobetrag von 100 € ergibt mit 19 % Mehrwertsteuer eine Steuer
-            von <strong>19,00 €</strong> und einen Bruttobetrag von{" "}
-            <strong>119,00 €</strong>. Mit dem ermäßigten Satz von 7 % wären es
-            7,00 € Steuer und 107,00 € brutto. Umgekehrt enthält ein
-            Bruttobetrag von 119,00 € genau 19,00 € Mehrwertsteuer.
+            von 19,00 € und einen Bruttobetrag von 119,00 €. Mit dem
+            ermäßigten Satz von 7 % wären es 7,00 € Steuer und 107,00 € brutto.
+            Umgekehrt enthält ein Bruttobetrag von 119,00 € genau 19,00 €
+            Mehrwertsteuer.
           </p>
         </section>
 

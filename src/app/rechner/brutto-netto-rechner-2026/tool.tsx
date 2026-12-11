@@ -107,10 +107,21 @@ export default function BruttoNettoTool() {
         ) : (
           <>
             <h3 className="text-lg font-bold">Ihr Ergebnis (monatlich)</h3>
-            <p className="mt-2 text-3xl font-extrabold text-gold-600 sm:text-4xl dark:text-gold-400">
+            {/*
+              key an den angezeigten Werten: React baut diese Zeilen bei jeder
+              Änderung neu auf, damit der angezeigte Wert nie hinter den
+              Eingaben zurückbleibt (live beobachteter Anzeigefehler).
+            */}
+            <p
+              key={`netto-${result.netto}-${result.nettoJahr}-${result.abgabenProzent}`}
+              className="mt-2 text-3xl font-extrabold text-gold-600 sm:text-4xl dark:text-gold-400"
+            >
               Nettogehalt: {fmtEUR(result.netto)} €
             </p>
-            <p className="mt-1 text-sm text-navy-900/65 dark:text-white/65">
+            <p
+              key={`jahr-${result.nettoJahr}`}
+              className="mt-1 text-sm text-navy-900/65 dark:text-white/65"
+            >
               = {fmtEUR(result.nettoJahr)} € pro Jahr · Abgaben {fmtEUR(result.abgabenProzent, 1)} %
             </p>
             <table className="mt-4 w-full text-sm">
@@ -122,11 +133,19 @@ export default function BruttoNettoTool() {
                 {row("− Rentenversicherung (9,30 %)", `− ${fmtEUR(result.rv)} €`)}
                 {row("− Arbeitslosenversicherung (1,30 %)", `− ${fmtEUR(result.av)} €`)}
                 {row("− Krankenversicherung (8,75 %)", `− ${fmtEUR(result.kv)} €`)}
-                {row("− Pflegeversicherung (1,80 %)", `− ${fmtEUR(result.pv)} €`)}
+                {row(
+                  kinderlos
+                    ? "− Pflegeversicherung (2,40 % — inkl. Kinderlos-Zuschlag)"
+                    : "− Pflegeversicherung (1,80 %)",
+                  `− ${fmtEUR(result.pv)} €`,
+                )}
                 {row("= Nettogehalt", `${fmtEUR(result.netto)} €`, true)}
               </tbody>
             </table>
-            <p className="mt-4 text-xs leading-relaxed text-navy-900/55 dark:text-white/55">
+            <p
+              key={`hinweis-${klasse}-${kinderlos}-${result.zve}`}
+              className="mt-4 text-xs leading-relaxed text-navy-900/55 dark:text-white/55"
+            >
               Vereinfachte Berechnung für 2026 (Steuerklasse {klasse}
               {kinderlos ? ", kinderlos über 23" : ""}). Zu versteuerndes Einkommen:{" "}
               {fmtEUR(result.zve)} €/Jahr. Krankenversicherung mit dem

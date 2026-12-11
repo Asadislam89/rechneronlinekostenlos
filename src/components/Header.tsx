@@ -15,7 +15,7 @@ const NAV = [
 ];
 
 export function SearchBox({
-  placeholder = "Rechner suchen – z.B. Gehalt, BMI, Kredit…",
+  placeholder = "Rechner suchen…",
   autoFocus = false,
   showButton = false,
   onNavigate,
@@ -90,7 +90,7 @@ export function SearchBox({
           <button
             type="button"
             onClick={() => results.length > 0 && go(`/rechner/${results[0].slug}`)}
-            className="shrink-0 rounded-full bg-gold-500 px-5 py-1.5 text-sm font-bold text-navy-900 transition hover:bg-gold-400"
+            className="shrink-0 rounded-full bg-navy-850 px-5 py-1.5 text-sm font-bold text-white transition hover:bg-navy-800"
           >
             Suchen
           </button>
@@ -132,7 +132,7 @@ export function SearchBox({
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
 
   // Theme-Status nach der Hydration aus dem DOM lesen (SSR kennt die
   // Klasse nicht; das Inline-Script im Layout setzt sie vor dem Paint).
@@ -143,10 +143,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-navy-900/95 text-white backdrop-blur dark:bg-navy-950/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="RechnerOnlineKostenlos — Startseite">
           <LogoIcon className="h-8 w-8" />
-          <span className="text-base font-bold tracking-tight sm:text-lg">
+          <span className="text-sm font-bold tracking-tight sm:text-lg">
             RechnerOnlineKostenlos<span className="text-gold-400">.com</span>
           </span>
         </Link>
@@ -162,6 +162,10 @@ export default function Header() {
         <div className="ml-auto hidden w-64 md:block">
           <SearchBox placeholder="Suche…" />
         </div>
+
+        <span className="ml-auto hidden rounded-full bg-navy-850 px-3.5 py-1.5 text-xs font-bold text-white md:ml-0 lg:inline-block">
+          ohne Anmeldung
+        </span>
 
         <button
           type="button"
@@ -203,7 +207,7 @@ export default function Header() {
             <Link
               href="/alle-rechner"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-lg bg-gold-500 px-3 py-2.5 text-center text-sm font-bold text-navy-900"
+              className="mt-2 rounded-lg bg-navy-850 px-3 py-2.5 text-center text-sm font-bold text-white"
             >
               Alle Rechner ansehen
             </Link>

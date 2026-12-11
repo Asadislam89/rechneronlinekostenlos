@@ -22,7 +22,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 
-/** Theme: Standard ist Dunkel (Design-Vorgabe). Wird in localStorage gespeichert. */
+/** Theme: Standard ist Hell (Smaragd-Demo). Wird in localStorage gespeichert. */
 export function toggleTheme() {
   const root = document.documentElement;
   const next = root.classList.contains("dark") ? "light" : "dark";

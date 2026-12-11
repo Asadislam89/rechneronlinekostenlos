@@ -105,7 +105,7 @@ export default function CookieBar() {
               <button
                 type="button"
                 onClick={() => save("auswahl")}
-                className="rounded-full bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-900 transition hover:bg-gold-400"
+                className="rounded-full bg-navy-850 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
               >
                 Auswahl speichern
               </button>
@@ -128,7 +128,7 @@ export default function CookieBar() {
             <button
               type="button"
               onClick={() => save("alle")}
-              className="rounded-full bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-900 transition hover:bg-gold-400"
+              className="rounded-full bg-navy-850 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
             >
               Alle akzeptieren
             </button>

@@ -1,5 +1,31 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { arbeitszeit, bruttoNetto, evalExpr, fmtEUR, fmtNum, mwst, prozentwert } from "@/lib/calc";
+
+/** Live-Beispiele für die Startseiten-Karten — aus den echten Rechenfunktionen
+    berechnet (keine hartcodierten Zahlen), Standardeingaben der Tools. */
+function liveExample(slug: string): { main: string; sub?: string } | null {
+  switch (slug) {
+    case "brutto-netto-rechner-2026": {
+      const netto = bruttoNetto({ brutto: 3500, steuerklasse: "1", kirchensteuer: 0, kinderlos: false }).netto;
+      return { main: `3.500 € brutto → ${fmtEUR(netto)} € netto`, sub: "Berechnung nach aktuellem Stand 2026" };
+    }
+    case "prozentrechner":
+      return { main: `19 % von 250 € = ${fmtEUR(prozentwert(19, 250))} €` };
+    case "mehrwertsteuer-rechner":
+      return { main: `19 % MwSt. auf 100 € = ${fmtEUR(mwst(100, 19, "netto").brutto)} € brutto` };
+    case "arbeitszeitrechner": {
+      const r = arbeitszeit("08:30", "17:00", 30, 8);
+      return { main: `08:30 – 17:00 mit 30 min Pause = ${fmtNum(r.arbeitDezimal, 1)} h` };
+    }
+    case "taschenrechner-online": {
+      const v = evalExpr("1234+567-90") ?? 0;
+      return { main: `1.234 + 567 − 90 = ${fmtEUR(v, 0)}` };
+    }
+    default:
+      return null;
+  }
+}
 import { CALCULATORS, SITE, type CalculatorMeta, type FaqItem } from "@/lib/data";
 import { calcUrl, relatedCalculators } from "@/lib/data";
 import { BookIcon, CalcIcon, CheckIcon, ChevronIcon, FormulaIcon, ShieldIcon } from "./Icons";
@@ -162,8 +188,8 @@ export function TrustPoints() {
     <div className="grid gap-6 sm:grid-cols-3">
       {points.map((p) => (
         <div key={p.title} className="flex items-center gap-3">
-          <span className="shrink-0 text-gold-400">{p.icon}</span>
-          <span className="text-sm font-semibold leading-snug text-white sm:text-base">{p.title}</span>
+          <span className="shrink-0 text-gold-600 dark:text-gold-400">{p.icon}</span>
+          <span className="text-sm font-semibold leading-snug text-navy-900 sm:text-base dark:text-white">{p.title}</span>
         </div>
       ))}
     </div>
@@ -171,12 +197,19 @@ export function TrustPoints() {
 }
 
 export function CalculatorCard({ calc }: { calc: CalculatorMeta }) {
+  const example = liveExample(calc.slug);
+  const isBrutto = calc.slug === "brutto-netto-rechner-2026";
   return (
     <Link
       href={calcUrl(calc.slug)}
-      className="group flex flex-col rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-navy-850"
+      className="group relative flex flex-col rounded-[20px] border border-navy-900/10 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-navy-850"
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-600 dark:text-gold-400">
+      {isBrutto && (
+        <span className="absolute -top-3 right-4 rounded-full bg-gold-500 px-3 py-1 text-xs font-bold text-navy-900 shadow">
+          Beliebt
+        </span>
+      )}
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400">
         <CalcIcon slug={calc.slug} className="h-8 w-8" />
       </span>
       <span className="mt-4 text-lg font-bold leading-snug group-hover:text-gold-600 dark:group-hover:text-gold-300">
@@ -185,8 +218,18 @@ export function CalculatorCard({ calc }: { calc: CalculatorMeta }) {
       <span className="mt-1.5 flex-1 text-sm leading-relaxed text-navy-900/65 dark:text-white/65">
         {calc.description}
       </span>
-      <span className="mt-4 text-sm font-bold text-gold-600 dark:text-gold-400">
-        Rechner öffnen →
+      {example && (
+        <span className="mt-4 rounded-xl bg-[#eef7e4] px-3 py-2.5 text-sm font-semibold text-navy-900 dark:bg-white/5 dark:text-white">
+          {example.main}
+          {example.sub && (
+            <span className="mt-0.5 block text-xs font-normal text-navy-900/60 dark:text-white/60">
+              {example.sub}
+            </span>
+          )}
+        </span>
+      )}
+      <span className="mt-4 rounded-full bg-navy-850 px-4 py-2.5 text-center text-sm font-bold text-white transition group-hover:bg-navy-800">
+        {isBrutto ? "Jetzt berechnen →" : "Berechnen →"}
       </span>
     </Link>
   );

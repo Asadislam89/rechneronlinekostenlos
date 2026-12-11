@@ -57,8 +57,8 @@ export default function Page() {
           <p className="mt-1">
             <strong>Wofür nutzen wir Ihre Daten?</strong> Ein Teil der Daten wird
             erhoben, um eine fehlerfreie Bereitstellung der Website zu
-            gewährleisten. Andere Daten können zur Analyse Ihres
-            Nutzerverhaltens verwendet werden.{" "}
+            gewährleisten. Eine Analyse Ihres Nutzerverhaltens findet nicht
+            statt.{" "}
             <strong>
               Alle Berechnungen auf dieser Website (z. B. Brutto-Netto-Rechner,
               Prozentrechner, Taschenrechner) laufen ausschließlich in Ihrem
@@ -92,7 +92,11 @@ export default function Page() {
           </p>
           <p className="mt-2">
             Unser Hosting-Anbieter ist die Vercel Inc., 440 N Barranca
-            Avenue #4133, Covina, CA 91723, USA.
+            Avenue #4133, Covina, CA 91723, USA. Dabei können Daten in die USA
+            übertragen werden. Die Vercel Inc. ist nach dem EU-U.S. Data
+            Privacy Framework zertifiziert, das ein angemessenes
+            Datenschutzniveau für die Übermittlung in die USA gewährleistet
+            (Art. 44 ff. DSGVO).
           </p>
         </section>
 

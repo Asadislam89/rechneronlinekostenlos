@@ -10,12 +10,12 @@ import { useSession } from "./Providers";
 export default function SessionCounterLine() {
   const { count } = useSession();
   return (
-    <p className="text-center text-sm font-medium text-white/90 sm:text-base">
-      <span className="mr-2 text-gold-400" aria-hidden="true">
+    <p className="text-center text-sm font-medium text-navy-900 sm:text-base dark:text-white/90">
+      <span className="mr-2 text-gold-600 dark:text-gold-400" aria-hidden="true">
         ✦
       </span>
       Anzahl der Berechnungen in dieser Sitzung:{" "}
-      <span className="font-mono font-bold text-gold-400">
+      <span className="font-mono font-bold text-gold-600 dark:text-gold-400">
         {count.toLocaleString("de-DE")}
       </span>
     </p>

@@ -148,8 +148,13 @@ export default function ProzentTool() {
 
       <div className="mt-6 rounded-2xl bg-navy-900 p-5 text-white dark:bg-navy-950" aria-live="polite">
         <p className="text-sm text-white/60">Ergebnis</p>
-        <p className="mt-1 text-2xl font-extrabold text-gold-400 sm:text-3xl">{out.text}</p>
-        <p className="mt-2 text-sm text-white/70">Rechenweg: {out.steps}</p>
+        {/*
+          key an den berechneten Werten: React baut diese Zeilen bei jeder
+          Änderung neu auf, damit Rechenweg und Ergebnis nie hinter den
+          Eingaben zurückbleiben (live beobachteter Anzeigefehler).
+        */}
+        <p key={`text-${out.text}`} className="mt-1 text-2xl font-extrabold text-[#9fcfa8] sm:text-3xl">{out.text}</p>
+        <p key={`steps-${out.steps}`} className="mt-2 text-sm text-white/70">Rechenweg: {out.steps}</p>
       </div>
     </div>
   );

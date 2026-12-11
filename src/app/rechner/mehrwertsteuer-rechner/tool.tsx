@@ -76,7 +76,7 @@ export default function MwstTool() {
                 aria-pressed={typ === v}
                 className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
                   typ === v
-                    ? "border-gold-500 bg-gold-500 text-navy-900"
+                    ? "border-navy-850 bg-navy-850 text-white"
                     : "border-navy-900/20 hover:border-gold-500 dark:border-white/20"
                 }`}
               >
@@ -94,7 +94,12 @@ export default function MwstTool() {
           </p>
         ) : (
           <>
-            <h3 className="text-lg font-bold">Ihr Ergebnis ({satz} % MwSt.)</h3>
+            {/*
+              key am aktuellen Satz: React baut die Überschrift bei jedem
+              Satzwechsel neu auf, damit sie nie den alten Satz zeigt
+              (live: Überschrift blieb bei 19 %, obwohl 7 % gewählt war).
+            */}
+            <h3 key={`satz-${satz}`} className="text-lg font-bold">Ihr Ergebnis ({satz} % MwSt.)</h3>
             <table className="mt-3 w-full text-sm">
               <tbody>
                 {row("Nettobetrag", `${fmtEUR(result.netto)} €`)}
@@ -102,7 +107,10 @@ export default function MwstTool() {
                 {row("= Bruttobetrag", `${fmtEUR(result.brutto)} €`, true)}
               </tbody>
             </table>
-            <p className="mt-3 text-sm text-navy-900/65 dark:text-white/65">
+            <p
+              key={`formel-${typ}-${satz}-${result.netto}-${result.brutto}`}
+              className="mt-3 text-sm text-navy-900/65 dark:text-white/65"
+            >
               {typ === "netto"
                 ? `Brutto = Netto × (1 + ${satz} / 100) = ${fmtEUR(result.netto)} × ${(1 + satz / 100).toLocaleString("de-DE")} = ${fmtEUR(result.brutto)} €`
                 : `Netto = Brutto / (1 + ${satz} / 100) = ${fmtEUR(result.brutto)} / ${(1 + satz / 100).toLocaleString("de-DE")} = ${fmtEUR(result.netto)} €`}

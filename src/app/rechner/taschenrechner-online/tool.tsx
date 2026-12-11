@@ -28,7 +28,7 @@ const KEYS: { label: string; value: string; kind?: "op" | "fn" | "eq" }[] = [
   { label: "√", value: "sqrt", kind: "fn" },
   { label: "x²", value: "sq", kind: "fn" },
   { label: "1/x", value: "inv", kind: "fn" },
-  { label: "mod", value: "%", kind: "op" },
+  { label: "mod", value: "mod", kind: "op" },
 ];
 
 function formatDisplay(expr: string): string {
@@ -97,6 +97,13 @@ export default function TaschenrechnerTool() {
         }
         return;
       }
+      if (value === "mod") {
+        // Modulo-Taste: fügt den %-Operator ein (echtes Modulo, z. B. 5 mod 2 = 1).
+        // Anders als die %-Taste (Prozent) wird hier nichts durch 100 geteilt.
+        if (expr === "") return;
+        if (/[+\-*/%]$/.test(expr)) return setExpr((e) => e.slice(0, -1) + "%");
+        return setExpr((e) => e + "%");
+      }
       if (value === "." && /(^|[+\-*/%])[^+\-*/%]*\./.test(expr)) return;
       if (/[+\-*/%]$/.test(expr) && /[+\-*/%]/.test(value)) {
         setExpr((e) => e.slice(0, -1) + value);
@@ -161,7 +168,7 @@ export default function TaschenrechnerTool() {
             aria-label={k.label === "⌫" ? "Löschen" : k.label}
             className={`rounded-xl py-3.5 text-lg font-bold transition active:scale-95 ${
               k.kind === "eq"
-                ? "bg-gold-500 text-navy-900 hover:bg-gold-400"
+                ? "bg-navy-850 text-white hover:bg-navy-800"
                 : k.kind === "op"
                   ? "bg-navy-900/10 text-navy-900 hover:bg-navy-900/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
                   : k.kind === "fn"

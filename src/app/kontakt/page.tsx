@@ -93,7 +93,7 @@ export default function Page() {
           </label>
           <button
             type="submit"
-            className="rounded-full bg-gold-500 px-6 py-2.5 text-sm font-bold text-navy-900 transition hover:bg-gold-400"
+            className="rounded-full bg-navy-850 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
           >
             E-Mail senden
           </button>

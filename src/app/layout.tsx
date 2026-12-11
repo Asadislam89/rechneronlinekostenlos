@@ -40,25 +40,33 @@ export const metadata: Metadata = {
     locale: "de_DE",
     siteName: SITE.name,
     url: SITE.url,
+    images: [
+      {
+        url: `${SITE.url}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "RechnerOnlineKostenlos — Kostenlose Online-Rechner für Deutschland",
+      },
+    ],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a1128",
+  themeColor: "#052e23",
 };
 
-/** Theme vor dem ersten Paint setzen (kein Flackern). Standard: dunkel. */
-const themeScript = `(function(){try{var t=localStorage.getItem('rok-theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){document.documentElement.classList.add('dark')}})();`;
+/** Theme vor dem ersten Paint setzen (kein Flackern). Standard: hell (Smaragd). */
+const themeScript = `(function(){try{var t=localStorage.getItem('rok-theme');if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){document.documentElement.classList.remove('dark')}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}>
+    <html lang="de" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col bg-white text-navy-900 dark:bg-navy-900 dark:text-white">
+      <body className="flex min-h-full flex-col bg-[#e9f1e9] text-navy-900 dark:bg-navy-900 dark:text-white">
         <SessionProvider>
           <Header />
           <main className="flex-1">{children}</main>

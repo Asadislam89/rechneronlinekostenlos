@@ -100,7 +100,7 @@ export default function Page() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">
             Bei einem Bruttogehalt von 4.500 €, Steuerklasse I, ohne Kirchensteuer
-            und mit Kind ergibt sich für 2026: Sozialabgaben 951,75 €,
+            und ohne Kinderfreibetrag ergibt sich für 2026: Sozialabgaben 951,75 €,
             Lohnsteuer 635,67 €, Netto <strong>2.912,58 €</strong>. Die genauen
             Werte hängen von Krankenkasse und Zusatzbeitrag ab.
           </p>

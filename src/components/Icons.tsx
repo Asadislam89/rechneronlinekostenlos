@@ -3,14 +3,14 @@
 export function LogoIcon({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <rect x="3" y="3" width="26" height="26" rx="6" fill="#d9a441" />
-      <rect x="8" y="7" width="16" height="5" rx="1.5" fill="#0a1128" />
-      <rect x="8" y="15" width="4" height="4" rx="1" fill="#0a1128" />
-      <rect x="14" y="15" width="4" height="4" rx="1" fill="#0a1128" />
-      <rect x="20" y="15" width="4" height="4" rx="1" fill="#0a1128" />
-      <rect x="8" y="21" width="4" height="4" rx="1" fill="#0a1128" />
-      <rect x="14" y="21" width="4" height="4" rx="1" fill="#0a1128" />
-      <rect x="20" y="21" width="4" height="4" rx="1" fill="#0a1128" />
+      <rect x="3" y="3" width="26" height="26" rx="6" fill="#b8e62e" />
+      <rect x="8" y="7" width="16" height="5" rx="1.5" fill="#052e23" />
+      <rect x="8" y="15" width="4" height="4" rx="1" fill="#052e23" />
+      <rect x="14" y="15" width="4" height="4" rx="1" fill="#052e23" />
+      <rect x="20" y="15" width="4" height="4" rx="1" fill="#052e23" />
+      <rect x="8" y="21" width="4" height="4" rx="1" fill="#052e23" />
+      <rect x="14" y="21" width="4" height="4" rx="1" fill="#052e23" />
+      <rect x="20" y="21" width="4" height="4" rx="1" fill="#052e23" />
     </svg>
   );
 }
