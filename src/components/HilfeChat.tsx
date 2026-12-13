@@ -5,11 +5,12 @@ import Link from "next/link";
 import { HILFE_CHIPS, hilfeAntwort, type HilfeAntwort } from "@/lib/hilfeAntworten";
 
 /**
- * Kostenloser Hilfe-Assistent (regelbasiert, keine API, keine Kosten).
- * Läuft komplett im Browser: keine externen Aufrufe, keine Cookies,
- * der Chatverlauf wird nicht gespeichert (nur im Arbeitsspeicher).
- * Die Antwort-Logik liegt getrennt in lib/hilfeAntworten.ts und kann
- * später durch einen KI-Agenten ersetzt werden.
+ * Hilfe-Assistent mit KI (Claude Haiku über /api/chat) und sicherem
+ * Rückfall auf die regelbasierte Engine (lib/hilfeAntworten.ts).
+ * Ist kein API-Schlüssel hinterlegt oder schlägt der Aufruf fehl,
+ * antwortet die lokale Engine — der Chat funktioniert immer.
+ * Keine Cookies, der Chatverlauf wird nicht gespeichert (nur im
+ * Arbeitsspeicher des Browsers).
  */
 
 interface Nachricht {
@@ -20,13 +21,40 @@ interface Nachricht {
 
 const BEGRUESSUNG: Nachricht = {
   von: "bot",
-  text: "Hallo! Ich bin der automatische Hilfe-Assistent — kein Mensch und keine KI, sondern feste Antworten zu unseren 7 Rechnern. Wobei kann ich helfen?",
+  text: "Hallo! Ich bin der automatische Hilfe-Assistent dieser Website — kein Mensch. Ich helfe Ihnen, den passenden unserer 7 Rechner zu finden. Bitte schreiben Sie keine persönlichen Daten in den Chat. Wobei kann ich helfen?",
 };
+
+/** Bekannte Pfade der Website in KI-Antworten als Links darstellen. */
+const PFAD_MUSTER =
+  /(\/rechner\/[a-z0-9-]+|\/alle-rechner|\/ratgeber|\/kontakt|\/impressum|\/datenschutzerklaerung)/g;
+const PFAD_TEST =
+  /^(\/rechner\/[a-z0-9-]+|\/alle-rechner|\/ratgeber|\/kontakt|\/impressum|\/datenschutzerklaerung)$/;
+
+function mitLinks(text: string, schliessen: () => void) {
+  const teile = text.split(PFAD_MUSTER);
+  if (teile.length === 1) return text;
+  return teile.map((teil, i) =>
+    PFAD_TEST.test(teil) ? (
+      <Link
+        key={i}
+        href={teil}
+        onClick={schliessen}
+        className="font-bold text-gold-600 underline dark:text-gold-400"
+      >
+        {teil}
+      </Link>
+    ) : (
+      <span key={i}>{teil}</span>
+    ),
+  );
+}
 
 export default function HilfeChat() {
   const [offen, setOffen] = useState(false);
   const [nachrichten, setNachrichten] = useState<Nachricht[]>([BEGRUESSUNG]);
   const [eingabe, setEingabe] = useState("");
+  const [kiAktiv, setKiAktiv] = useState(false);
+  const [wartet, setWartet] = useState(false);
   const [hinweisGesehen, setHinweisGesehen] = useState(true);
   const knopfRef = useRef<HTMLButtonElement>(null);
   const eingabeRef = useRef<HTMLInputElement>(null);
@@ -64,16 +92,47 @@ export default function HilfeChat() {
     knopfRef.current?.focus();
   }
 
-  function senden(frage: string) {
-    const text = frage.trim();
-    if (!text) return;
-    const antwort = hilfeAntwort(text);
-    setNachrichten((alt) => [
-      ...alt,
-      { von: "nutzer", text },
-      { von: "bot", text: antwort.text, links: antwort.links },
-    ]);
+  async function senden(frage: string) {
+    const text = frage.trim().slice(0, 500);
+    if (!text || wartet) return;
+    const verlauf = [
+      ...nachrichten
+        .filter((n) => n !== BEGRUESSUNG)
+        .map((n) => ({
+          role: n.von === "nutzer" ? "user" : "assistant",
+          content: n.text,
+        })),
+      { role: "user", content: text },
+    ].slice(-6);
+    setNachrichten((alt) => [...alt, { von: "nutzer", text }]);
     setEingabe("");
+    setWartet(true);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messages: verlauf }),
+      });
+      const daten = (await res.json()) as {
+        antwort?: string;
+        fallback?: boolean;
+      };
+      if (daten.antwort) {
+        setKiAktiv(true);
+        setNachrichten((alt) => [...alt, { von: "bot", text: daten.antwort! }]);
+        return;
+      }
+      throw new Error("fallback");
+    } catch {
+      // Kein Schlüssel, Limit oder Fehler: regelbasierte Antwort.
+      const antwort = hilfeAntwort(text);
+      setNachrichten((alt) => [
+        ...alt,
+        { von: "bot", text: antwort.text, links: antwort.links },
+      ]);
+    } finally {
+      setWartet(false);
+    }
   }
 
   const knopfAbstand = hinweisGesehen ? "bottom-5" : "bottom-44 sm:bottom-36";
@@ -94,7 +153,9 @@ export default function HilfeChat() {
             <div>
               <p className="text-sm font-bold">Hilfe-Assistent</p>
               <p className="text-xs text-white/75">
-                Automatische Antworten — kein Mensch, keine KI
+                {kiAktiv
+                  ? "KI-Assistent — automatische Antworten, keine Beratung"
+                  : "Automatische Antworten — kein Mensch, keine Beratung"}
               </p>
             </div>
             <button
@@ -123,7 +184,7 @@ export default function HilfeChat() {
                       : "bg-[#eef7e4] text-navy-900 dark:bg-white/10 dark:text-white"
                   }`}
                 >
-                  {n.text}
+                  {n.von === "bot" ? mitLinks(n.text, () => setOffen(false)) : n.text}
                 </p>
                 {n.links && n.links.length > 0 && (
                   <span className="mt-1.5 flex flex-wrap gap-1.5">
@@ -142,6 +203,12 @@ export default function HilfeChat() {
               </div>
             ))}
           </div>
+
+          {wartet && (
+            <p className="px-4 pb-2 text-sm text-navy-900/60 dark:text-white/60" aria-live="polite">
+              Antwort wird erstellt…
+            </p>
+          )}
 
           <div className="flex flex-wrap gap-1.5 px-4 pb-2" aria-label="Schnellwahl">
             {HILFE_CHIPS.map((chip) => (
@@ -166,6 +233,8 @@ export default function HilfeChat() {
                 if (e.key === "Enter") senden(eingabe);
               }}
               placeholder="Ihre Frage… z. B. Mindestlohn?"
+              maxLength={500}
+              disabled={wartet}
               aria-label="Ihre Frage an den Hilfe-Assistenten"
               className="min-h-11 w-full rounded-full border border-navy-900/20 bg-white px-4 py-2 text-sm outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30 dark:border-white/20 dark:bg-navy-900"
             />

@@ -73,7 +73,7 @@ export function hilfeAntwort(eingabe: string): HilfeAntwort {
   }
   if (hat(q, ["datenschutz", "tracking", "cookie", "daten", "privat", "gespeichert", "gesendet"])) {
     return {
-      text: "Alle Berechnungen laufen nur in Ihrem Browser — Ihre Eingaben werden nicht gesendet oder gespeichert. Diese Website setzt keine Cookies und kein Tracking; nur Ihr Farbschema und der gesehene Hinweis werden lokal in Ihrem Browser gespeichert (jederzeit über „Einstellungen zurücksetzen“ in der Fußzeile löschbar).",
+      text: "Alle Berechnungen laufen nur in Ihrem Browser — Ihre Rechner-Eingaben werden nicht gesendet oder gespeichert. Diese Website setzt keine Cookies und kein Tracking; nur Ihr Farbschema und der gesehene Hinweis werden lokal in Ihrem Browser gespeichert (jederzeit über „Einstellungen zurücksetzen“ in der Fußzeile löschbar). Fragen an diesen Hilfe-Assistenten können zur Beantwortung an einen KI-Dienst (Anthropic, USA) gesendet werden — bitte schreiben Sie keine persönlichen Daten in den Chat. Wir speichern Ihre Fragen nicht.",
       links: [{ label: "Datenschutzerklärung", href: "/datenschutzerklaerung" }],
     };
   }
@@ -152,7 +152,7 @@ export function hilfeAntwort(eingabe: string): HilfeAntwort {
   }
   if (hat(q, ["kontakt", "email", "e-mail", "fehler", "falsch", "melden", "mensch", "support"])) {
     return {
-      text: "Für Fragen, Fehlermeldungen oder Wünsche erreichen Sie uns über die Kontaktseite. Ich selbst bin nur ein automatischer Assistent mit festen Antworten — kein Mensch und keine KI.",
+      text: "Für Fragen, Fehlermeldungen oder Wünsche erreichen Sie uns über die Kontaktseite. Ich selbst bin nur ein automatischer Assistent — kein Mensch.",
       links: [{ label: "Kontaktseite öffnen", href: "/kontakt" }],
     };
   }

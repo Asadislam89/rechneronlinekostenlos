@@ -118,11 +118,21 @@ export default function Page() {
             Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
           </p>
           <p className="mt-2">
-            Auch der Hilfe-Assistent (Chat-Schaltfläche unten rechts) arbeitet
-            ausschließlich lokal in Ihrem Browser: Ihre Fragen werden nicht an
-            einen Server gesendet, nicht gespeichert und nicht ausgewertet; die
-            Antworten sind fest hinterlegt und werden direkt auf Ihrem Gerät
-            ausgewählt.
+            Der Hilfe-Assistent (Chat-Schaltfläche unten rechts) kann Ihre
+            Fragen zur Beantwortung an einen KI-Dienst senden: Die von Ihnen
+            eingegebene Frage und die letzten Nachrichten des laufenden Chats
+            werden dann an Anthropic (USA) übermittelt, damit dort eine
+            Antwort erstellt wird. Wir selbst speichern Ihre Fragen nicht,
+            werten sie nicht aus und setzen dafür keine Cookies. Bitte
+            schreiben Sie keine persönlichen Daten (z. B. Name, Adresse,
+            Steuer-ID oder Bankdaten) in den Chat. Ist der KI-Dienst nicht
+            verfügbar, antwortet der Assistent mit fest hinterlegten
+            Antworten direkt in Ihrem Browser, ohne dass Ihre Frage gesendet
+            wird. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Beantwortung
+            Ihrer Anfrage); die Übermittlung in die USA erfolgt auf Grundlage
+            von Art. 44 ff. DSGVO. Alle Berechnungen der Rechner laufen
+            weiterhin ausschließlich in Ihrem Browser; Ihre Rechner-Eingaben
+            werden nicht gesendet.
           </p>
         </section>
 
