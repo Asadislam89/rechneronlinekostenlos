@@ -24,7 +24,7 @@ export default function Page() {
       </p>
 
       <div className="mt-8">
-        <AllCalculatorsGrid hideAllLink />
+        <AllCalculatorsGrid hideAllLink newsStyle />
       </div>
 
       <h2 className="mt-12 text-2xl font-bold">Alle Rechner auf einen Blick</h2>

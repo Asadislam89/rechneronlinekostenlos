@@ -1,34 +1,38 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (toggle in header). Default: light (Smaragd). */
+/* Class-based dark mode (toggle in header). Default: light (Navy). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Smaragd-Fintech: tiefe Smaragd-Töne statt Navy, Lime statt Gold.
-     Die Klassennamen (navy-*, gold-*) bleiben, damit alle Komponenten
-     unverändert weiterlaufen — nur die Werte ändern sich. */
-  --color-navy-950: #032117;
-  --color-navy-900: #052e23;
-  --color-navy-850: #0a5c44;
-  --color-navy-800: #0e6b4e;
-  --color-navy-700: #147a5c;
-  --color-navy-600: #1b8a6a;
-  --color-gold-300: #dcf8a4;
-  --color-gold-400: #c8f04a;
-  --color-gold-500: #b8e62e;
-  --color-gold-600: #3f7a0a;
+  /* NAVY (live seit 14.12.2026):
+     Bild-Palette des Inhabers + Research-Palette kombiniert.
+     navy-950 #0A1931, navy-900 #101D3C (Header/Footer),
+     navy-850 #0E2957, navy-800 #1A3D63 (Hero/Button-Hover),
+     navy-700 #3E5881, navy-600 #5279AD,
+     gold-500/600 #1D6AC4 (Button/Ergebnis), gold-400 #A3B8D5,
+     gold-300 #B3CFE5. Klassennamen bleiben, nur Werte ändern sich. */
+  --color-navy-950: #0A1931;
+  --color-navy-900: #101D3C;
+  --color-navy-850: #1A3D63;
+  --color-navy-800: #0E2957;
+  --color-navy-700: #3E5881;
+  --color-navy-600: #5279AD;
+  --color-gold-300: #B3CFE5;
+  --color-gold-400: #A3B8D5;
+  --color-gold-500: #1D6AC4;
+  --color-gold-600: #1D6AC4;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 :root {
-  --background: #e9f1e9;
-  --foreground: #0c2b21;
+  --background: #F6FAFD;
+  --foreground: #101D3C;
 }
 
 .dark {
-  --background: #052e23;
-  --foreground: #f4f6fb;
+  --background: #101D3C;
+  --foreground: #F8F8FB;
 }
 
 html {
@@ -41,20 +45,20 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Smaragd-Hero: Verlauf von tiefem Smaragd zu hellerem Smaragd.
+/* Navy-Hero: Verlauf von tiefem Navy zu mittlerem Navy.
    Im Dark Mode eine dunklere Variante, damit der Toggle die ganze
    Seite sichtbar umschaltet (Header, Hero und Footer inklusive). */
-.hero-smaragd {
-  background: linear-gradient(135deg, #052e23 0%, #0a5c44 100%);
+.hero-navy {
+  background: linear-gradient(135deg, #101D3C 0%, #1A3D63 100%);
 }
 
-.dark .hero-smaragd {
-  background: linear-gradient(135deg, #02231a 0%, #06402e 100%);
+.dark .hero-navy {
+  background: linear-gradient(135deg, #0A1931 0%, #101D3C 100%);
 }
 
 /* Dezentes Punkte-Muster für den Hero (kein Foto-Asset nötig). */
 .hero-dots {
-  background-image: radial-gradient(rgba(184, 230, 46, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(163, 184, 213, 0.16) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -67,4 +71,67 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
+}
+
+/* ===== V2 (14.12.2026): eigene Identität „Rechenlinie" =====
+   Tick-Marken wie auf einem Lineal/Prozentskala — unser Motiv auf
+   Kartenkanten, Überschriften und Ergebnis-Panel. Farben unverändert. */
+.tick-line {
+  height: 6px;
+  background:
+    repeating-linear-gradient(to right, #1D6AC4 0 2px, transparent 2px 14px) bottom / 100% 6px no-repeat,
+    linear-gradient(to right, #1A3D63, #1D6AC4) bottom / 100% 2px no-repeat;
+}
+.tick-line-light {
+  height: 6px;
+  background:
+    repeating-linear-gradient(to right, rgba(179,207,229,.85) 0 2px, transparent 2px 14px) bottom / 100% 6px no-repeat,
+    linear-gradient(to right, rgba(163,184,213,.5), rgba(29,106,196,.9)) bottom / 100% 2px no-repeat;
+}
+.num { font-variant-numeric: tabular-nums; }
+::selection { background: #1D6AC4; color: #fff; }
+:focus-visible { outline: 3px solid #1D6AC4; outline-offset: 2px; border-radius: 4px; }
+.news-visual {
+  background:
+    radial-gradient(rgba(163,184,213,.22) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #101D3C 0%, #1A3D63 62%, #1D6AC4 130%);
+}
+
+/* ===== 3D-Logo (14.12.2026): ubhra hua naam, saaf parhna =====
+   Schicht-Schatten: helle Oberkante + dunkle Extrusion + weicher Schatten.
+   „Online" in hellem Blau-Verlauf — #1D6AC4 allein hätte auf Navy nur
+   ~3,1:1 Kontrast, der Verlauf bleibt über ~4,5:1 lesbar. */
+.logo-3d {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 1px 0 rgba(179, 207, 229, 0.35),
+    0 2px 0 rgba(10, 25, 49, 0.65),
+    0 3px 5px rgba(0, 0, 0, 0.45);
+}
+.logo-3d-accent {
+  color: #5ea8e8;
+  background: linear-gradient(180deg, #8fc4f5 0%, #5ea8e8 55%, #3d94e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* text-shadow würde durch die transparente Füllung durchscheinen —
+     stattdessen dezenter drop-shadow für die Tiefe. */
+  text-shadow: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+/* Look 1 „Großer Hero" (14.12.2026): tiefer Navy-Verlauf wie
+   public/looks/look-01.html, Karten überlappen den Hero unten. */
+.hero-look1 {
+  background: linear-gradient(130deg, #0a1931 0%, #101d3c 45%, #1a3d63 80%, #1d6ac4 140%);
+}
+.dark .hero-look1 {
+  background: linear-gradient(130deg, #060f22 0%, #0a1931 45%, #101d3c 80%, #1a3d63 140%);
+}
+/* Hero-Überschrift: derselbe 3D-Effekt, feiner dosiert. */
+.hero-3d {
+  text-shadow:
+    0 1px 0 rgba(179, 207, 229, 0.28),
+    0 2px 0 rgba(10, 25, 49, 0.55),
+    0 5px 16px rgba(0, 0, 0, 0.38);
 }

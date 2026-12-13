@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb, CalculatorCard } from "@/components/CalcShell";
+import { Breadcrumb, NewsStyleCard } from "@/components/CalcShell";
 import { CALCULATORS, CATEGORIES, SITE, categorySlug, socialMeta } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function Page() {
               <p className="mt-1 text-sm text-navy-900/75 dark:text-white/75">{cat.description}</p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {calcs.map((c) => (
-                  <CalculatorCard key={c.slug} calc={c} />
+                  <NewsStyleCard key={c.slug} calc={c} />
                 ))}
               </div>
             </section>

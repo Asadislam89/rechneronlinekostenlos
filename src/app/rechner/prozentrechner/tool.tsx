@@ -167,7 +167,7 @@ export default function ProzentTool() {
           Änderung neu auf, damit Rechenweg und Ergebnis nie hinter den
           Eingaben zurückbleiben (live beobachteter Anzeigefehler).
         */}
-        <p key={`text-${out.text}`} className="mt-1 text-2xl font-extrabold text-[#9fcfa8] sm:text-3xl">{out.text}</p>
+        <p key={`text-${out.text}`} className="mt-1 text-2xl font-extrabold text-[#B3CFE5] sm:text-3xl">{out.text}</p>
         <p key={`steps-${out.steps}`} className="mt-2 text-sm text-white/70">Rechenweg: {out.steps}</p>
         {"warn" in out && out.warn && (
           <p className="mt-2 rounded-lg bg-red-500/20 px-3 py-2 text-sm font-semibold text-red-200">{out.warn}</p>

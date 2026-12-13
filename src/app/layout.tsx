@@ -66,10 +66,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#052e23",
+  themeColor: "#101D3C",
 };
 
-/** Theme vor dem ersten Paint setzen (kein Flackern). Standard: hell (Smaragd). */
+/** Theme vor dem ersten Paint setzen (kein Flackern). Standard: hell (Navy). */
 const themeScript = `(function(){try{var t=localStorage.getItem('rok-theme');if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){document.documentElement.classList.remove('dark')}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

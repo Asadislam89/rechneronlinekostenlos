@@ -11,8 +11,8 @@ export const SITE = {
   email: "johnazball@gmail.com",
   inhaber: "Asad Islam",
   adresse: "604 C. Hoare, San Juan, Puerto Rico 00907",
-  updated: "13. Dezember 2026",
-  updatedShort: "13.12.2026",
+  updated: "14. Dezember 2026",
+  updatedShort: "14.12.2026",
 } as const;
 
 

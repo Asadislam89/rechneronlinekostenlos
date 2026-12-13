@@ -183,7 +183,7 @@ export default function RentenTool() {
             */}
             <p
               key={`text-${out.text}`}
-              className="mt-1 text-2xl font-extrabold text-[#9fcfa8] sm:text-3xl"
+              className="mt-1 text-2xl font-extrabold text-[#B3CFE5] sm:text-3xl"
             >
               {out.text}
             </p>

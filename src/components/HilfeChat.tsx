@@ -181,7 +181,7 @@ export default function HilfeChat() {
                   className={`inline-block max-w-[90%] rounded-2xl px-3.5 py-2.5 text-left text-sm leading-relaxed ${
                     n.von === "nutzer"
                       ? "bg-navy-850 text-white"
-                      : "bg-[#eef7e4] text-navy-900 dark:bg-white/10 dark:text-white"
+                      : "bg-[#EAF2FA] text-navy-900 dark:bg-white/10 dark:text-white"
                   }`}
                 >
                   {n.von === "bot" ? mitLinks(n.text, () => setOffen(false)) : n.text}

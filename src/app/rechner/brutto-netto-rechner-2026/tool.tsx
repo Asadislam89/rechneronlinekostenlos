@@ -20,6 +20,7 @@ export default function BruttoNettoTool() {
   const [kinderlos, setKinderlos] = useState(false);
   const [kinder, setKinder] = useState(0);
   const [sachsen, setSachsen] = useState(false);
+  const [kopiert, setKopiert] = useState("");
   const { bump } = useSession();
   const first = useRef(true);
 
@@ -143,7 +144,9 @@ export default function BruttoNettoTool() {
           </p>
         ) : (
           <>
-            <h2 className="text-lg font-bold">Ihr Ergebnis (monatlich)</h2>
+            <div className="overflow-hidden rounded-2xl bg-navy-900 px-5 pb-5 pt-6 text-white dark:bg-navy-950">
+              <span className="tick-line-light -mx-5 -mt-6 mb-4 block" aria-hidden="true" />
+              <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#A3B8D5]">Ihr Ergebnis (monatlich)</h2>
             {/*
               key an den angezeigten Werten: React baut diese Zeilen bei jeder
               Änderung neu auf, damit der angezeigte Wert nie hinter den
@@ -151,17 +154,18 @@ export default function BruttoNettoTool() {
             */}
             <p
               key={`netto-${result.netto}-${result.nettoJahr}-${result.abgabenProzent}`}
-              className="mt-2 text-3xl font-extrabold text-gold-600 sm:text-4xl dark:text-gold-400"
+              className="num mt-2 text-3xl font-extrabold text-white sm:text-4xl"
             >
               Nettogehalt: {fmtEUR(result.netto)} €
             </p>
             <p
               key={`jahr-${result.nettoJahr}`}
-              className="mt-1 text-sm text-navy-900/75 dark:text-white/75"
+              className="num mt-1 text-sm text-[#B3CFE5]"
             >
               = {fmtEUR(result.nettoJahr)} € pro Jahr · Abgaben {fmtEUR(result.abgabenProzent, 1)} %
             </p>
-            <table className="mt-4 w-full text-sm">
+            </div>
+            <table className="num mt-4 w-full text-sm">
               <tbody>
                 {row("Bruttogehalt", `${fmtEUR(result.brutto)} €`)}
                 {row("− Lohnsteuer", `− ${fmtEUR(result.steuerMonat)} €`)}
@@ -177,6 +181,54 @@ export default function BruttoNettoTool() {
                 {row("= Nettogehalt", `${fmtEUR(result.netto)} €`, true)}
               </tbody>
             </table>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="min-h-11 rounded-full bg-navy-850 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
+              >
+                Ergebnis drucken
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const text = `Brutto-Netto-Rechner 2026: ${fmtEUR(result.brutto)} € brutto (Steuerklasse ${klasse}) = ${fmtEUR(result.netto)} € netto pro Monat.`;
+                  try {
+                    await navigator.clipboard.writeText(text);
+                    setKopiert("Ergebnis kopiert.");
+                  } catch {
+                    setKopiert("Kopieren nicht möglich — bitte Ergebnis manuell übernehmen.");
+                  }
+                }}
+                className="min-h-11 rounded-full border border-navy-850 px-5 py-2.5 text-sm font-bold text-navy-850 transition hover:bg-navy-850/5 dark:border-gold-400 dark:text-gold-400"
+              >
+                Ergebnis kopieren
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const url = window.location.href;
+                  try {
+                    if (navigator.share) {
+                      await navigator.share({ title: "Brutto-Netto-Rechner 2026", url });
+                    } else {
+                      await navigator.clipboard.writeText(url);
+                      setKopiert("Link kopiert.");
+                    }
+                  } catch {
+                    /* Teilen abgebrochen — keine Meldung nötig */
+                  }
+                }}
+                className="min-h-11 rounded-full border border-navy-850 px-5 py-2.5 text-sm font-bold text-navy-850 transition hover:bg-navy-850/5 dark:border-gold-400 dark:text-gold-400"
+              >
+                Link teilen
+              </button>
+              {kopiert && (
+                <span className="flex min-h-11 items-center text-sm font-semibold text-gold-600 dark:text-gold-400" aria-live="polite">
+                  {kopiert}
+                </span>
+              )}
+            </div>
             <div className="mt-4 rounded-xl bg-navy-900/5 p-4 text-sm dark:bg-white/5">
               <h4 className="font-bold">So wird die Lohnsteuer berechnet (amtlicher Programmablaufplan 2026)</h4>
               <table className="mt-2 w-full">

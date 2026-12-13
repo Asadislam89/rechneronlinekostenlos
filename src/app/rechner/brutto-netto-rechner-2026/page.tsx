@@ -25,7 +25,7 @@ const RATES: [string, string][] = [
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
       <Breadcrumb
         items={[
           { label: "Startseite", href: "/" },
@@ -42,7 +42,7 @@ export default function Page() {
           Brutto-Netto-Rechner 2026
         </h1>
         <div className="mt-3 flex flex-wrap gap-2">
-          {["Aktualisiert 13.12.2026", "Daten bleiben lokal", "Kostenlos", "Keine Anmeldung"].map((b) => (
+          {["Aktualisiert 13.12.2026", "Kostenlos", "Ohne Anmeldung"].map((b) => (
             <span
               key={b}
               className="rounded-full border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70"
@@ -51,17 +51,19 @@ export default function Page() {
             </span>
           ))}
         </div>
-        <p className="mt-4 text-base leading-relaxed text-navy-900/75 dark:text-white/75">
-          Mit dem kostenlosen Brutto-Netto-Rechner 2026 berechnen Sie in wenigen
-          Sekunden Ihr Nettogehalt aus dem Bruttogehalt — mit Lohnsteuer,
-          Solidaritätszuschlag, Kirchensteuer und allen Sozialabgaben. Einfach
-          Bruttogehalt und Steuerklasse eingeben und sofort das Ergebnis sehen.
-        </p>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <BruttoNettoTool />
       </div>
+
+      <p className="mt-6 text-base leading-relaxed text-navy-900/75 dark:text-white/75">
+        Mit dem kostenlosen Brutto-Netto-Rechner 2026 berechnen Sie in wenigen
+        Sekunden Ihr Nettogehalt aus dem Bruttogehalt — mit Lohnsteuer,
+        Solidaritätszuschlag, Kirchensteuer und allen Sozialabgaben. Einfach
+        Bruttogehalt und Steuerklasse eingeben und sofort das Ergebnis sehen.
+        Ihre Daten bleiben lokal in Ihrem Browser.
+      </p>
 
       <div className="mt-10 space-y-10">
         <section aria-labelledby="so-funktioniert">
