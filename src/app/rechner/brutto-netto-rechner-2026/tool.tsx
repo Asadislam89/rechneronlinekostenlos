@@ -143,7 +143,7 @@ export default function BruttoNettoTool() {
           </p>
         ) : (
           <>
-            <h3 className="text-lg font-bold">Ihr Ergebnis (monatlich)</h3>
+            <h2 className="text-lg font-bold">Ihr Ergebnis (monatlich)</h2>
             {/*
               key an den angezeigten Werten: React baut diese Zeilen bei jeder
               Änderung neu auf, damit der angezeigte Wert nie hinter den

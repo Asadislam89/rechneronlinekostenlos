@@ -60,6 +60,7 @@ export interface CalculatorMeta {
   shortTitle: string;
   description: string;
   category: string;
+  purpose: string; // kurze "Wofür?"-Angabe (Tabelle /alle-rechner)
   categories: string[];
   keywords: string[];
 }
@@ -72,6 +73,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Vom Bruttogehalt zum Nettogehalt — mit Lohnsteuer, Sozialabgaben, Solidaritätszuschlag und Kirchensteuer.",
     category: "Arbeit & Gehalt",
+    purpose: "Gehalt",
     categories: ["Arbeit & Gehalt", "Steuern & MwSt"],
     keywords: ["brutto netto rechner", "nettogehalt berechnen", "lohnsteuer 2026", "gehaltsrechner"],
   },
@@ -82,6 +84,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Prozentwert, Prozentsatz und Grundwert berechnen — auch Rabatt und Aufschlag.",
     category: "Prozent & Rabatt",
+    purpose: "Prozent & Rabatt",
     categories: ["Prozent & Rabatt"],
     keywords: ["prozentrechner", "prozent berechnen", "rabatt berechnen", "prozentwert"],
   },
@@ -92,6 +95,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Netto zu Brutto und Brutto zu Netto — mit 19 % und 7 % Mehrwertsteuer.",
     category: "Steuern & MwSt",
+    purpose: "MwSt 19 % / 7 %",
     categories: ["Steuern & MwSt"],
     keywords: ["mehrwertsteuer rechner", "mwst berechnen", "netto brutto", "umsatzsteuer"],
   },
@@ -102,6 +106,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Arbeitszeit aus Start, Ende und Pause — in Stunden und Minuten, auf die Minute genau.",
     category: "Arbeit & Gehalt",
+    purpose: "Arbeitszeit",
     categories: ["Arbeit & Gehalt", "Mathe & Alltag"],
     keywords: ["arbeitszeitrechner", "arbeitszeit berechnen", "überstunden berechnen", "dezimalstunden"],
   },
@@ -112,6 +117,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Gehalt in Stundenlohn umrechnen — mit Mindestlohn-Vergleich 2026/2027 und Minijob-Check.",
     category: "Arbeit & Gehalt",
+    purpose: "Stundenlohn",
     categories: ["Arbeit & Gehalt"],
     keywords: ["stundenlohnrechner", "stundenlohn berechnen", "mindestlohn 2026", "mindestlohn 2027", "gehalt in stundenlohn umrechnen"],
   },
@@ -122,6 +128,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Gesetzliche Rente schätzen — mit Entgeltpunkten, Rentenwert 2026 (42,52 €), Abschlägen und Netto-Schätzung.",
     category: "Arbeit & Gehalt",
+    purpose: "Rente",
     categories: ["Arbeit & Gehalt"],
     keywords: ["rentenrechner", "rente berechnen", "entgeltpunkte berechnen", "rentenwert 2026", "abschlag rente"],
   },
@@ -132,6 +139,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     description:
       "Kostenloser Taschenrechner für Grundrechenarten und Prozent — direkt im Browser.",
     category: "Mathe & Alltag",
+    purpose: "Mathe",
     categories: ["Mathe & Alltag", "Prozent & Rabatt"],
     keywords: ["taschenrechner online", "rechner online", "taschenrechner kostenlos"],
   },

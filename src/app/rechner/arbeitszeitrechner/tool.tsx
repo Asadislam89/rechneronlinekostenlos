@@ -96,7 +96,7 @@ export default function ArbeitszeitTool() {
           <p className="text-sm font-semibold text-red-600 dark:text-red-400">{result.fehler}</p>
         ) : (
           <>
-            <h3 className="text-lg font-bold">Ihr Ergebnis</h3>
+            <h2 className="text-lg font-bold">Ihr Ergebnis</h2>
             <table className="mt-3 w-full text-sm">
               <tbody>
                 {row("Anwesenheitszeit", minToHM(result.anwesenheit))}

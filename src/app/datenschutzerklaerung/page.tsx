@@ -117,6 +117,13 @@ export default function Page() {
             Marketing-Dienste eingesetzt werden, fragen wir vorher Ihre
             Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
           </p>
+          <p className="mt-2">
+            Auch der Hilfe-Assistent (Chat-Schaltfläche unten rechts) arbeitet
+            ausschließlich lokal in Ihrem Browser: Ihre Fragen werden nicht an
+            einen Server gesendet, nicht gespeichert und nicht ausgewertet; die
+            Antworten sind fest hinterlegt und werden direkt auf Ihrem Gerät
+            ausgewählt.
+          </p>
         </section>
 
         <section>
@@ -126,12 +133,18 @@ export default function Page() {
           <p className="mt-2">
             Das Kontaktformular öffnet Ihr E-Mail-Programm (mailto); die
             Nachricht wird erst durch Sie versendet und bei uns nicht über ein
-            Webformular gespeichert. E-Mails, die Sie uns senden, speichern wir
-            nur so lange, wie es zur Bearbeitung Ihres Anliegens nötig ist,
-            und löschen sie danach, sofern keine gesetzlichen
-            Aufbewahrungspflichten entgegenstehen. Server-Logfiles des
-            Hosting-Anbieters werden von diesem nach seinen Vorgaben
-            gespeichert und danach gelöscht; wir selbst werten sie nicht aus.
+            Webformular gespeichert. Unsere Kontaktadresse ist ein
+            Gmail-Postfach (Google); Ihre E-Mail wird daher von Google
+            verarbeitet, wobei eine Übermittlung in die USA möglich ist. Google
+            ist nach dem EU-U.S. Data Privacy Framework zertifiziert. E-Mails,
+            die Sie uns senden, speichern wir nur so lange, wie es zur
+            Bearbeitung Ihres Anliegens nötig ist, und löschen sie danach,
+            sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+            Server-Logfiles (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite)
+            entstehen nur beim Hosting-Anbieter (siehe Abschnitt 2); wir selbst
+            haben darauf keinen Zugriff, werten sie nicht aus und speichern
+            keine eigenen Logfiles. Der Anbieter löscht seine Logfiles nach
+            seinen eigenen Aufbewahrungsfristen.
           </p>
         </section>
 

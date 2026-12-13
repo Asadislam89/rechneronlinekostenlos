@@ -65,7 +65,7 @@ export function hilfeAntwort(eingabe: string): HilfeAntwort {
       links: TOOL_LINKS,
     };
   }
-  if (hat(q, ["kostenlos", "kosten", "preis", "bezahlen", "abo", "anmeldung", "registrier"])) {
+  if (hat(q, ["kostenlos", "kosten", "kostet", "gratis", "umsonst", "gebuehr", "preis", "bezahlen", "abo", "anmeldung", "registrier"])) {
     return {
       text: "Ja, alle 7 Rechner sind kostenlos und ohne Anmeldung nutzbar. Es gibt kein Abo und keine versteckten Kosten.",
       links: [{ label: "Alle Rechner ansehen", href: "/alle-rechner" }],
@@ -95,7 +95,26 @@ export function hilfeAntwort(eingabe: string): HilfeAntwort {
       links: [{ label: "Rentenrechner öffnen", href: "/rechner/rentenrechner" }],
     };
   }
-  if (hat(q, ["brutto", "netto", "gehalt", "lohnsteuer", "steuerklasse", "soli", "kirchensteuer", "vorsorgepauschale"])) {
+  // MwSt vor Brutto-Netto/Prozent prüfen: „Mehrwertsteuer 19 Prozent
+  // von 100" darf nicht beim Prozentrechner landen.
+  if (hat(q, ["mehrwertsteuer", "mwst", "umsatzsteuer", "19 %", "19%", "7 %", "7%"])) {
+    const zahlen = (q.match(/\d+(?:[.,]\d+)?/g) ?? []).map((z) =>
+      parseFloat(z.replace(".", "").replace(",", ".")),
+    );
+    const satz = zahlen.includes(7) && !zahlen.includes(19) ? 7 : 19;
+    const betrag = zahlen.find((z) => z !== 19 && z !== 7);
+    const eur = (n: number) =>
+      n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const rechnung =
+      betrag !== undefined && betrag > 0
+        ? ` Für Ihre Zahlen: ${eur(betrag)} € netto + ${satz} % Mehrwertsteuer (${eur((betrag * satz) / 100)} €) = ${eur(betrag * (1 + satz / 100))} € brutto.`
+        : " Beispiel: 100 € netto + 19 % = 119,00 € brutto.";
+    return {
+      text: `Der Mehrwertsteuer-Rechner rechnet Netto zu Brutto und zurück — mit 19 % Normalsatz und 7 % ermäßigtem Satz.${rechnung}`,
+      links: [{ label: "Mehrwertsteuer-Rechner öffnen", href: "/rechner/mehrwertsteuer-rechner" }],
+    };
+  }
+  if (hat(q, ["brutto", "bruto", "netto", "neto", "gehalt", "lohnsteuer", "steuerklasse", "soli", "kirchensteuer", "vorsorgepauschale"])) {
     return {
       text: "Der Brutto-Netto-Rechner 2026 berechnet Ihr Nettogehalt nach dem amtlichen Programmablaufplan (PAP) 2026 des BMF — inklusive Vorsorgepauschale, allen Steuerklassen, Kinderzahl, Sachsen-Pflegebeitrag, Solidaritätszuschlag und Kirchensteuer. Beispiel: 4.500 € brutto, Steuerklasse I, kinderlos → 2.871,09 € netto. Abweichungen sind möglich, wenn Ihre Krankenkasse einen anderen Zusatzbeitrag als den Durchschnitt (2,9 %) verlangt oder ELStAM-Freibeträge eingetragen sind.",
       links: [{ label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" }],
@@ -117,12 +136,6 @@ export function hilfeAntwort(eingabe: string): HilfeAntwort {
     return {
       text: "Der Prozentrechner berechnet Prozentwert, Prozentsatz, Grundwert sowie Rabatt und Aufschlag — jeweils mit Rechenweg. Beispiel: 20 % von 250 € = 50 €.",
       links: [{ label: "Prozentrechner öffnen", href: "/rechner/prozentrechner" }],
-    };
-  }
-  if (hat(q, ["mehrwertsteuer", "mwst", "umsatzsteuer", "19 %", "19%", "7 %", "7%"])) {
-    return {
-      text: "Der Mehrwertsteuer-Rechner rechnet Netto zu Brutto und zurück — mit 19 % Normalsatz und 7 % ermäßigtem Satz. Beispiel: 100 € netto + 19 % = 119,00 € brutto.",
-      links: [{ label: "Mehrwertsteuer-Rechner öffnen", href: "/rechner/mehrwertsteuer-rechner" }],
     };
   }
   if (hat(q, ["arbeitszeit", "pause", "ueberstunden", "schicht"])) {

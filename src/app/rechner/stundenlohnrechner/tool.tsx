@@ -82,6 +82,8 @@ export default function StundenlohnTool() {
       warnungen.push("Mehr als 168 Stunden hat eine Woche nicht — die Wochenstunden wurden auf 168 begrenzt.");
     if (urlaubstageRoh > 260)
       warnungen.push("Mehr als 260 Urlaubstage pro Jahr sind nicht plausibel (5-Tage-Woche) — der Wert wurde auf 260 begrenzt.");
+    if (urlaubstage >= 260)
+      warnungen.push("Achtung: Bei 260 Urlaubstagen bleiben 0 Arbeitstage übrig — der effektive Stundenlohn beträgt dann 0,00 €. Bitte Urlaubstage prüfen.");
     const fmtStd = (n: number) =>
       n.toLocaleString("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
@@ -268,7 +270,7 @@ export default function StundenlohnTool() {
 
       {r && (
         <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10">
-          <h3 className="text-lg font-bold">Aufschlüsselung</h3>
+          <h2 className="text-lg font-bold">Aufschlüsselung</h2>
           <table className="mt-3 w-full text-sm">
             <tbody>
               {row("Stunden im Monat", `${fmtNum(r.monatsstunden)} Std.`)}

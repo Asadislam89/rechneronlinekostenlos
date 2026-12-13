@@ -196,7 +196,7 @@ export default function RentenTool() {
 
       {r && (
         <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10">
-          <h3 className="text-lg font-bold">Aufschlüsselung</h3>
+          <h2 className="text-lg font-bold">Aufschlüsselung</h2>
           <table className="mt-3 w-full text-sm">
             <tbody>
               {row("Regelaltersgrenze für Ihr Geburtsjahr", alterText(r.regelaltersgrenzeMonate))}

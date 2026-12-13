@@ -63,6 +63,7 @@ export default function ProzentTool() {
       const gv = parseDE(g);
       return {
         text: `${fmtPct(pv)} % von ${fmtEUR(gv)} € = ${fmtEUR(prozentwert(pv, gv))} €`,
+        warn: pv < 0 || gv < 0 ? "Achtung: Negative Eingaben — bitte prüfen." : undefined,
         steps: `W = G × p / 100 = ${fmtEUR(gv)} × ${fmtPct(pv)} / 100 = ${fmtEUR(prozentwert(pv, gv))} €`,
       };
     }
@@ -71,6 +72,7 @@ export default function ProzentTool() {
       const gv = parseDE(g);
       return {
         text: gv === 0 ? "Bitte Grundwert größer als 0 eingeben." : `${fmtEUR(wv)} € von ${fmtEUR(gv)} € = ${fmtEUR(prozentsatz(wv, gv))} %`,
+        warn: wv < 0 || gv < 0 ? "Achtung: Negative Eingaben — bitte prüfen." : undefined,
         steps: gv === 0 ? "Durch 0 kann nicht geteilt werden." : `p = W / G × 100 = ${fmtEUR(wv)} / ${fmtEUR(gv)} × 100 = ${fmtEUR(prozentsatz(wv, gv))} %`,
       };
     }
@@ -79,6 +81,7 @@ export default function ProzentTool() {
       const pv = parseDE(p);
       return {
         text: pv === 0 ? "Bitte Prozentsatz größer als 0 eingeben." : `Grundwert = ${fmtEUR(grundwert(wv, pv))} €`,
+        warn: wv < 0 || pv < 0 ? "Achtung: Negative Eingaben — bitte prüfen." : undefined,
         steps: pv === 0 ? "Durch 0 kann nicht geteilt werden." : `G = W × 100 / p = ${fmtEUR(wv)} × 100 / ${fmtPct(pv)} = ${fmtEUR(grundwert(wv, pv))} €`,
       };
     }

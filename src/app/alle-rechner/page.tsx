@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/CalcShell";
 import { AllCalculatorsGrid } from "@/components/CalcShell";
-import { CATEGORIES, SITE, socialMeta } from "@/lib/data";
+import { CALCULATORS, CATEGORIES, SITE, calcUrl, socialMeta } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Alle Rechner im Überblick",
@@ -38,36 +38,13 @@ export default function Page() {
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-navy-900/10 dark:border-white/10">
-              <td className="py-2 pr-3 font-semibold"><a href="/rechner/brutto-netto-rechner-2026" className="underline hover:text-gold-600 dark:hover:text-gold-300">Brutto-Netto-Rechner 2026</a></td>
-              <td className="py-2 pr-3">Gehalt</td>
-              <td className="py-2">Arbeit & Gehalt</td>
-            </tr>
-            <tr className="border-b border-navy-900/10 dark:border-white/10">
-              <td className="py-2 pr-3 font-semibold"><a href="/rechner/prozentrechner" className="underline hover:text-gold-600 dark:hover:text-gold-300">Prozentrechner</a></td>
-              <td className="py-2 pr-3">Prozent & Rabatt</td>
-              <td className="py-2">Prozent & Rabatt</td>
-            </tr>
-            <tr className="border-b border-navy-900/10 dark:border-white/10">
-              <td className="py-2 pr-3 font-semibold"><a href="/rechner/mehrwertsteuer-rechner" className="underline hover:text-gold-600 dark:hover:text-gold-300">Mehrwertsteuer-Rechner</a></td>
-              <td className="py-2 pr-3">MwSt 19 % / 7 %</td>
-              <td className="py-2">Steuern & MwSt</td>
-            </tr>
-            <tr className="border-b border-navy-900/10 dark:border-white/10">
-              <td className="py-2 pr-3 font-semibold"><a href="/rechner/arbeitszeitrechner" className="underline hover:text-gold-600 dark:hover:text-gold-300">Arbeitszeitrechner</a></td>
-              <td className="py-2 pr-3">Arbeitszeit</td>
-              <td className="py-2">Arbeit & Gehalt</td>
-            </tr>
-            <tr className="border-b border-navy-900/10 dark:border-white/10">
-              <td className="py-2 pr-3 font-semibold"><a href="/rechner/stundenlohnrechner" className="underline hover:text-gold-600 dark:hover:text-gold-300">Stundenlohnrechner</a></td>
-              <td className="py-2 pr-3">Stundenlohn</td>
-              <td className="py-2">Arbeit & Gehalt</td>
-            </tr>
-            <tr className="border-b border-navy-900/10 dark:border-white/10">
-              <td className="py-2 pr-3 font-semibold"><a href="/rechner/taschenrechner-online" className="underline hover:text-gold-600 dark:hover:text-gold-300">Taschenrechner online</a></td>
-              <td className="py-2 pr-3">Mathe</td>
-              <td className="py-2">Mathe & Alltag</td>
-            </tr>
+            {CALCULATORS.map((c) => (
+              <tr key={c.slug} className="border-b border-navy-900/10 dark:border-white/10">
+                <td className="py-2 pr-3 font-semibold"><a href={calcUrl(c.slug)} className="underline hover:text-gold-600 dark:hover:text-gold-300">{c.title}</a></td>
+                <td className="py-2 pr-3">{c.purpose}</td>
+                <td className="py-2">{c.category}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
