@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieBar from "@/components/CookieBar";
+import HilfeChat from "@/components/HilfeChat";
 import { SessionProvider } from "@/components/Providers";
 import { SITE } from "@/lib/data";
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | RechnerOnlineKostenlos",
   },
   description:
-    "Kostenlose Online-Rechner: Brutto-Netto, Prozent, Mehrwertsteuer, Arbeitszeit und Taschenrechner — schnell, genau und ohne Anmeldung, direkt im Browser.",
+    "Kostenlose Online-Rechner: Brutto-Netto, Stundenlohn, Rente, Prozent, Mehrwertsteuer, Arbeitszeit und Taschenrechner — kostenlos und ohne Anmeldung, direkt im Browser.",
   keywords: [
     "Online Rechner",
     "Brutto Netto Rechner",
@@ -34,6 +35,10 @@ export const metadata: Metadata = {
     "Taschenrechner online",
   ],
   authors: [{ name: SITE.inhaber }],
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
@@ -48,6 +53,13 @@ export const metadata: Metadata = {
         alt: "RechnerOnlineKostenlos — Kostenlose Online-Rechner für Deutschland",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RechnerOnlineKostenlos — Kostenlose Online-Rechner für Deutschland",
+    description:
+      "Kostenlose Online-Rechner für Gehalt, Rente, Prozent, MwSt. und Zeit — ohne Anmeldung, direkt im Browser.",
+    images: [`${SITE.url}/og-image.png`],
   },
 };
 
@@ -72,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex-1">{children}</main>
           <Footer />
           <CookieBar />
+          <HilfeChat />
         </SessionProvider>
       </body>
     </html>

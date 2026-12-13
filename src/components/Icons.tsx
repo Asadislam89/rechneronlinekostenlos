@@ -54,6 +54,14 @@ export function CalcIcon({ slug, className = "h-8 w-8" }: { slug: string; classN
           <path d="M8 5h16l-8 11 8 11H8l8-11z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
         </svg>
       );
+    case "rentenrechner":
+      return (
+        <svg {...common}>
+          <path d="M7 27V15a9 9 0 0 1 18 0v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M4 27h24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M16 15v6M12.5 18h7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>

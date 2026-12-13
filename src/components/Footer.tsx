@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/data";
 import { LogoIcon } from "./Icons";
+import { ResetSettingsButton } from "./CookieBar";
 
 /** Kompakte Fußzeile wie im freigegebenen Smaragd-Dummy:
     Marken-Zeile + Urheberrecht. Rechtliche Links nur Impressum,
@@ -21,19 +22,20 @@ export default function Footer() {
             lokal in Ihrem Browser — Ihre Daten werden nie gesendet.
           </p>
         </div>
-        <p className="mt-4 text-center text-xs text-navy-900/50 sm:text-left dark:text-white/50">
-          Datenquellen: BMF · EStG · Destatis · SGB V/VI · UStG · ArbZG
+        <p className="mt-4 text-center text-xs text-navy-900/70 sm:text-left dark:text-white/70">
+          Datenquellen je Rechner auf der jeweiligen Seite (u. a. BMF, EStG, SGB V/VI, UStG, ArbZG)
         </p>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-navy-900/10 pt-5 text-xs leading-relaxed text-navy-900/70 sm:flex-row dark:border-white/10 dark:text-white/50">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-navy-900/10 pt-5 text-xs leading-relaxed text-navy-900/70 sm:flex-row dark:border-white/10 dark:text-white/70">
           <p>
             © 2026 {SITE.name} — Alle Rechte vorbehalten. Alle Angaben und
             Berechnungen ohne Gewähr. Ergebnisse sind unverbindliche Richtwerte.
           </p>
-          <p className="flex items-center gap-4 text-sm font-semibold">
-            <Link href="/impressum" className="hover:text-gold-600 dark:hover:text-gold-300">Impressum</Link>
-            <Link href="/datenschutzerklaerung" className="hover:text-gold-600 dark:hover:text-gold-300">Datenschutz</Link>
-            <Link href="/kontakt" className="hover:text-gold-600 dark:hover:text-gold-300">Kontakt</Link>
+          <p className="flex flex-wrap items-center justify-center gap-x-4 text-sm font-semibold">
+            <Link href="/impressum" className="inline-flex min-h-11 items-center hover:text-gold-600 dark:hover:text-gold-300">Impressum</Link>
+            <Link href="/datenschutzerklaerung" className="inline-flex min-h-11 items-center hover:text-gold-600 dark:hover:text-gold-300">Datenschutz</Link>
+            <Link href="/kontakt" className="inline-flex min-h-11 items-center hover:text-gold-600 dark:hover:text-gold-300">Kontakt</Link>
+            <ResetSettingsButton />
           </p>
         </div>
       </div>

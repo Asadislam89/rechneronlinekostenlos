@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CALCULATORS, CATEGORIES, SITE } from "@/lib/data";
+import { CALCULATORS, CATEGORIES, SITE, categorySlug, socialMeta } from "@/lib/data";
 import { calcUrl } from "@/lib/data";
 import { SearchBox } from "@/components/Header";
 import SessionCounterLine from "@/components/SessionCounter";
@@ -10,8 +10,9 @@ import { CalcIcon, CheckIcon } from "@/components/Icons";
 export const metadata: Metadata = {
   title: "Kostenlose Online-Rechner für Deutschland",
   description:
-    "Brutto-Netto-Rechner 2026, Stundenlohnrechner, Prozentrechner, Mehrwertsteuer-Rechner, Arbeitszeitrechner und Taschenrechner — kostenlos, ohne Anmeldung, direkt im Browser.",
+    "Brutto-Netto-Rechner 2026, Stundenlohnrechner, Rentenrechner, Prozentrechner, Mehrwertsteuer-Rechner, Arbeitszeitrechner und Taschenrechner — kostenlos, ohne Anmeldung, direkt im Browser.",
   alternates: { canonical: SITE.url },
+  ...socialMeta("", "Kostenlose Online-Rechner für Deutschland", "Brutto-Netto-Rechner 2026, Stundenlohnrechner, Rentenrechner, Prozentrechner, Mehrwertsteuer-Rechner, Arbeitszeitrechner und Taschenrechner — kostenlos, ohne Anmeldung, direkt im Browser."),
 };
 
 /** Organization + WebSite JSON-LD für die Startseite. */
@@ -47,6 +48,7 @@ const POPULAR_PILLS = [
   { label: "Prozentrechner", href: "/rechner/prozentrechner", icon: "%" },
   { label: "Mehrwertsteuer-Rechner", href: "/rechner/mehrwertsteuer-rechner", icon: "§" },
   { label: "Arbeitszeitrechner", href: "/rechner/arbeitszeitrechner", icon: "◷" },
+  { label: "Rentenrechner", href: "/rechner/rentenrechner", icon: "€" },
   { label: "Taschenrechner", href: "/rechner/taschenrechner-online", icon: "▦" },
 ];
 
@@ -59,24 +61,24 @@ export default function Home() {
         <div className="hero-dots">
           <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:py-20">
             <span className="inline-block rounded-full border border-gold-400/60 bg-gold-500/15 px-4 py-1.5 text-sm font-bold text-gold-400">
-              6 kostenlose Rechner
+              {CALCULATORS.length} kostenlose Rechner
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Der richtige Rechner für jede Frage.
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Schnell, kostenlos und ohne Anmeldung. Finde den passenden
-              Rechner für Lohn, Prozent, Mehrwertsteuer und Zeit.
+              Schnell, kostenlos und ohne Anmeldung. Finden Sie den passenden
+              Rechner für Lohn, Rente, Prozent, Mehrwertsteuer und Zeit.
             </p>
             <div className="mx-auto mt-7 max-w-2xl">
               <SearchBox showButton placeholder="Rechner suchen … z. B. Brutto-Netto, Prozent, MwSt." />
             </div>
-            <div className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Beliebte Rechner">
+            <div className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Rechner-Schnellwahl">
               {POPULAR_PILLS.map((p) => (
                 <Link
                   key={p.label}
                   href={p.href}
-                  className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-navy-900 shadow-sm transition hover:bg-navy-850/10"
+                  className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 shadow-sm transition hover:bg-navy-850/10"
                 >
                   <span className="font-bold text-gold-600" aria-hidden="true">{p.icon}</span>
                   {p.label}
@@ -99,7 +101,7 @@ export default function Home() {
       <section className="border-b border-navy-900/10 bg-white dark:border-white/10 dark:bg-navy-900">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <p className="text-center font-mono text-sm font-bold tracking-wide text-gold-600 sm:text-base dark:text-gold-400">
-            {CALCULATORS.length} Rechner · {CATEGORIES.length} Kategorien · Deutsch · 0 Tracking
+            {CALCULATORS.length} Rechner · {CATEGORIES.length} Kategorien · Deutsch · kein Tracking
           </p>
         </div>
       </section>
@@ -107,9 +109,9 @@ export default function Home() {
       {/* BELIEBTE RECHNER */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="beliebt-titel">
         <h2 id="beliebt-titel" className="text-2xl font-bold sm:text-3xl">
-          Beliebte Rechner
+          Alle Rechner im Überblick
         </h2>
-        <p className="mt-2 text-sm text-navy-900/65 dark:text-white/65">
+        <p className="mt-2 text-sm text-navy-900/75 dark:text-white/75">
           Alle {CALCULATORS.length} Rechner · kostenlos · ohne Anmeldung
         </p>
         <div className="mt-6">
@@ -126,7 +128,7 @@ export default function Home() {
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.name}
-              href="/kategorien"
+              href={`/kategorien#${categorySlug(cat.name)}`}
               className="group rounded-[20px] border border-navy-900/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-navy-850"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400">
@@ -135,11 +137,11 @@ export default function Home() {
               <span className="mt-3 block text-lg font-bold group-hover:text-gold-600 dark:group-hover:text-gold-300">
                 {cat.name}
               </span>
-              <span className="mt-1 block text-sm text-navy-900/65 dark:text-white/65">
+              <span className="mt-1 block text-sm text-navy-900/75 dark:text-white/75">
                 {cat.description}
               </span>
               <span className="mt-2 block text-sm font-bold text-gold-600 dark:text-gold-400">
-                {cat.count} Rechner
+                {CALCULATORS.filter((c) => c.categories.includes(cat.name)).length} Rechner
               </span>
             </Link>
           ))}
@@ -169,8 +171,8 @@ export default function Home() {
             <strong>Destatis</strong>&nbsp;Statistisches Bundesamt
           </span>
         </div>
-        <p className="mt-3 text-center text-xs text-navy-900/55 dark:text-white/55">
-          100% Datenschutz — Berechnung lokal · Aktualisiert für 2026
+        <p className="mt-3 text-center text-xs text-navy-900/75 dark:text-white/75">
+          Berechnung lokal in Ihrem Browser · kein Tracking · Aktualisiert für 2026
         </p>
       </section>
 
@@ -188,11 +190,11 @@ export default function Home() {
           ].map((x) => (
             <div key={x.t} className="rounded-[20px] border border-navy-900/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-850">
               <h3 className="font-bold">{x.t}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-navy-900/65 dark:text-white/65">{x.d}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">{x.d}</p>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center text-xs leading-relaxed text-navy-900/55 dark:text-white/55">
+        <p className="mt-8 text-center text-xs leading-relaxed text-navy-900/75 dark:text-white/75">
           Stand: {SITE.updated}. Alle Ergebnisse sind unverbindliche Richtwerte. Für
           verbindliche Auskünfte wenden Sie sich bitte an Ihren Steuerberater oder
           Ihre Krankenkasse. Mehr über uns:{" "}

@@ -11,9 +11,43 @@ export const SITE = {
   email: "johnazball@gmail.com",
   inhaber: "Asad Islam",
   adresse: "604 C. Hoare, San Juan, Puerto Rico 00907",
-  updated: "11. Dezember 2026",
-  updatedShort: "11.12.2026",
+  updated: "13. Dezember 2026",
+  updatedShort: "13.12.2026",
 } as const;
+
+
+/**
+ * Vollständige Social-Meta (Open Graph + Twitter) für eine Seite —
+ * inkl. og:image, og:url, og:locale, og:type. In Metadata spreizen:
+ *   export const metadata = { title, description, ...socialMeta(...) }
+ */
+export function socialMeta(path: string, title: string, description: string) {
+  const url = `${SITE.url}${path}`;
+  return {
+    openGraph: {
+      type: "website" as const,
+      locale: "de_DE",
+      siteName: SITE.name,
+      url,
+      title,
+      description,
+      images: [
+        {
+          url: `${SITE.url}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "RechnerOnlineKostenlos — Kostenlose Online-Rechner für Deutschland",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [`${SITE.url}/og-image.png`],
+    },
+  };
+}
 
 export interface FaqItem {
   q: string;
@@ -82,6 +116,16 @@ export const CALCULATORS: CalculatorMeta[] = [
     keywords: ["stundenlohnrechner", "stundenlohn berechnen", "mindestlohn 2026", "mindestlohn 2027", "gehalt in stundenlohn umrechnen"],
   },
   {
+    slug: "rentenrechner",
+    title: "Rentenrechner",
+    shortTitle: "Rente",
+    description:
+      "Gesetzliche Rente schätzen — mit Entgeltpunkten, Rentenwert 2026 (42,52 €), Abschlägen und Netto-Schätzung.",
+    category: "Arbeit & Gehalt",
+    categories: ["Arbeit & Gehalt"],
+    keywords: ["rentenrechner", "rente berechnen", "entgeltpunkte berechnen", "rentenwert 2026", "abschlag rente"],
+  },
+  {
     slug: "taschenrechner-online",
     title: "Taschenrechner online",
     shortTitle: "Taschenrechner",
@@ -103,7 +147,7 @@ export const CATEGORIES: Category[] = [
   {
     name: "Arbeit & Gehalt",
     description: "Gehalt, Arbeitszeit und alles rund um den Job.",
-    count: 3,
+    count: 4,
   },
   {
     name: "Prozent & Rabatt",
@@ -121,6 +165,15 @@ export const CATEGORIES: Category[] = [
     count: 2,
   },
 ];
+
+/** URL-Anker einer Kategorie, z. B. "Arbeit & Gehalt" -> "arbeit-gehalt". */
+export function categorySlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export function calcBySlug(slug: string): CalculatorMeta | undefined {
   return CALCULATORS.find((c) => c.slug === slug);
@@ -185,7 +238,7 @@ export const FAQ_PROZENT: FaqItem[] = [
 export const FAQ_MWST: FaqItem[] = [
   {
     q: "Wie hoch ist die Mehrwertsteuer in Deutschland?",
-    a: "Der Normalsatz beträgt 19 %. Der ermäßigte Satz von 7 % gilt unter anderem für Lebensmittel, Bücher, Zeitungen und Fahrten im öffentlichen Nahverkehr.",
+    a: "Der Normalsatz beträgt 19 %. Der ermäßigte Satz von 7 % gilt unter anderem für Lebensmittel, Bücher, Zeitungen und Fahrten im öffentlichen Personennahverkehr.",
   },
   {
     q: "Wie rechnet man von Netto zu Brutto?",
@@ -201,7 +254,7 @@ export const FAQ_MWST: FaqItem[] = [
   },
   {
     q: "Wann gilt der ermäßigte Steuersatz von 7 %?",
-    a: "Der ermäßigte Satz gilt unter anderem für Grundnahrungsmittel, Bücher, Zeitungen, Zeitschriften, Hotelübernachtungen und den Personennahverkehr. Im Zweifel fragen Sie Ihren Steuerberater.",
+    a: "Der ermäßigte Satz gilt unter anderem für Grundnahrungsmittel, Bücher, Zeitungen, Zeitschriften, Hotelübernachtungen und den öffentlichen Personennahverkehr (Fernverkehr nur unter bestimmten Bedingungen). Im Zweifel fragen Sie Ihren Steuerberater.",
   },
 ];
 
@@ -258,7 +311,7 @@ export const FAQ_TASCHENRECHNER: FaqItem[] = [
   },
   {
     q: "Kann ich mit der Tastatur rechnen?",
-    a: "Ja. Ziffern, +, −, *, /, Komma und Enter funktionieren direkt auf dieser Seite, sobald Sie einmal auf den Taschenrechner geklickt haben.",
+    a: "Ja. Ziffern, +, −, *, /, Komma und Enter funktionieren direkt auf dieser Seite, sobald der Taschenrechner aktiv ist (einmal hineinklicken oder Tab-Taste). In Such- und Eingabefeldern tippen Sie normal weiter.",
   },
   {
     q: "Was macht die %-Taste?",
@@ -270,6 +323,29 @@ export const FAQ_TASCHENRECHNER: FaqItem[] = [
   },
   {
     q: "Werden meine Eingaben gespeichert oder gesendet?",
-    a: "Nein. Alle Berechnungen laufen ausschließlich in Ihrem Browser. Es werden keine Daten eingegeben, gespeichert oder an einen Server gesendet.",
+    a: "Nein. Alle Berechnungen laufen ausschließlich in Ihrem Browser. Ihre Eingaben werden weder gespeichert noch an einen Server gesendet.",
+  },
+];
+
+export const FAQ_RENTEN: FaqItem[] = [
+  {
+    q: "Wie wird die gesetzliche Rente berechnet?",
+    a: "Monatsrente = Entgeltpunkte × Zugangsfaktor × aktueller Rentenwert × Rentenartfaktor (Rentenformel, § 64 SGB VI). Bei einer Altersrente zur Regelaltersgrenze sind Zugangs- und Rentenartfaktor jeweils 1,0. Ein Entgeltpunkt entsteht für ein Jahr mit genau dem Durchschnittsentgelt aller Versicherten — 2026 vorläufig 51.944 € brutto.",
+  },
+  {
+    q: "Wie viel ist ein Entgeltpunkt 2026 wert?",
+    a: "Der aktuelle Rentenwert beträgt seit 1. Juli 2026 bundeseinheitlich 42,52 € je Entgeltpunkt (vorher 40,79 €, Rentenanpassung +4,24 %). Die Standardrente mit 45 Entgeltpunkten liegt damit bei 1.913,40 € brutto im Monat.",
+  },
+  {
+    q: "Wie hoch ist der Abschlag bei vorzeitigem Rentenbeginn?",
+    a: "Für jeden Monat vor der Regelaltersgrenze sinkt die Rente dauerhaft um 0,3 % (§ 77 SGB VI). Wer ab Jahrgang 1964 mit 63 statt 67 Jahren geht, verliert 48 × 0,3 % = 14,4 %. Umgekehrt gibt es für jeden Monat späteren Beginns 0,5 % Zuschlag.",
+  },
+  {
+    q: "Wann erreiche ich die Regelaltersgrenze?",
+    a: "Das hängt vom Geburtsjahr ab (§ 35, § 235 SGB VI): Jahrgang 1958 mit 66 Jahren, danach steigt die Grenze um zwei Monate je Jahrgang. Ab Jahrgang 1964 gilt die Regelaltersgrenze von 67 Jahren.",
+  },
+  {
+    q: "Was geht von der Bruttorente noch ab?",
+    a: "Pflichtversicherte Rentner (KVdR) zahlen die Hälfte des Krankenversicherungsbeitrags — mit dem durchschnittlichen Zusatzbeitrag 2026 von 2,9 % sind das 8,75 % der Rente. Dazu kommt die Pflegeversicherung mit 3,6 % (kinderlos 4,2 %), die Rentner allein tragen. Steuern können zusätzlich anfallen und sind in der Schätzung nicht enthalten.",
   },
 ];

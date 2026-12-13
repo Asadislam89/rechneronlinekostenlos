@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/CalcShell";
 import { AllCalculatorsGrid } from "@/components/CalcShell";
-import { CATEGORIES, SITE } from "@/lib/data";
+import { CATEGORIES, SITE, socialMeta } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Alle Rechner im Überblick",
   description:
     "Alle kostenlosen Online-Rechner von RechnerOnlineKostenlos auf einen Blick — ohne Anmeldung, direkt im Browser.",
   alternates: { canonical: `${SITE.url}/alle-rechner` },
+  ...socialMeta("/alle-rechner", "Alle Rechner im Überblick", "Alle kostenlosen Online-Rechner von RechnerOnlineKostenlos auf einen Blick — ohne Anmeldung, direkt im Browser."),
 };
 
 export default function Page() {
@@ -23,7 +24,7 @@ export default function Page() {
       </p>
 
       <div className="mt-8">
-        <AllCalculatorsGrid />
+        <AllCalculatorsGrid hideAllLink />
       </div>
 
       <h2 className="mt-12 text-2xl font-bold">Alle Rechner auf einen Blick</h2>
@@ -71,7 +72,7 @@ export default function Page() {
         </table>
       </div>
 
-      <p className="mt-8 text-center text-xs leading-relaxed text-navy-900/55 dark:text-white/55">
+      <p className="mt-8 text-center text-xs leading-relaxed text-navy-900/75 dark:text-white/75">
         Stand: {SITE.updated}. Alle Ergebnisse sind unverbindliche Richtwerte.
       </p>
       <p className="mt-4 text-xs">
