@@ -14,6 +14,7 @@ type NewsItem = {
   quelle: string;
   quelleUrl: string;
   datum: string;
+  jahr: string;
   rechner: { label: string; href: string };
   icon: "euro" | "rente" | "steuer" | "sozial";
 };
@@ -21,13 +22,36 @@ type NewsItem = {
 const MELDUNGEN: NewsItem[] = [
   {
     rubrik: "Mindestlohn",
-    titel: "Mindestlohn 2026: 13,90 € pro Stunde — 2027 steigt er auf 14,60 €",
-    text: "Seit dem 1. Januar 2026 liegt der gesetzliche Mindestlohn bei 13,90 € brutto pro Stunde. Ob Ihr Gehalt darüber liegt, prüfen Sie in wenigen Sekunden mit unserem Stundenlohnrechner.",
-    quelle: "BMAS — Fünfte Mindestlohnanpassungsverordnung (MiLoV5)",
-    quelleUrl: "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/fuenfte-mindestlohnanpassungsverordnung-milov5.html",
-    datum: "Gilt ab 01.01.2026 · Stand: 14.12.2026",
+    titel: "Mindestlohn steigt auf 14,60 € — Minijob-Grenze 633 €",
+    text: "Ab dem 1. Januar 2027 liegt der gesetzliche Mindestlohn bei 14,60 € brutto pro Stunde. Damit steigt auch die Minijob-Grenze auf 633 € im Monat.",
+    quelle: "Minijob-Zentrale — Minijob 2027: Verdienstgrenze und Mindestlohn steigen",
+    quelleUrl: "https://magazin.minijob-zentrale.de/minijob-grenze-2027/",
+    datum: "Gilt ab 01.01.2027 · Stand: 14.12.2026",
+    jahr: "2027",
     rechner: { label: "Stundenlohnrechner öffnen", href: "/rechner/stundenlohnrechner" },
     icon: "euro",
+  },
+  {
+    rubrik: "Sozialversicherung",
+    titel: "Beitragsbemessungsgrenzen 2027: 8.850 € und 6.375 €",
+    text: "Ab 2027 werden Renten- und Arbeitslosenbeiträge bis 8.850 € Monatslohn berechnet, Krankenbeiträge bis 6.375 €. Der durchschnittliche Zusatzbeitrag bleibt bei 2,9 %. Der Bundesrat hat zugestimmt. Unser Rechner nutzt noch die Werte für 2026.",
+    quelle: "BMAS — Bundeskabinett beschließt Sozialversicherungsrechengrößen 2027",
+    quelleUrl: "https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/bundeskabinett-beschliesst-sozialversicherungsrechengroessen-2027.html",
+    datum: "Gilt ab 01.01.2027 · Stand: 14.12.2026",
+    jahr: "2027",
+    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
+    icon: "sozial",
+  },
+  {
+    rubrik: "Steuern",
+    titel: "Lohnsteuer Januar 2027: vorerst nach den Regeln von 2026",
+    text: "Für den Lohnsteuerabzug ab Januar 2027 hat das Bundesfinanzministerium eine Übergangsregelung festgelegt. Die endgültigen Programmablaufpläne für 2027 stehen noch aus.",
+    quelle: "BMF — Berechnung der Lohnsteuer ab Januar 2027 (Schreiben vom 04.12.2026)",
+    quelleUrl: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.html",
+    datum: "Gilt ab Januar 2027 · Stand: 14.12.2026",
+    jahr: "2027",
+    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
+    icon: "steuer",
   },
   {
     rubrik: "Rente",
@@ -36,28 +60,9 @@ const MELDUNGEN: NewsItem[] = [
     quelle: "Deutsche Rentenversicherung — Rentenanpassung 2026",
     quelleUrl: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260429-rentenanpassung-2026-bundeskabinett.html",
     datum: "Gilt ab 01.07.2026 · Stand: 14.12.2026",
+    jahr: "2026",
     rechner: { label: "Rentenrechner öffnen", href: "/rechner/rentenrechner" },
     icon: "rente",
-  },
-  {
-    rubrik: "Steuern",
-    titel: "Lohnsteuer 2026: Amtlicher Programmablaufplan des BMF gilt",
-    text: "Die Lohnsteuer wird 2026 nach dem amtlichen Programmablaufplan (PAP) des Bundesfinanzministeriums berechnet, inklusive Vorsorgepauschale. Unser Brutto-Netto-Rechner rechnet bereits mit diesen Werten.",
-    quelle: "BMF — Programmablaufplan 2026, Anlage 1 (Stand 12.11.2025)",
-    quelleUrl: "https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Programmablaufplan-2026/Programmablaufplan-2026-Anlage1.pdf?__blob=publicationFile&v=3",
-    datum: "Gilt für 2026 · Stand: 14.12.2026",
-    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
-    icon: "steuer",
-  },
-  {
-    rubrik: "Sozialversicherung",
-    titel: "Beitragsbemessungsgrenzen 2026: 8.450 € und 5.812,50 € im Monat",
-    text: "Für Renten- und Arbeitslosenversicherung zählt 2026 ein Einkommen bis 8.450 € im Monat, für Kranken- und Pflegeversicherung bis 5.812,50 €. Darüber hinaus fallen keine weiteren Beiträge an — die Wirkung sehen Sie in der Ergebnis-Tabelle.",
-    quelle: "Sozialversicherungsrechengrößen-Verordnung 2026 (gesetze-im-internet.de)",
-    quelleUrl: "https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html",
-    datum: "Gilt für 2026 · Stand: 14.12.2026",
-    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
-    icon: "sozial",
   },
 ];
 
@@ -125,7 +130,7 @@ export function NewsSection() {
                 {n.rubrik}
               </span>
               <span className="absolute bottom-3 right-3 rounded bg-[#101D3C]/85 px-2 py-0.5 text-[11px] font-bold text-white">
-                2026
+                {n.jahr}
               </span>
             </div>
             <div className="flex flex-1 flex-col p-4">
