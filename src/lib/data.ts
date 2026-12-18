@@ -9,7 +9,7 @@ export const SITE = {
   domain: "rechneronlinekostenlos.com",
   url: "https://rechneronlinekostenlos.com",
   email: "johnazball@gmail.com",
-  inhaber: "Asad Islam",
+  inhaber: "Asad Khan",
   adresse: "604 C. Hoare, San Juan, Puerto Rico 00907",
   updated: "16. Dezember 2026",
   updatedShort: "16.12.2026",
