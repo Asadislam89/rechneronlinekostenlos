@@ -39,7 +39,7 @@ const MELDUNGEN: NewsItem[] = [
     quelleUrl: "https://www.recht.bund.de/bgbl/1/2026/387/VO.html",
     datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
     jahr: "2027",
-    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
+    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
     icon: "sozial",
   },
   {
@@ -50,7 +50,7 @@ const MELDUNGEN: NewsItem[] = [
     quelleUrl: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/50.html",
     datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
     jahr: "2027",
-    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
+    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
     icon: "sozial",
   },
   {
@@ -61,7 +61,7 @@ const MELDUNGEN: NewsItem[] = [
     quelleUrl: "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.html",
     datum: "Gilt ab Januar 2027 · Stand: 14.12.2026",
     jahr: "2027",
-    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
+    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
     icon: "steuer",
   },
 ];
