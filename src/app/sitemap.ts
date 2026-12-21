@@ -25,6 +25,7 @@ const CALC_DATES: Record<string, string> = {
   "taschenrechner-online": "2026-12-13",
   stundenlohnrechner: "2026-12-13",
   rentenrechner: "2026-12-13",
+  einkommensteuerrechner: "2026-12-21",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

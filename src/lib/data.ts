@@ -177,6 +177,17 @@ export const CALCULATORS: CalculatorMeta[] = [
     categories: ["Mathe & Alltag", "Prozent & Rabatt"],
     keywords: ["taschenrechner online", "rechner online", "taschenrechner kostenlos"],
   },
+  {
+    slug: "einkommensteuerrechner",
+    title: "Einkommensteuerrechner",
+    shortTitle: "Einkommensteuer",
+    description:
+      "Einkommensteuer aus dem zu versteuernden Einkommen — Tarif § 32a EStG, Splitting, Soli und Kirchensteuer.",
+    category: "Steuern & MwSt",
+    purpose: "Einkommensteuer",
+    categories: ["Steuern & MwSt", "Arbeit & Gehalt"],
+    keywords: ["einkommensteuerrechner", "einkommensteuer berechnen", "splittingtarif", "grenzsteuersatz"],
+  },
 ];
 
 export interface Category {
