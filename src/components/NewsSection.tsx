@@ -33,11 +33,22 @@ const MELDUNGEN: NewsItem[] = [
   },
   {
     rubrik: "Sozialversicherung",
-    titel: "Beitragsbemessungsgrenzen 2027: 8.850 € und 6.375 €",
-    text: "Ab 2027 werden Renten- und Arbeitslosenbeiträge bis 8.850 € Monatslohn berechnet, Krankenbeiträge bis 6.375 €. Der durchschnittliche Zusatzbeitrag bleibt bei 2,9 %. Der Bundesrat hat zugestimmt. Unser Rechner nutzt noch die Werte für 2026.",
-    quelle: "BMAS — Bundeskabinett beschließt Sozialversicherungsrechengrößen 2027",
-    quelleUrl: "https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/bundeskabinett-beschliesst-sozialversicherungsrechengroessen-2027.html",
-    datum: "Gilt ab 01.01.2027 · Stand: 14.12.2026",
+    titel: "Beitragsbemessungsgrenzen 2027 verkündet: 8.850 € und 6.375 €",
+    text: "Die neuen Beitragsbemessungsgrenzen für 2027 sind im Bundesgesetzblatt veröffentlicht (BGBl. 2026 I Nr. 387). Ab 1. Januar 2027 zählen Einkommen bis 8.850 € in der Renten- und bis 6.375 € in der Krankenversicherung. Der durchschnittliche Zusatzbeitrag bleibt bei 2,9 %. Unser Rechner nutzt noch die Werte für 2026.",
+    quelle: "recht.bund.de — Sozialversicherungsrechengrößen-Verordnung 2027 (BGBl. 2026 I Nr. 387)",
+    quelleUrl: "https://www.recht.bund.de/bgbl/1/2026/387/VO.html",
+    datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
+    jahr: "2027",
+    rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
+    icon: "sozial",
+  },
+  {
+    rubrik: "Sozialversicherung",
+    titel: "Pflegeversicherung 2027: Kinderlose zahlen 4,5 %",
+    text: "Der Bundesrat hat die Pflegereform gebilligt: Ab 1. Januar 2027 steigt der Beitragszuschlag für Kinderlose auf 0,9 %, insgesamt 4,5 % des Bruttoeinkommens. Die Beitragsbemessungsgrenze der Pflegeversicherung steigt auf 6.375 € im Monat. Unser Rechner nutzt noch die Werte für 2026.",
+    quelle: "BundesratKOMPAKT — Pflegereform (1071. Sitzung, TOP 50)",
+    quelleUrl: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/50.html",
+    datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
     jahr: "2027",
     rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
     icon: "sozial",
@@ -52,17 +63,6 @@ const MELDUNGEN: NewsItem[] = [
     jahr: "2027",
     rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner-2026" },
     icon: "steuer",
-  },
-  {
-    rubrik: "Rente",
-    titel: "Rentenwert 42,52 € seit 1. Juli 2026 — Standardrente 1.913,40 €",
-    text: "Jeder Entgeltpunkt ist seit dem 1. Juli 2026 monatlich 42,52 € wert, bei 45 Punkten sind das 1.913,40 € brutto. Wie hoch Ihre geschätzte Rente ausfällt, zeigt unser Rentenrechner.",
-    quelle: "Deutsche Rentenversicherung — Rentenanpassung 2026",
-    quelleUrl: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260429-rentenanpassung-2026-bundeskabinett.html",
-    datum: "Gilt ab 01.07.2026 · Stand: 14.12.2026",
-    jahr: "2026",
-    rechner: { label: "Rentenrechner öffnen", href: "/rechner/rentenrechner" },
-    icon: "rente",
   },
 ];
 
@@ -108,7 +108,7 @@ export function NewsSection() {
           Aktuelles zu Lohn, Rente &amp; Steuern
         </h2>
         <span className="rounded-full bg-[#E3EDF7] px-2.5 py-1 text-xs font-bold text-navy-900 dark:bg-white/10 dark:text-white">
-          Stand: 14. Dezember 2026
+          Stand: 21. Dezember 2026
         </span>
       </div>
       <div className="tick-line mt-3 w-40" aria-hidden="true" />
