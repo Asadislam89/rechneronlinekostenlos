@@ -188,6 +188,61 @@ export const CALCULATORS: CalculatorMeta[] = [
     categories: ["Steuern & MwSt", "Arbeit & Gehalt"],
     keywords: ["einkommensteuerrechner", "einkommensteuer berechnen", "splittingtarif", "grenzsteuersatz"],
   },
+  {
+    slug: "arbeitslosengeld-rechner",
+    title: "Arbeitslosengeld-Rechner",
+    shortTitle: "Arbeitslosengeld",
+    description:
+      "Arbeitslosengeld I berechnen — 60 % oder 67 % des Leistungsentgelts nach SGB III, mit Steuerklasse und BBG-Deckel.",
+    category: "Arbeit & Gehalt",
+    purpose: "ALG 1",
+    categories: ["Arbeit & Gehalt"],
+    keywords: ["arbeitslosengeld rechner", "alg 1 berechnen", "leistungsentgelt", "arbeitslosengeld höhe"],
+  },
+  {
+    slug: "dreisatzrechner",
+    title: "Dreisatzrechner",
+    shortTitle: "Dreisatz",
+    description:
+      "Dreisatz proportional und umgekehrt proportional berechnen — mit Formel und Schritt-für-Schritt-Beispiel.",
+    category: "Mathe & Alltag",
+    purpose: "Dreisatz",
+    categories: ["Mathe & Alltag", "Prozent & Rabatt"],
+    keywords: ["dreisatzrechner", "dreisatz berechnen", "umgekehrt proportional", "verhältnisrechnung"],
+  },
+  {
+    slug: "industrieminuten-rechner",
+    title: "Industrieminuten-Rechner",
+    shortTitle: "Industrieminuten",
+    description:
+      "Minuten in Industrieminuten umrechnen und zurück — mit Dezimalstunden für Zeiterfassung und Stempelkarte.",
+    category: "Arbeit & Gehalt",
+    purpose: "Industrieminuten",
+    categories: ["Arbeit & Gehalt", "Mathe & Alltag"],
+    keywords: ["industrieminuten rechner", "industrieminuten umrechnen", "dezimalstunden", "minuten umrechnen"],
+  },
+  {
+    slug: "krankengeldrechner",
+    title: "Krankengeldrechner",
+    shortTitle: "Krankengeld",
+    description:
+      "Krankengeld berechnen — 70 % des Regelentgelts, höchstens 90 % des Netto nach § 47 SGB V, mit allen Abzügen.",
+    category: "Arbeit & Gehalt",
+    purpose: "Krankengeld",
+    categories: ["Arbeit & Gehalt"],
+    keywords: ["krankengeldrechner", "krankengeld berechnen", "krankengeld höhe", "regelentgelt"],
+  },
+  {
+    slug: "tagerechner",
+    title: "Tagerechner",
+    shortTitle: "Tage",
+    description:
+      "Tage zwischen zwei Daten, Datum plus/minus Tage und Alter berechnen — mit Werktagen und Schaltjahren.",
+    category: "Mathe & Alltag",
+    purpose: "Tage & Datum",
+    categories: ["Mathe & Alltag"],
+    keywords: ["tagerechner", "tage berechnen", "datum plus tage", "alter berechnen"],
+  },
 ];
 
 export interface Category {

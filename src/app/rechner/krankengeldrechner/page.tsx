@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: "Krankengeldrechner 2027 – Höhe berechnen" },
   description: "Krankengeld berechnen: 70 % des Regelentgelts, höchstens 90 % des Netto nach § 47 SGB V, mit Abzügen für Rente, Arbeitslosen- und Pflegeversicherung.",
   alternates: { canonical: `${SITE.url}/rechner/krankengeldrechner` },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   ...socialMeta("/rechner/krankengeldrechner", "Krankengeldrechner — Höhe berechnen", "Krankengeld nach § 47 SGB V mit Auszahlung nach Abzügen."),
 };
 const B = krankengeld(3500, 2800, true, 0, 2026);
@@ -41,5 +41,5 @@ export default function Page() {
       { label: "§ 224 SGB V — Beitragsfreiheit bei Krankengeld; BBG KV 5.812,50 € (2026)" },
     ]}
     reviewerNote={`Autor: ${SITE.autor}. Geprüft am 21.12.2026. Unverbindliche Berechnung, keine Steuer- oder Rechtsberatung.`}
-    related={["brutto-netto-rechner", "teilzeitrechner", "rentenrechner", "urlaubsanspruch-teilzeit"]} />;
+    related={["brutto-netto-rechner", "arbeitslosengeld-rechner", "teilzeitrechner", "urlaubsanspruch-teilzeit"]} />;
 }

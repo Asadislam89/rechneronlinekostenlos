@@ -4,8 +4,7 @@ import { SITE, type FaqItem } from "@/lib/data";
 
 /**
  * Gemeinsame Hülle für die neuen Rechner 3–8 (Demo 21.12.2026).
- * Approval-Gate: Seiten sind noindex,follow (Metadata der Seite),
- * nicht in Sitemap/Menü/Startseite — bis Claude Green.
+ * Claude Green 21.12.2026: Seiten index,follow, in Sitemap/Menü/Startseite.
  * Schema: nur BreadcrumbList (aus Breadcrumb), FAQ ohne FAQPage-Schema.
  */
 export const inputCls =

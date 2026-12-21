@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: "Industrieminuten-Rechner – Minuten umrechnen" },
   description: "Industrieminuten umrechnen: echte Minuten in Industrieminuten und zurück, mit Dezimalstunden. 100 Industrieminuten sind 60 Minuten. Kostenlos.",
   alternates: { canonical: `${SITE.url}/rechner/industrieminuten-rechner` },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   ...socialMeta("/rechner/industrieminuten-rechner", "Industrieminuten-Rechner — umrechnen", "Minuten und Industrieminuten ineinander umrechnen."),
 };
 export default function Page() {
@@ -44,5 +44,5 @@ export default function Page() {
       { label: "Dezimalzeit-Definition: 1 Stunde = 100 Industrieminuten, keine amtlichen Werte nötig" },
     ]}
     reviewerNote={`Autor: ${SITE.autor}. Geprüft am 21.12.2026. Unverbindliche Berechnung, keine Steuer- oder Rechtsberatung.`}
-    related={["arbeitszeitrechner", "stundenlohnrechner", "teilzeitrechner", "taschenrechner-online"]} />;
+    related={["arbeitszeitrechner", "tagerechner", "stundenlohnrechner", "taschenrechner-online"]} />;
 }

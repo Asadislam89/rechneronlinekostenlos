@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: "Arbeitslosengeld-Rechner 2027 – ALG 1 berechnen" },
   description: "Arbeitslosengeld I berechnen: 60 % oder 67 % des Leistungsentgelts nach §§ 149, 153 SGB III, mit Steuerklasse und BBG-Deckel. Kostenlos, ohne Anmeldung.",
   alternates: { canonical: `${SITE.url}/rechner/arbeitslosengeld-rechner` },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   ...socialMeta("/rechner/arbeitslosengeld-rechner", "Arbeitslosengeld-Rechner — ALG 1 berechnen", "ALG 1 nach §§ 149, 153 SGB III aus Ihrem früheren Brutto."),
 };
 const B = alg1(3500, "1", false, 2026);
@@ -44,5 +44,5 @@ export default function Page() {
       { label: "BMF — Programmablaufplan 2026 (Lohnsteuer-Pauschalierung)" },
     ]}
     reviewerNote={`Autor: ${SITE.autor}. Geprüft am 21.12.2026. Unverbindliche Berechnung, keine Steuer- oder Rechtsberatung.`}
-    related={["brutto-netto-rechner", "teilzeitrechner", "rentenrechner", "stundenlohnrechner"]} />;
+    related={["brutto-netto-rechner", "krankengeldrechner", "rentenrechner", "teilzeitrechner"]} />;
 }

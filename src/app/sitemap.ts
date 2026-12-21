@@ -4,8 +4,8 @@ import { CALCULATORS, SITE } from "@/lib/data";
 // RLK-05: lastModified = asal content date har page ki, build date nahi.
 const STATIC_PAGES = [
   { path: "", priority: 1, changeFrequency: "weekly" as const, lastModified: "2026-12-21" },
-  { path: "/alle-rechner", priority: 0.9, changeFrequency: "weekly" as const, lastModified: "2026-12-16" },
-  { path: "/kategorien", priority: 0.8, changeFrequency: "monthly" as const, lastModified: "2026-12-16" },
+  { path: "/alle-rechner", priority: 0.9, changeFrequency: "weekly" as const, lastModified: "2026-12-21" },
+  { path: "/kategorien", priority: 0.8, changeFrequency: "monthly" as const, lastModified: "2026-12-21" },
   { path: "/ratgeber", priority: 0.7, changeFrequency: "monthly" as const, lastModified: "2026-12-13" },
   { path: "/ueber-uns", priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-13" },
   { path: "/kontakt", priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-21" },
@@ -17,6 +17,12 @@ const CALC_DATES: Record<string, string> = {
   "brutto-netto-rechner": "2026-12-21",
   "wunschnetto-rechner": "2026-12-21",
   teilzeitrechner: "2026-12-21",
+  einkommensteuerrechner: "2026-12-21",
+  "arbeitslosengeld-rechner": "2026-12-21",
+  tagerechner: "2026-12-21",
+  "industrieminuten-rechner": "2026-12-21",
+  krankengeldrechner: "2026-12-21",
+  dreisatzrechner: "2026-12-21",
   "urlaubsanspruch-teilzeit": "2026-12-21",
   prozentrechner: "2026-12-13",
   "mehrwertsteuer-rechner": "2026-12-13",
@@ -25,7 +31,6 @@ const CALC_DATES: Record<string, string> = {
   "taschenrechner-online": "2026-12-13",
   stundenlohnrechner: "2026-12-13",
   rentenrechner: "2026-12-13",
-  einkommensteuerrechner: "2026-12-21",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

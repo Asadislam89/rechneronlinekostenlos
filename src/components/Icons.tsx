@@ -96,6 +96,16 @@ export function CalcIcon({ slug, className = "h-8 w-8" }: { slug: string; classN
           <path d="M11 21l3 3 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "arbeitslosengeld-rechner":
+      return (<svg {...common}><path d="M6 26V12l10-6 10 6v14" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><path d="M12 26v-7h8v7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>);
+    case "krankengeldrechner":
+      return (<svg {...common}><circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="2" /><path d="M16 10v12M10 16h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>);
+    case "industrieminuten-rechner":
+      return (<svg {...common}><circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="2" /><path d="M16 16V8M16 16l6 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M16 5v3M27 16h-3M16 27v-3M5 16h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>);
+    case "tagerechner":
+      return (<svg {...common}><rect x="5" y="7" width="22" height="19" rx="3" stroke="currentColor" strokeWidth="2" /><path d="M5 13h22M11 4v6M21 4v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M10 18h.01M16 18h.01M22 18h.01M10 22h.01M16 22h.01" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" /></svg>);
+    case "dreisatzrechner":
+      return (<svg {...common}><path d="M7 9h18M7 16h18M7 23h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M12 5v4M20 12v4M14 19v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>);
     default:
       return (
         <svg {...common}>

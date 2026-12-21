@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Dreisatzrechner – Dreisatz online berechnen" },
   description: "Dreisatz berechnen: proportional und umgekehrt proportional, mit Formel und Schritt-für-Schritt-Beispiel. Kostenlos, ohne Anmeldung, direkt im Browser.",
   alternates: { canonical: `${SITE.url}/rechner/dreisatzrechner` },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   ...socialMeta("/rechner/dreisatzrechner", "Dreisatzrechner — online berechnen", "Proportionalen und umgekehrten Dreisatz mit Formel berechnen."),
 };
 export default function Page() {
@@ -35,5 +35,5 @@ export default function Page() {
       { label: "Verhältnisrechnung (Dreisatz) — mathematische Grundregel, keine amtlichen Werte nötig" },
     ]}
     reviewerNote={`Autor: ${SITE.autor}. Geprüft am 21.12.2026. Unverbindliche Berechnung, keine Steuer- oder Rechtsberatung.`}
-    related={["prozentrechner", "taschenrechner-online", "mehrwertsteuer-rechner", "arbeitszeitrechner"]} />;
+    related={["prozentrechner", "tagerechner", "mehrwertsteuer-rechner", "taschenrechner-online"]} />;
 }

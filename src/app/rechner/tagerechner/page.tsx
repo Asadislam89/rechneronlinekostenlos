@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Tagerechner – Tage zwischen Daten berechnen" },
   description: "Tagerechner: Tage zwischen zwei Daten, Datum plus/minus Tage und Alter in Jahren, Monaten und Tagen berechnen. Kostenlos, ohne Anmeldung.",
   alternates: { canonical: `${SITE.url}/rechner/tagerechner` },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   ...socialMeta("/rechner/tagerechner", "Tagerechner — Tage berechnen", "Tage zwischen zwei Daten inklusive Werktagen berechnen."),
 };
 export default function Page() {
@@ -35,5 +35,5 @@ export default function Page() {
       { label: "Kalenderrechnung nach gregorianischem Kalender (Schaltjahr-Regel), keine amtlichen Werte nötig" },
     ]}
     reviewerNote={`Autor: ${SITE.autor}. Geprüft am 21.12.2026. Unverbindliche Berechnung, keine Steuer- oder Rechtsberatung.`}
-    related={["arbeitszeitrechner", "urlaubsanspruch-teilzeit", "stundenlohnrechner", "taschenrechner-online"]} />;
+    related={["urlaubsanspruch-teilzeit", "industrieminuten-rechner", "arbeitszeitrechner", "dreisatzrechner"]} />;
 }
