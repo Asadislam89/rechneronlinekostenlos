@@ -20,7 +20,7 @@ const EMBEDS = [
 
 function embedCode(slug: string, name: string, height: number) {
   return `<iframe src="${SITE.url}/rechner/${slug}" title="${name} von RechnerOnlineKostenlos" width="100%" height="${height}" style="border:0;max-width:800px" loading="lazy"></iframe>
-<p style="font-size:12px;margin:4px 0 0"><a href="${SITE.url}/rechner/${slug}" target="_blank" rel="noopener">RechnerOnlineKostenlos</a></p>`;
+<p style="font-size:12px;margin:4px 0 0"><a href="${SITE.url}/rechner/${slug}" target="_blank" rel="noopener">Rechner von RechnerOnlineKostenlos</a></p>`;
 }
 
 export default function Page() {
