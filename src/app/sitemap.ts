@@ -11,6 +11,7 @@ const STATIC_PAGES = [
   { path: "/kontakt", priority: 0.5, changeFrequency: "yearly" as const, lastModified: "2026-12-21" },
   { path: "/impressum", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-12-21" },
   { path: "/datenschutzerklaerung", priority: 0.3, changeFrequency: "yearly" as const, lastModified: "2026-12-13" },
+  { path: "/einbinden", priority: 0.6, changeFrequency: "monthly" as const, lastModified: "2026-12-22" },
 ];
 
 const CALC_DATES: Record<string, string> = {
