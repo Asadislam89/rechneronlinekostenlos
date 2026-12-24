@@ -15,6 +15,7 @@ export default function Tool() {
   const r = useMemo(() => krankengeld(brutto, netto, kinderlos, kinder, jahr), [brutto, netto, kinderlos, kinder, jahr]);
   return (
     <ToolBox>
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block"><span className="text-sm font-semibold">Brutto (€/Monat)</span>
           <input type="text" inputMode="decimal" value={bruttoStr} onChange={(e) => setBruttoStr(e.target.value)} aria-label="Brutto" className={inputCls} />
@@ -34,7 +35,9 @@ export default function Tool() {
             <option value={2026}>2026</option><option value={2027}>2027 (Vorschau)</option>
           </select></label>
       </div>
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip" aria-live="polite">
         {fehler ? <FehlerBox fehler={fehler} /> : (<>
         <ResultBox label="Krankengeld Auszahlung" main={`${fmtEUR(r.auszahlungMonat)} € / Monat`} sub={`${fmtEUR(r.auszahlungTag)} € pro Kalendertag (30-Tage-Monat)`} />
         <Rows rows={[

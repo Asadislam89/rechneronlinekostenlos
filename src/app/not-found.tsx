@@ -5,10 +5,10 @@ import { SearchBox } from "@/components/Header";
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6">
-      <p className="font-mono text-sm font-bold tracking-wide text-gold-600 dark:text-gold-400">
+      <p className="font-mono text-sm font-bold text-gold-600 dark:text-gold-400">
         Fehler 404
       </p>
-      <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">
+      <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
         Diese Seite wurde nicht gefunden
       </h1>
       <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">
@@ -23,7 +23,7 @@ export default function NotFound() {
           <li key={c.slug}>
             <Link
               href={calcUrl(c.slug)}
-              className="flex min-h-11 items-center rounded-xl border border-navy-900/10 bg-white px-4 py-2.5 font-semibold shadow-sm transition hover:shadow-md dark:border-white/10 dark:bg-navy-850"
+              className="flex min-h-11 items-center rounded-xl border border-navy-900/10 bg-white px-4 py-2.5 font-semibold transition dark:border-white/10 dark:bg-navy-800"
             >
               {c.title}
             </Link>

@@ -16,7 +16,7 @@ export default function Page() {
       <Breadcrumb
         items={[{ label: "Startseite", href: "/" }, { label: "Kontakt" }]}
       />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Kontakt</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Kontakt</h1>
       <p className="mt-4 text-base leading-relaxed text-navy-900/80 dark:text-white/80">
         Sie haben eine Frage zu einem Rechner, haben einen Fehler gefunden oder
         wünschen sich einen neuen Rechner? Schreiben Sie uns — wir freuen uns
@@ -51,7 +51,7 @@ export default function Page() {
           action={`mailto:${SITE.email}`}
           method="post"
           encType="text/plain"
-          className="mt-4 space-y-4 rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-850"
+          className="mt-4 space-y-4 rounded-2xl border border-navy-900/10 bg-white p-5 dark:border-white/10 dark:bg-navy-800"
         >
           <label className="block">
             <span className="text-sm font-semibold">Ihr Name</span>
@@ -96,7 +96,7 @@ export default function Page() {
           </label>
           <button
             type="submit"
-            className="min-h-11 rounded-full bg-navy-850 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
+            className="min-h-11 rounded-lg bg-navy-850 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-navy-950"
           >
             E-Mail senden
           </button>

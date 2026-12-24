@@ -23,7 +23,7 @@ const BEISPIELE = [1500, 2000, 2500, 2871.09, 3000, 3500].map((netto) => ({
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <Breadcrumb
         items={[
           { label: "Startseite", href: "/" },
@@ -33,17 +33,17 @@ export default function Page() {
       />
 
       <div className="mt-4">
-        <span className="inline-block rounded-full bg-gold-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-600 dark:text-gold-400">
+        <span className="inline-block rounded-lg bg-gold-500/15 px-3 py-1 text-xs font-bold text-gold-600 dark:text-gold-400">
           Arbeit & Gehalt
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
           Wunschnetto-Rechner
         </h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {["Aktualisiert 16.12.2026", "Kostenlos", "Ohne Anmeldung"].map((b) => (
             <span
               key={b}
-              className="rounded-full border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70"
+              className="rounded-lg border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70"
             >
               {b}
             </span>
@@ -51,7 +51,7 @@ export default function Page() {
         </div>
       </div>
 
-      <p className="mt-5 text-base leading-relaxed text-navy-900/75 dark:text-white/75">
+      <p className="mt-5 max-w-3xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">
         Sie wissen, welches Netto Sie monatlich brauchen — aber welches
         Brutto müssen Sie dafür vereinbaren? Der Wunschnetto-Rechner dreht
         die übliche Rechnung um: Wunschnetto und Steuerklasse eingeben, und
@@ -64,7 +64,7 @@ export default function Page() {
         <WunschnettoTool />
       </div>
 
-      <div className="mt-10 space-y-10">
+      <div className="mt-12 max-w-3xl space-y-10">
         <section aria-labelledby="so-funktioniert">
           <h2 id="so-funktioniert" className="text-2xl font-bold">
             So funktioniert der Wunschnetto-Rechner

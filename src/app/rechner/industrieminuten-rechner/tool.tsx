@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { ersterFehler, fmtNum, industrieminuten, minutenAusIndustrie, parseZahl } from "@/lib/calc";
-import { FehlerBox, inputCls, ResultBox, Rows, ToolBox } from "@/components/GatedCalcShell";
+import { FehlerBox, SlipTitel, inputCls, ResultBox, Rows, ToolBox } from "@/components/GatedCalcShell";
 
 export default function Tool() {
   const [minStr, setMinStr] = useState("20");
@@ -15,6 +15,7 @@ export default function Tool() {
   const hm = (m: number) => `${Math.floor(m / 60)} Std. ${fmtNum(m % 60)} Min.`;
   return (
     <ToolBox>
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block"><span className="text-sm font-semibold">Echte Minuten</span>
           <input type="text" inputMode="decimal" value={minStr} onChange={(e) => setMinStr(e.target.value)} aria-label="Echte Minuten" className={inputCls} />
@@ -23,7 +24,10 @@ export default function Tool() {
           <input type="text" inputMode="decimal" value={indStr} onChange={(e) => setIndStr(e.target.value)} aria-label="Industrieminuten" className={inputCls} />
           <span className="mt-1 block text-xs text-navy-900/75 dark:text-white/75">100 Industrieminuten = 1 Stunde, z. B. auf der Stempelkarte.</span></label>
       </div>
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip slip-stempel" aria-live="polite">
+        <SlipTitel name="Stempelkarte" zusatz={`Minuten und Industrieminuten`} />
         {fehler ? <FehlerBox fehler={fehler} /> : (
           <>
             <ResultBox label="Umrechnung" main={`${fmtNum(min)} Min. = ${fmtNum(a.industrie)} Industrieminuten`} sub={`${fmtNum(ind)} Industrieminuten = ${fmtNum(b.minuten)} echte Minuten`} />

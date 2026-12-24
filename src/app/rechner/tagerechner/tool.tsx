@@ -28,6 +28,7 @@ export default function Tool() {
   const alter = useMemo(() => alterAm(geburt, stichtag), [geburt, stichtag]);
   return (
     <ToolBox>
+      <div className="tool-form">
       <label className="block"><span className="text-sm font-semibold">Modus</span>
         <select value={modus} onChange={(e) => setModus(e.target.value as Modus)} aria-label="Modus" className={inputCls}>
           <option value="differenz">Tage zwischen zwei Daten</option>
@@ -63,7 +64,9 @@ export default function Tool() {
             <input type="date" value={stichtag} onChange={(e) => setStichtag(e.target.value)} aria-label="Stichtag" className={inputCls} /></label>
         </div>
       )}
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip" aria-live="polite">
         {fehler ? <FehlerBox fehler={fehler} /> : modus === "differenz" ? (
           !r ? <FehlerBox fehler="Bitte zwei gültige Daten wählen." /> : (
             <>

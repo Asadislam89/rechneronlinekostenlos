@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FehlerBox } from "@/components/GatedCalcShell";
+import { FehlerBox, SlipTitel } from "@/components/GatedCalcShell";
 import { ersterFehler, fmtNum, parseZahl, urlaubTeilzeit } from "@/lib/calc";
 
 const inputCls =
@@ -27,7 +27,8 @@ export default function UrlaubTool() {
   );
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="text-sm font-semibold">Urlaubstage Vollzeit pro Jahr</span>
@@ -53,22 +54,29 @@ export default function UrlaubTool() {
         </label>
       </div>
 
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip" aria-live="polite">
+        <SlipTitel name="Urlaubsantrag" zusatz={`Teilzeit`} />
         {fehler ? <FehlerBox fehler={fehler} /> : !result ? (
           <FehlerBox fehler="Bitte gültige Werte eingeben: Teilzeittage höchstens so viele wie Vollzeittage (1–7)." />
         ) : (
           <>
-            <div className="overflow-hidden rounded-2xl bg-navy-900 px-5 pb-5 pt-6 text-white dark:bg-navy-950">
-              <span className="tick-line-light -mx-5 -mt-6 mb-4 block" aria-hidden="true" />
-              <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#A3B8D5]">Ihr Urlaubsanspruch in Teilzeit</h2>
-              <p className="num mt-2 text-3xl font-extrabold sm:text-4xl">
-                {fmtNum(result.anspruchJahr, result.anspruchJahr % 1 === 0 ? 0 : 2)} Urlaubstage pro Jahr
-              </p>
-              <p className="num mt-1 text-sm text-[#B3CFE5]">
+            <div className="slip-kopf">
+              <h2 className="slip-label">Ihr Urlaubsanspruch in Teilzeit</h2>
+              <p className="num slip-wert"><mark>{fmtNum(result.anspruchJahr, result.anspruchJahr % 1 === 0 ? 0 : 2)} Urlaubstage pro Jahr</mark></p>
+              <p className="num mt-1.5 text-sm text-navy-900/75 dark:text-white/75">
                 = {fmtNum(result.wochen, result.wochen % 1 === 0 ? 0 : 2)} Urlaubswochen — gleich viele Wochen wie in Vollzeit
               </p>
             </div>
-            <table className="num mt-4 w-full text-sm">
+            {anspruch <= 60 && (
+              <div className="tage" role="img" aria-label={`${fmtNum(result.anspruchJahr, result.anspruchJahr % 1 === 0 ? 0 : 2)} von ${fmtNum(anspruch, anspruch % 1 === 0 ? 0 : 2)} Urlaubstagen`}>
+                {Array.from({ length: Math.ceil(anspruch) }, (_, i) => (
+                  <i key={i} className={i + 1 <= result.anspruchJahr ? "an" : undefined} />
+                ))}
+              </div>
+            )}
+            <table className="slip-tab num mt-4 w-full text-sm">
               <tbody>
                 <tr><td className="py-1.5 pr-2">Jahresanspruch Teilzeit (exakt)</td><td className="py-1.5 text-right font-semibold">{fmtNum(result.anspruchJahr, 2)} Tage</td></tr>
                 <tr><td className="py-1.5 pr-2">Gesetzlicher Mindesturlaub (§ 3 BUrlG)</td><td className="py-1.5 text-right">{fmtNum(result.gesetzlichMindestens, result.gesetzlichMindestens % 1 === 0 ? 0 : 2)} Tage</td></tr>

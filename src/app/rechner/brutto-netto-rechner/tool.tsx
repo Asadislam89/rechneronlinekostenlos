@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { bruttoNetto, ersterFehler, fmtEUR, parseZahl, type Steuerklasse } from "@/lib/calc";
-import { FehlerBox } from "@/components/GatedCalcShell";
+import { FehlerBox, SlipTitel } from "@/components/GatedCalcShell";
 import { useSession } from "@/components/Providers";
 
 const KLASSEN: { value: Steuerklasse; label: string }[] = [
@@ -55,14 +55,15 @@ export default function BruttoNettoTool() {
   );
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <span className="text-sm font-semibold">Rechenjahr</span>
           <div className="mt-1.5 flex gap-2" role="group" aria-label="Rechenjahr">
             {([2026, 2027] as const).map((j) => (
               <button key={j} type="button" onClick={() => setJahr(j)} aria-pressed={jahr === j}
-                className={jahr === j ? "rounded-xl bg-[#1A3D63] px-5 py-2.5 font-bold text-white" : "rounded-xl border border-navy-900/20 px-5 py-2.5 font-semibold dark:border-white/20"}>
+                className={jahr === j ? "rounded-xl bg-navy-850 px-5 py-2.5 font-bold text-white" : "rounded-xl border border-navy-900/20 px-5 py-2.5 font-semibold dark:border-white/20"}>
                 {j}{j === 2027 ? " (Vorschau)" : ""}
               </button>
             ))}
@@ -114,17 +115,6 @@ export default function BruttoNettoTool() {
             <option value={9}>9 % (übrige Bundesländer)</option>
           </select>
         </label>
-        <label className="flex items-end gap-2.5 pb-1">
-          <input
-            type="checkbox"
-            checked={kinderlos}
-            onChange={(e) => setKinderlos(e.target.checked)}
-            className="h-5 w-5 shrink-0 accent-gold-500"
-          />
-          <span className="text-sm font-semibold">
-            Kinderlos und über 23 Jahre alt (Pflegeversicherungs-Zuschlag +{jahr === 2027 ? "0,9" : "0,6"} %)
-          </span>
-        </label>
         <label className="block">
           <span className="text-sm font-semibold">Kinderzahl</span>
           <select
@@ -145,7 +135,18 @@ export default function BruttoNettoTool() {
             Solidaritätszuschlag und Kirchensteuer, nicht auf die Lohnsteuer.
           </span>
         </label>
-        <label className="flex items-end gap-2.5 pb-1">
+        <label className="flex items-start gap-2.5 sm:col-span-2">
+          <input
+            type="checkbox"
+            checked={kinderlos}
+            onChange={(e) => setKinderlos(e.target.checked)}
+            className="h-5 w-5 shrink-0 accent-gold-500"
+          />
+          <span className="text-sm font-semibold">
+            Kinderlos und über 23 Jahre alt (Pflegeversicherungs-Zuschlag +{jahr === 2027 ? "0,9" : "0,6"} %)
+          </span>
+        </label>
+        <label className="flex items-start gap-2.5 sm:col-span-2">
           <input
             type="checkbox"
             checked={sachsen}
@@ -159,14 +160,16 @@ export default function BruttoNettoTool() {
         </label>
       </div>
 
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip" aria-live="polite">
+        <SlipTitel name="Lohnzettel" zusatz={`Monat, ${jahr}`} />
         {fehler ? <FehlerBox fehler={fehler} /> : !result ? (
           <FehlerBox fehler="Bitte geben Sie ein Bruttogehalt über 0 € ein." />
         ) : (
           <>
-            <div className="overflow-hidden rounded-2xl bg-navy-900 px-5 pb-5 pt-6 text-white dark:bg-navy-950">
-              <span className="tick-line-light -mx-5 -mt-6 mb-4 block" aria-hidden="true" />
-              <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#A3B8D5]">Ihr Ergebnis (monatlich)</h2>
+            <div className="slip-kopf">
+              <h2 className="slip-label">Ihr Ergebnis (monatlich)</h2>
             {/*
               key an den angezeigten Werten: React baut diese Zeilen bei jeder
               Änderung neu auf, damit der angezeigte Wert nie hinter den
@@ -174,18 +177,16 @@ export default function BruttoNettoTool() {
             */}
             <p
               key={`netto-${result.netto}-${result.nettoJahr}-${result.abgabenProzent}`}
-              className="num mt-2 text-3xl font-extrabold text-white sm:text-4xl"
-            >
-              Nettogehalt: {fmtEUR(result.netto)} €
-            </p>
+              className="num slip-wert"
+            ><mark>Nettogehalt: {fmtEUR(result.netto)} €</mark></p>
             <p
               key={`jahr-${result.nettoJahr}`}
-              className="num mt-1 text-sm text-[#B3CFE5]"
+              className="num mt-1.5 text-sm text-navy-900/75 dark:text-white/75"
             >
               = {fmtEUR(result.nettoJahr)} € pro Jahr · Abgaben {fmtEUR(result.abgabenProzent, 1)} %
             </p>
             </div>
-            <table className="num mt-4 w-full text-sm">
+            <table className="slip-tab num mt-4 w-full text-sm">
               <tbody>
                 {row("Bruttogehalt", `${fmtEUR(result.brutto)} €`)}
                 {row("− Lohnsteuer", `− ${fmtEUR(result.steuerMonat)} €`)}
@@ -205,7 +206,7 @@ export default function BruttoNettoTool() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="min-h-11 rounded-full bg-navy-850 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
+                className="min-h-11 rounded-lg bg-navy-850 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy-950"
               >
                 Ergebnis drucken
               </button>
@@ -220,7 +221,7 @@ export default function BruttoNettoTool() {
                     setKopiert("Kopieren nicht möglich — bitte Ergebnis manuell übernehmen.");
                   }
                 }}
-                className="min-h-11 rounded-full border border-navy-850 px-5 py-2.5 text-sm font-bold text-navy-850 transition hover:bg-navy-850/5 dark:border-gold-400 dark:text-gold-400"
+                className="min-h-11 rounded-lg border border-navy-850 px-5 py-2.5 text-sm font-bold text-navy-850 transition hover:bg-navy-850/5 dark:border-gold-400 dark:text-gold-400"
               >
                 Ergebnis kopieren
               </button>
@@ -239,7 +240,7 @@ export default function BruttoNettoTool() {
                     /* Teilen abgebrochen — keine Meldung nötig */
                   }
                 }}
-                className="min-h-11 rounded-full border border-navy-850 px-5 py-2.5 text-sm font-bold text-navy-850 transition hover:bg-navy-850/5 dark:border-gold-400 dark:text-gold-400"
+                className="min-h-11 rounded-lg border border-navy-850 px-5 py-2.5 text-sm font-bold text-navy-850 transition hover:bg-navy-850/5 dark:border-gold-400 dark:text-gold-400"
               >
                 Link teilen
               </button>
@@ -251,7 +252,7 @@ export default function BruttoNettoTool() {
             </div>
             <div className="mt-4 rounded-xl bg-navy-900/5 p-4 text-sm dark:bg-white/5">
               <h4 className="font-bold">So wird die Lohnsteuer berechnet (amtlicher Programmablaufplan 2026)</h4>
-              <table className="mt-2 w-full">
+              <table className="slip-tab num mt-2 w-full">
                 <tbody>
                   {row("Jahresbrutto", `${fmtEUR(result.brutto * 12)} €`)}
                   {row("− Vorsorgepauschale (Rentenversicherung)", `− ${fmtEUR(result.vorsorgeRV)} €`)}
@@ -273,7 +274,7 @@ export default function BruttoNettoTool() {
               BMF inkl. Vorsorgepauschale (Steuerklasse {klasse}
               {kinderlos && kinder === 0 ? ", kinderlos über 23" : ""}
               {kinder > 0 ? `, ${kinder} Kind${kinder > 1 ? "er" : ""}` : ""}
-              {sachsen ? ", Sachsen" : ""}). Annahmen: gesetzlich versichert,
+              {sachsen ? ", Sachsen" : ""}). Annahmen: gesetzlich versichert,{" "}
               {jahr === 2027
                 ? "durchschnittlicher Zusatzbeitrag 2027 (2,9 %, BMG — Ihre Kasse kann abweichen)"
                 : "durchschnittlicher Zusatzbeitrag 2026 (2,9 % — Ihre Kasse kann abweichen)"}, keine ELStAM-Freibeträge, keine

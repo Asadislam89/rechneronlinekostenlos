@@ -17,7 +17,7 @@ export default function Page() {
       <Breadcrumb
         items={[{ label: "Startseite", href: "/" }, { label: "Datenschutzerklärung" }]}
       />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Datenschutzerklärung</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Datenschutzerklärung</h1>
 
       <div className="mt-6 space-y-6 text-sm leading-relaxed text-navy-900/80 dark:text-white/80">
         <section>

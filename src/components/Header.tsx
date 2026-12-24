@@ -58,8 +58,8 @@ export function SearchBox({
 
   return (
     <div ref={boxRef} className="relative w-full">
-      <div className={`flex items-center gap-2 rounded-full bg-white shadow-lg ring-1 ring-black/5 dark:bg-white dark:shadow-black/40 ${large ? "py-2 pl-5 pr-2 shadow-[0_20px_44px_rgba(0,0,0,0.35)]" : "px-4 py-2.5"}`}>
-        <span className="text-gold-600">
+      <div className={`flex items-center gap-2 rounded-lg border border-navy-600 bg-white ${large ? "py-2 pl-5 pr-2" : "px-4 py-2.5"}`}>
+        <span className="text-navy-850">
           <SearchIcon className="h-5 w-5" />
         </span>
         <input
@@ -92,7 +92,7 @@ export function SearchBox({
           <button
             type="button"
             onClick={() => results.length > 0 && go(`/rechner/${results[0].slug}`)}
-            className={large ? "shrink-0 rounded-full bg-gold-500 px-6 py-3 text-base font-extrabold text-white transition hover:bg-navy-850 sm:px-8" : "shrink-0 rounded-full bg-navy-850 px-5 py-1.5 text-sm font-bold text-white transition hover:bg-navy-800"}
+            className={large ? "shrink-0 rounded-lg bg-gold-500 px-6 py-3 text-base font-bold text-white transition hover:bg-navy-950 sm:px-8" : "shrink-0 rounded-lg bg-navy-850 px-5 py-1.5 text-sm font-bold text-white transition hover:bg-navy-800"}
           >
             Suchen
           </button>
@@ -144,16 +144,16 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-navy-900/95 text-white backdrop-blur dark:bg-navy-950/95">
+    <header className="auf-gruen sticky top-0 z-40 bg-navy-850 text-white dark:bg-navy-950">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-1.5 px-3 min-[420px]:gap-2 sm:gap-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="RechnerOnlineKostenlos — Startseite">
           <LogoIcon className="h-8 w-8" />
-          <SiteName className="text-[13px] min-[420px]:text-sm sm:text-lg" comClassName="hidden text-gold-400 min-[420px]:inline" />
+          <SiteName className="text-[13px] min-[420px]:text-sm sm:text-lg" comClassName="hidden text-white/80 min-[420px]:inline" />
         </Link>
 
         <nav className="ml-4 hidden items-center gap-6 lg:flex" aria-label="Hauptnavigation">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="text-sm font-medium text-white/85 transition hover:text-gold-300">
+            <Link key={item.href} href={item.href} className="text-sm font-medium text-white underline-offset-4 hover:underline">
               {item.label}
             </Link>
           ))}
@@ -162,10 +162,6 @@ export default function Header() {
         <div className="ml-auto hidden w-64 md:block">
           <SearchBox placeholder="Suche…" />
         </div>
-
-        <span className="ml-auto hidden rounded-full bg-navy-850 px-3.5 py-1.5 text-xs font-bold text-white md:ml-0 lg:inline-block">
-          ohne Anmeldung
-        </span>
 
         <button
           type="button"
@@ -189,7 +185,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-white/10 bg-navy-900 px-4 pb-5 pt-3 lg:hidden dark:bg-navy-950">
+        <div className="border-t border-white/10 bg-navy-850 px-4 pb-5 pt-3 lg:hidden dark:bg-navy-950">
           <div className="mb-3 md:hidden">
             <SearchBox placeholder="Rechner suchen…" onNavigate={() => setMenuOpen(false)} />
           </div>
@@ -207,7 +203,7 @@ export default function Header() {
             <Link
               href="/alle-rechner"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-lg bg-navy-850 px-3 py-2.5 text-center text-sm font-bold text-white"
+              className="mt-2 rounded-lg bg-marker px-3 py-2.5 text-center text-sm font-bold text-navy-900"
             >
               Alle Rechner ansehen
             </Link>

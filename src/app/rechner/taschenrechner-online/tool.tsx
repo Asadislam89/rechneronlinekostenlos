@@ -164,20 +164,20 @@ export default function TaschenrechnerTool() {
       ref={boxRef}
       onMouseEnter={() => (hovered.current = true)}
       onMouseLeave={() => (hovered.current = false)}
-      className="mx-auto max-w-md rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850"
+      className="mx-auto max-w-md rounded-xl bg-[#2E3637] p-5 text-white sm:p-6"
     >
       <div
-        className="break-all rounded-xl bg-navy-900 px-4 py-4 text-right text-3xl font-bold text-white dark:bg-navy-950"
+        className="break-all rounded-xl num bg-[#C9DBB2] px-4 py-4 text-right text-3xl font-bold text-navy-900"
         aria-live="polite"
         aria-label="Anzeige"
       >
         {error ? (
-          <span className="text-red-400">Fehler</span>
+          <span className="text-red-800">Fehler</span>
         ) : (
           formatDisplay(expr)
         )}
       </div>
-      <p className="mt-2 text-right text-xs text-navy-900/75 dark:text-white/75">
+      <p className="mt-2 text-right text-xs text-white/85">
         Tipp: Einmal in den Taschenrechner klicken (oder Maus darüber
         halten), dann geht auch die Tastatur: Ziffern, +, −, *, /, %,
         Komma und Enter für =.
@@ -191,19 +191,19 @@ export default function TaschenrechnerTool() {
             aria-label={k.label === "⌫" ? "Löschen" : k.label}
             className={`rounded-xl py-3.5 text-lg font-bold transition active:scale-95 ${
               k.kind === "eq"
-                ? "bg-navy-850 text-white hover:bg-navy-800"
+                ? "bg-[#B8400E] text-white hover:bg-[#9A340A]"
                 : k.kind === "op"
-                  ? "bg-navy-900/10 text-navy-900 hover:bg-navy-900/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+                  ? "bg-[#C6CFCB] text-navy-900 hover:bg-white"
                   : k.kind === "fn"
-                    ? "bg-gold-500/15 text-gold-600 hover:bg-gold-500/25 dark:text-gold-400"
-                    : "bg-navy-900/5 text-navy-900 hover:bg-navy-900/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                    ? "bg-[#566163] text-white hover:bg-[#6A7678]"
+                    : "bg-[#F7F8F7] text-navy-900 hover:bg-white"
             }`}
           >
             {k.label}
           </button>
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-navy-900/75 dark:text-white/75">
+      <p className="mt-4 text-center text-xs text-white/85">
         Alle Berechnungen laufen ausschließlich in Ihrem Browser.
       </p>
     </div>

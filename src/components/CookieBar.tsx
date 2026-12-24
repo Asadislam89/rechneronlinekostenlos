@@ -48,31 +48,27 @@ export default function CookieBar() {
   return (
     <>
       {/* Platzhalter, damit die feste Leiste keinen Inhalt verdeckt */}
-      <div aria-hidden="true" className="h-36 sm:h-28" />
+      <div aria-hidden="true" className="nicht-drucken h-20 bg-navy-950 sm:h-14" />
       <div
         role="dialog"
         aria-label="Hinweis zur lokalen Speicherung"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-navy-900/10 bg-white/95 text-navy-900 shadow-2xl backdrop-blur dark:border-white/10 dark:bg-navy-900/95 dark:text-white"
+        className="nicht-drucken fixed inset-x-0 bottom-0 z-50 border-t border-navy-900/15 bg-white text-navy-900 dark:border-white/15 dark:bg-navy-800 dark:text-white"
       >
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-3xl text-xs leading-relaxed text-navy-900/80 dark:text-white/80">
-              <strong className="text-sm">Keine Cookies, kein Tracking.</strong>{" "}
-              Wir speichern nur Ihre Einstellungen (z. B. das Farbschema) lokal
-              in Ihrem Browser. Alle Berechnungen laufen auf Ihrem Gerät —
-              eingegebene Werte werden nicht gesendet.{" "}
-              <Link href="/datenschutzerklaerung" className="underline hover:text-gold-600 dark:hover:text-gold-300">
-                Datenschutzerklärung
-              </Link>
-            </p>
-            <button
-              type="button"
-              onClick={verstanden}
-              className="min-h-11 shrink-0 rounded-full bg-navy-850 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-navy-800"
-            >
-              Verstanden
-            </button>
-          </div>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-8">
+          <p className="text-xs leading-snug">
+            <strong>Keine Cookies, kein Tracking.</strong>{" "}
+            Nur Ihre Einstellungen bleiben lokal im Browser.{" "}
+            <Link href="/datenschutzerklaerung" className="underline hover:text-gold-600 dark:hover:text-gold-300">
+              Datenschutzerklärung
+            </Link>
+          </p>
+          <button
+            type="button"
+            onClick={verstanden}
+            className="min-h-11 shrink-0 rounded-lg bg-navy-850 px-5 text-sm font-bold text-white transition hover:bg-navy-950"
+          >
+            Verstanden
+          </button>
         </div>
       </div>
     </>
@@ -96,7 +92,7 @@ export function ResetSettingsButton() {
     <button
       type="button"
       onClick={reset}
-      className="inline-flex min-h-11 items-center hover:text-gold-600 dark:hover:text-gold-300"
+      className="inline-flex min-h-11 items-center hover:text-gold-300"
     >
       Einstellungen zurücksetzen
     </button>

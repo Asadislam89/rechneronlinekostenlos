@@ -17,14 +17,14 @@ export default function Page() {
       <Breadcrumb
         items={[{ label: "Startseite", href: "/" }, { label: "Alle Rechner" }]}
       />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Alle Rechner im Überblick</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Alle Rechner im Überblick</h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">
         Alle kostenlosen Online-Rechner von RechnerOnlineKostenlos auf einen
         Blick — ohne Anmeldung, direkt im Browser.
       </p>
 
       <div className="mt-8">
-        <AllCalculatorsGrid hideAllLink newsStyle />
+        <AllCalculatorsGrid />
       </div>
 
       <h2 className="mt-12 text-2xl font-bold">Alle Rechner auf einen Blick</h2>

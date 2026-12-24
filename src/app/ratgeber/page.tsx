@@ -62,7 +62,7 @@ export default function Page() {
       <Breadcrumb
         items={[{ label: "Startseite", href: "/" }, { label: "Ratgeber" }]}
       />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Ratgeber</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Ratgeber</h1>
       <p className="mt-3 text-base leading-relaxed text-navy-900/75 dark:text-white/75">
         Anleitungen, Formeln und Beispiele zu allen Rechnern — damit Sie jedes
         Ergebnis nachvollziehen können. Jede Anleitung steht direkt auf der
@@ -75,7 +75,7 @@ export default function Page() {
           return (
             <article
               key={g.slug}
-              className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-850"
+              className="rounded-2xl border border-navy-900/10 bg-white p-5 dark:border-white/10 dark:bg-navy-800"
             >
               <h2 className="text-lg font-bold">
                 <Link

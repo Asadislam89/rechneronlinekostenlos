@@ -3,23 +3,23 @@
 export function LogoIcon({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <rect x="3" y="3" width="26" height="26" rx="6" fill="#1D6AC4" />
-      <rect x="8" y="7" width="16" height="5" rx="1.5" fill="#101D3C" />
-      <rect x="8" y="15" width="4" height="4" rx="1" fill="#101D3C" />
-      <rect x="14" y="15" width="4" height="4" rx="1" fill="#101D3C" />
-      <rect x="20" y="15" width="4" height="4" rx="1" fill="#101D3C" />
-      <rect x="8" y="21" width="4" height="4" rx="1" fill="#101D3C" />
-      <rect x="14" y="21" width="4" height="4" rx="1" fill="#101D3C" />
-      <rect x="20" y="21" width="4" height="4" rx="1" fill="#101D3C" />
+      <rect x="3" y="3" width="26" height="26" rx="6" fill="#F2C230" />
+      <rect x="8" y="7" width="16" height="5" rx="1.5" fill="#17392C" />
+      <rect x="8" y="15" width="4" height="4" rx="1" fill="#17392C" />
+      <rect x="14" y="15" width="4" height="4" rx="1" fill="#17392C" />
+      <rect x="20" y="15" width="4" height="4" rx="1" fill="#17392C" />
+      <rect x="8" y="21" width="4" height="4" rx="1" fill="#17392C" />
+      <rect x="14" y="21" width="4" height="4" rx="1" fill="#17392C" />
+      <rect x="20" y="21" width="4" height="4" rx="1" fill="#17392C" />
     </svg>
   );
 }
 
-/** Markenname mit 3D-Effekt: „Online" blau abgesetzt (wie Logo-Vorlage). */
-export function SiteName({ className = "", comClassName = "text-gold-400" }: { className?: string; comClassName?: string }) {
+/** Markenname: „Online" in Marker-Gelb abgesetzt (wie Logo-Vorlage). */
+export function SiteName({ className = "", comClassName = "text-white/80" }: { className?: string; comClassName?: string }) {
   return (
-    <span className={`logo-3d ${className}`}>
-      Rechner<span className="logo-3d-accent">Online</span>Kostenlos
+    <span className={`font-bold ${className}`}>
+      Rechner<span className="text-gold-400">Online</span>Kostenlos
       <span className={comClassName}>.com</span>
     </span>
   );

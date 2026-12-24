@@ -19,24 +19,24 @@ const TEIL_BEISPIEL = urlaubTeilzeit({ vollTage: 5, teilTage: 3, vollAnspruch: 3
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <Breadcrumb items={[
         { label: "Startseite", href: "/" },
         { label: "Arbeit & Gehalt", href: "/kategorien" },
         { label: "Urlaubsanspruch Teilzeit" },
       ]} />
       <div className="mt-4">
-        <span className="inline-block rounded-full bg-gold-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-600 dark:text-gold-400">Arbeit & Gehalt</span>
-        <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Urlaubsanspruch Teilzeit Rechner</h1>
+        <span className="inline-block rounded-lg bg-gold-500/15 px-3 py-1 text-xs font-bold text-gold-600 dark:text-gold-400">Arbeit & Gehalt</span>
+        <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">Urlaubsanspruch Teilzeit Rechner</h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {["Aktualisiert 21.12.2026", "Kostenlos", "Ohne Anmeldung", `Autor: ${SITE.autor}`].map((b) => (
-            <span key={b} className="rounded-full border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70">{b}</span>
+            <span key={b} className="rounded-lg border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70">{b}</span>
           ))}
         </div>
       </div>
 
       <h2 className="mt-6 text-xl font-bold">Kurz erklärt</h2>
-      <p className="mt-2 text-base leading-relaxed text-navy-900/75 dark:text-white/75">
+      <p className="mt-2 max-w-3xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">
         Dieser Rechner ermittelt Ihren Urlaubsanspruch in Teilzeit anteilig nach Ihren
         Arbeitstagen pro Woche. Entscheidend: Die Zahl der Urlaubswochen bleibt gleich wie in
         Vollzeit, nur die Urlaubstage werden weniger. Zusätzlich sehen Sie den gesetzlichen
@@ -45,7 +45,7 @@ export default function Page() {
 
       <div className="mt-5"><UrlaubTool /></div>
 
-      <div className="mt-10 space-y-10">
+      <div className="mt-12 max-w-3xl space-y-10">
         <section aria-labelledby="so-wird-gerechnet">
           <h2 id="so-wird-gerechnet" className="text-2xl font-bold">So wird gerechnet</h2>
           <div className="mt-3 space-y-3 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">

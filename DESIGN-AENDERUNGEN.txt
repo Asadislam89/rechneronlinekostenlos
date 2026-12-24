@@ -1,0 +1,9 @@
+Lohnzettel-Design, 24.12.2026
+
+Neu:       src/components/LohnzettelHero.tsx, src/fonts/ (IBM Plex, lokal, SIL OFL)
+Geaendert: src/app/globals.css (Farben, Beleg), layout.tsx (Schrift), page.tsx, Komponenten, tool.tsx (nur Darstellung)
+Ersetzt:   public/og-image.png, public/apple-touch-icon.png, src/app/favicon.ico
+Unveraendert: src/lib/ (alle Berechnungen und Daten), src/app/api/, sitemap, robots, next.config.ts, package.json
+
+Deploy: erst in einen eigenen Branch "lohnzettel-design" pushen (NICHT main).
+Vercel erstellt dann einen Preview-Link. main erst nach Freigabe durch Asad.

@@ -24,7 +24,7 @@ const TABLE: [string, string][] = [
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <Breadcrumb
         items={[
           { label: "Startseite", href: "/" },
@@ -34,23 +34,23 @@ export default function Page() {
       />
 
       <div className="mt-4">
-        <span className="inline-block rounded-full bg-gold-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-600 dark:text-gold-400">
+        <span className="inline-block rounded-lg bg-gold-500/15 px-3 py-1 text-xs font-bold text-gold-600 dark:text-gold-400">
           Arbeit & Gehalt
         </span>
-        <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
           Rentenrechner
         </h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {["Aktualisiert 13.12.2026", "Daten bleiben lokal", "Kostenlos", "Keine Anmeldung"].map((b) => (
             <span
               key={b}
-              className="rounded-full border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70"
+              className="rounded-lg border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70"
             >
               {b}
             </span>
           ))}
         </div>
-        <p className="mt-4 text-base leading-relaxed text-navy-900/75 dark:text-white/75">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">
           Mit dem kostenlosen Rentenrechner schätzen Sie Ihre gesetzliche
           Altersrente: aus Geburtsjahr, Beitragsjahren und Ihrem
           durchschnittlichen Bruttogehalt berechnet der Rechner Ihre
@@ -66,7 +66,7 @@ export default function Page() {
         <RentenTool />
       </div>
 
-      <div className="mt-10 space-y-10">
+      <div className="mt-12 max-w-3xl space-y-10">
         <section aria-labelledby="so-funktioniert">
           <h2 id="so-funktioniert" className="text-2xl font-bold">
             So funktioniert der Rentenrechner

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,14 +8,19 @@ import HilfeChat from "@/components/HilfeChat";
 import { SessionProvider } from "@/components/Providers";
 import { SITE } from "@/lib/data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// IBM Plex liegt lokal im Projekt (SIL Open Font License, siehe src/fonts).
+const plex = localFont({
+  src: "../fonts/ibm-plex-sans-latin-wght-normal.woff2",
+  weight: "100 700",
+  variable: "--font-plex",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const plexCondensed = localFont({
+  src: "../fonts/ibm-plex-sans-condensed-latin-700-normal.woff2",
+  weight: "700",
+  variable: "--font-plex-cond",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -66,19 +71,19 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101D3C",
+  themeColor: "#1E5B43",
 };
 
-/** Theme vor dem ersten Paint setzen (kein Flackern). Standard: hell (Navy). */
+/** Theme vor dem ersten Paint setzen (kein Flackern). Standard: hell. */
 const themeScript = `(function(){try{var t=localStorage.getItem('rok-theme');if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){document.documentElement.classList.remove('dark')}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="de" className={`${plex.variable} ${plexCondensed.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col bg-[#e9f1e9] text-navy-900 dark:bg-navy-900 dark:text-white">
+      <body className="flex min-h-full flex-col bg-grund text-navy-900 dark:bg-navy-900 dark:text-white">
         <SessionProvider>
           <Header />
           <main className="flex-1">{children}</main>

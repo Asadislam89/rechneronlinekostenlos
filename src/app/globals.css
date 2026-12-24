@@ -1,42 +1,63 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (toggle in header). Default: light (Navy). */
+/* Class-based dark mode (toggle in header). Default: light. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* NAVY (live seit 14.12.2026):
-     Bild-Palette des Inhabers + Research-Palette kombiniert.
-     navy-950 #0A1931, navy-900 #101D3C (Header/Footer),
-     navy-850 #0E2957, navy-800 #1A3D63 (Hero/Button-Hover),
-     navy-700 #3E5881, navy-600 #5279AD,
-     gold-500/600 #1D6AC4 (Button/Ergebnis), gold-400 #A3B8D5,
-     gold-300 #B3CFE5. Klassennamen bleiben, nur Werte ändern sich. */
-  --color-navy-950: #0A1931;
-  --color-navy-900: #101D3C;
-  --color-navy-850: #1A3D63;
-  --color-navy-800: #0E2957;
-  --color-navy-700: #3E5881;
-  --color-navy-600: #5279AD;
-  --color-gold-300: #B3CFE5;
-  --color-gold-400: #A3B8D5;
-  --color-gold-500: #1D6AC4;
-  --color-gold-600: #1D6AC4;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  /* LOHNZETTEL (24.12.2026): Grün, Papier und Textmarker.
+     Klassennamen (navy/gold) bleiben, nur die Werte ändern sich:
+     navy-950 Fußzeile, navy-900 Text, navy-850 Grün (Kopf/Buttons),
+     navy-800 Karten im Dark Mode, gold-500/600 Links hell,
+     gold-300/400 Links dunkel (Marker-Gelb). */
+  --color-navy-950: #17392C;
+  --color-navy-900: #1F2A24;
+  --color-navy-850: #1E5B43;
+  --color-navy-800: #2A3931;
+  --color-navy-700: #46534B;
+  --color-navy-600: #6F8076;
+  --color-gold-300: #F9DC7E;
+  --color-gold-400: #F2C230;
+  --color-gold-500: #1E5B43;
+  --color-gold-600: #1E5B43;
+  --color-marker: #F2C230;
+  --color-papier: #FFFFFF;
+  --color-grund: #EEF3EA;
+
+  /* Papier hat kaum runde Ecken */
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+
+  /* Etwas größere Schrift für lange deutsche Wörter */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-plex-cond), var(--font-plex), "Arial Narrow", sans-serif;
 }
 
 :root {
-  --background: #F6FAFD;
-  --foreground: #101D3C;
+  --background: #EEF3EA;
+  --foreground: #1F2A24;
+  --linie: #A9B9AE;
+  --papier: #FFFFFF;
 }
 
 .dark {
-  --background: #101D3C;
-  --foreground: #F8F8FB;
+  color-scheme: dark;
+  --background: #1F2A24;
+  --foreground: #F4F8F3;
+  --linie: #5B6E63;
+  --papier: #2A3931;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -45,21 +66,12 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Navy-Hero: Verlauf von tiefem Navy zu mittlerem Navy.
-   Im Dark Mode eine dunklere Variante, damit der Toggle die ganze
-   Seite sichtbar umschaltet (Header, Hero und Footer inklusive). */
-.hero-navy {
-  background: linear-gradient(135deg, #101D3C 0%, #1A3D63 100%);
-}
-
-.dark .hero-navy {
-  background: linear-gradient(135deg, #0A1931 0%, #101D3C 100%);
-}
-
-/* Dezentes Punkte-Muster für den Hero (kein Foto-Asset nötig). */
-.hero-dots {
-  background-image: radial-gradient(rgba(163, 184, 213, 0.16) 1px, transparent 1px);
-  background-size: 22px 22px;
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 /* German number inputs: keep spinners off for a clean calculator look. */
@@ -73,65 +85,109 @@ input[type="number"] {
   appearance: textfield;
 }
 
-/* ===== V2 (14.12.2026): eigene Identität „Rechenlinie" =====
-   Tick-Marken wie auf einem Lineal/Prozentskala — unser Motiv auf
-   Kartenkanten, Überschriften und Ergebnis-Panel. Farben unverändert. */
-.tick-line {
-  height: 6px;
-  background:
-    repeating-linear-gradient(to right, #1D6AC4 0 2px, transparent 2px 14px) bottom / 100% 6px no-repeat,
-    linear-gradient(to right, #1A3D63, #1D6AC4) bottom / 100% 2px no-repeat;
-}
-.tick-line-light {
-  height: 6px;
-  background:
-    repeating-linear-gradient(to right, rgba(179,207,229,.85) 0 2px, transparent 2px 14px) bottom / 100% 6px no-repeat,
-    linear-gradient(to right, rgba(163,184,213,.5), rgba(29,106,196,.9)) bottom / 100% 2px no-repeat;
-}
 .num { font-variant-numeric: tabular-nums; }
-::selection { background: #1D6AC4; color: #fff; }
-:focus-visible { outline: 3px solid #1D6AC4; outline-offset: 2px; border-radius: 4px; }
-.news-visual {
+::selection { background: #F2C230; color: #1F2A24; }
+:focus-visible { outline: 3px solid #1E5B43; outline-offset: 2px; border-radius: 4px; }
+.dark :focus-visible,
+.auf-gruen :focus-visible { outline-color: #F2C230; }
+
+/* ===== Werkzeug: links Angaben, rechts der Beleg ===== */
+.tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 1024px) {
+  .tool { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+}
+.tool-form { min-width: 0; }
+
+/* ===== Der Beleg: Papier mit Abrisskante ===== */
+.slip {
+  position: relative;
+  min-width: 0;
+  margin-bottom: 10px;
+  padding: 24px clamp(18px, 3vw, 34px) 26px;
+  background: var(--papier);
+}
+.slip::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 9px;
   background:
-    radial-gradient(rgba(163,184,213,.22) 1px, transparent 1px) 0 0 / 18px 18px,
-    linear-gradient(135deg, #101D3C 0%, #1A3D63 62%, #1D6AC4 130%);
+    linear-gradient(135deg, var(--papier) 5.7px, transparent 0) 0 0 / 16px 9px repeat-x,
+    linear-gradient(225deg, var(--papier) 5.7px, transparent 0) 0 0 / 16px 9px repeat-x;
+}
+.slip-titel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid currentColor;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.slip-titel small {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.slip-label { font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.slip-wert {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6.6vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.22;
+}
+.slip-wert-lang { font-size: clamp(1.5rem, 5vw, 2.125rem); }
+.slip-wert-gross { font-size: clamp(2.5rem, 9vw, 3.25rem); }
+/* Textmarker auf dem Ergebnis: das Erkennungszeichen der Website */
+.slip-wert mark {
+  padding: 0 8px;
+  margin-left: -8px;
+  color: #1F2A24;
+  background: linear-gradient(#0000 14%, #F2C230 14% 90%, #0000 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.dark .slip-wert mark { background: #F2C230; }
+.slip-tab td { border-bottom: 1px dashed var(--linie); }
+.slip-tab td:first-child { hyphens: auto; overflow-wrap: anywhere; }
+.slip-tab td:last-child { white-space: nowrap; }
+@media (max-width: 480px) { .slip-stempel .slip-tab td:last-child { white-space: normal; } }
+.slip-tab tr.font-bold:last-child td { border-bottom: 5px double currentColor; }
+
+/* Stempelkarte */
+.slip-stempel { --papier: #F7E9C6; border-top: 14px solid #B5482A; color: #33291A; --linie: #8A7548; }
+.dark .slip-stempel { --papier: #3A3427; color: #F8EFD9; }
+.stempel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--linie); }
+.stempel div { padding: 8px 12px; font-size: 1.125rem; font-weight: 600; }
+.stempel div + div { border-left: 1px solid var(--linie); }
+.stempel small { display: block; font-size: 0.875rem; font-weight: 400; }
+
+/* Kassenbon: schmal und mittig wie von der Rolle */
+@media (min-width: 1024px) { .slip-bon { max-width: 440px; } }
+.slip-bon .slip-titel { flex-direction: column; align-items: center; border-bottom: 1px dashed var(--linie); text-align: center; }
+
+/* Urlaubsantrag: ein Kästchen je Urlaubstag */
+.tage { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+.tage i { width: 18px; height: 18px; border: 1px solid #1E5B43; }
+.tage i.an { background: #1E5B43; }
+.dark .tage i { border-color: #F2C230; }
+.dark .tage i.an { background: #F2C230; }
+
+/* Regler auf der Startseite */
+.regler { width: 100%; height: 44px; margin: 0; cursor: pointer; accent-color: #F2C230; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ===== 3D-Logo (14.12.2026): ubhra hua naam, saaf parhna =====
-   Schicht-Schatten: helle Oberkante + dunkle Extrusion + weicher Schatten.
-   „Online" in hellem Blau-Verlauf — #1D6AC4 allein hätte auf Navy nur
-   ~3,1:1 Kontrast, der Verlauf bleibt über ~4,5:1 lesbar. */
-.logo-3d {
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-shadow:
-    0 1px 0 rgba(179, 207, 229, 0.35),
-    0 2px 0 rgba(10, 25, 49, 0.65),
-    0 3px 5px rgba(0, 0, 0, 0.45);
-}
-.logo-3d-accent {
-  color: #5ea8e8;
-  background: linear-gradient(180deg, #8fc4f5 0%, #5ea8e8 55%, #3d94e6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  /* text-shadow würde durch die transparente Füllung durchscheinen —
-     stattdessen dezenter drop-shadow für die Tiefe. */
-  text-shadow: none;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
-}
-/* Look 1 „Großer Hero" (14.12.2026): tiefer Navy-Verlauf wie
-   public/looks/look-01.html, Karten überlappen den Hero unten. */
-.hero-look1 {
-  background: linear-gradient(130deg, #0a1931 0%, #101d3c 45%, #1a3d63 80%, #1d6ac4 140%);
-}
-.dark .hero-look1 {
-  background: linear-gradient(130deg, #060f22 0%, #0a1931 45%, #101d3c 80%, #1a3d63 140%);
-}
-/* Hero-Überschrift: derselbe 3D-Effekt, feiner dosiert. */
-.hero-3d {
-  text-shadow:
-    0 1px 0 rgba(179, 207, 229, 0.28),
-    0 2px 0 rgba(10, 25, 49, 0.55),
-    0 5px 16px rgba(0, 0, 0, 0.38);
+@media print {
+  header, footer, .tool-form, .nicht-drucken { display: none !important; }
+  .tool { display: block; }
 }

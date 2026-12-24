@@ -4,9 +4,10 @@ import { CALCULATORS, CATEGORIES, SITE, categorySlug, socialMeta } from "@/lib/d
 import { calcUrl } from "@/lib/data";
 import { SearchBox } from "@/components/Header";
 import { AllCalculatorsGrid } from "@/components/CalcShell";
-import { CalcIcon, CheckIcon } from "@/components/Icons";
+import { CheckIcon } from "@/components/Icons";
 import { NewsSection } from "@/components/NewsSection";
-import { bruttoNetto, fmtEUR } from "@/lib/calc";
+import LohnzettelHero from "@/components/LohnzettelHero";
+import { arbeitszeit, fmtEUR, fmtNum, mwst, urlaubTeilzeit } from "@/lib/calc";
 
 export const metadata: Metadata = {
   title: "Kostenlose Online-Rechner",
@@ -43,119 +44,88 @@ function HomeJsonLd() {
   );
 }
 
-const POPULAR_PILLS = [
-  { label: "Brutto-Netto-Rechner", href: "/rechner/brutto-netto-rechner" },
-  { label: "Prozentrechner", href: "/rechner/prozentrechner" },
-  { label: "MwSt-Rechner", href: "/rechner/mehrwertsteuer-rechner" },
-  { label: "Arbeitszeitrechner", href: "/rechner/arbeitszeitrechner" },
-];
-
-/** Hero-Beispiel aus der echten Funktion: 4.500 €, Steuerklasse I, kinderlos. */
-const HERO_BEISPIEL = bruttoNetto({ brutto: 4500, steuerklasse: "1", kirchensteuer: 0, kinderlos: true });
+/** Drei Belege mit Live-Werten aus den echten Rechenfunktionen. */
+function BelegBand() {
+  const az = arbeitszeit("08:30", "17:00", 30, 8);
+  const mw = mwst(100, 19, "netto");
+  const ur = urlaubTeilzeit({ vollTage: 5, teilTage: 3, vollAnspruch: 30, monate: 12 });
+  return (
+    <section className="bg-marker text-navy-900" aria-labelledby="beleg-titel">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 id="beleg-titel" className="max-w-[20ch] text-3xl sm:text-4xl">Jedes Ergebnis sieht aus wie sein Beleg</h2>
+        <div className="mt-9 grid items-start gap-8 md:grid-cols-3 [&_.slip-titel]:mb-4 [&_mark]:bg-none!">
+          <Link href={calcUrl("arbeitszeitrechner")} className="slip slip-stempel group block text-navy-900! [--linie:#8A7548]! [--papier:#F7E9C6]!">
+            <span className="slip-titel"><span>Stempelkarte</span></span>
+            <span className="stempel num grid">
+              {[["Kommen", "08:30"], ["Pause", "30 min"], ["Gehen", "17:00"]].map(([k, v]) => (
+                <span key={k} className="border-l border-[#8A7548] px-3 py-2 font-semibold first:border-l-0"><small>{k}</small>{v}</span>
+              ))}
+            </span>
+            <span className="num font-display mt-4 block text-4xl font-bold">{fmtNum(az.arbeitDezimal, 1)} Stunden</span>
+            <span className="mt-2 block text-sm font-semibold underline underline-offset-4">Arbeitszeitrechner</span>
+          </Link>
+          <Link href={calcUrl("mehrwertsteuer-rechner")} className="slip group block [--linie:#A9B9AE]! [--papier:#FFF]!">
+            <span className="slip-titel justify-center!"><span>Kassenbon</span></span>
+            <span className="num flex justify-between"><span>Netto</span><span>{fmtEUR(mw.netto)} €</span></span>
+            <span className="num mt-1 flex justify-between"><span>MwSt. 19 %</span><span>{fmtEUR(mw.mwst)} €</span></span>
+            <span className="num font-display mt-4 block text-4xl font-bold">{fmtEUR(mw.brutto)} €</span>
+            <span className="mt-2 block text-sm font-semibold underline underline-offset-4">Mehrwertsteuer-Rechner</span>
+          </Link>
+          <Link href={calcUrl("urlaubsanspruch-teilzeit")} className="slip group block [--papier:#FFF]!">
+            <span className="slip-titel"><span>Urlaubsantrag</span></span>
+            <span className="tage mt-0!" aria-hidden="true">
+              {Array.from({ length: 30 }, (_, i) => (
+                <i key={i} className={i + 1 <= ur.anspruchJahr ? "border-navy-850! bg-navy-850!" : "border-navy-850!"} />
+              ))}
+            </span>
+            <span className="num font-display mt-4 block text-4xl font-bold">{fmtNum(ur.anspruchJahr, 0)} von 30 Tagen</span>
+            <span className="mt-2 block text-sm font-semibold underline underline-offset-4">Urlaubsanspruch Teilzeit</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <HomeJsonLd />
-      {/* HERO — Look 1 „Großer Hero" (14.12.2026): großer Verlauf,
-          linke Spalte mit Suche, rechte Glas-Karte mit Live-Beispiel.
-          Die Rechner-Karten überlappen den Hero unten. */}
-      <section className="hero-look1 relative overflow-hidden text-white">
-        <div className="hero-dots absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-36">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-            <div>
-              <p className="text-sm font-bold tracking-wide text-[#B3CFE5]">
-                Kostenlos · Ohne Anmeldung · Kein Tracking
-              </p>
-              <h1 className="hero-3d mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">
-                Rechnen Sie Ihr Geld — einfach und genau.
-              </h1>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#B3CFE5]">
-                {CALCULATORS.length === 16 ? "Sechzehn" : CALCULATORS.length} kostenlose Rechner für Gehalt,
-                Steuern, Rente und Alltag. Mit den amtlichen Werten für 2026 und Vorschau 2027.
-              </p>
-              <div className="mt-7 max-w-xl">
-                <SearchBox large showButton placeholder="Rechner suchen …" />
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2.5" aria-label="Rechner-Schnellwahl">
-                {POPULAR_PILLS.map((pill) => (
-                  <Link
-                    key={pill.label}
-                    href={pill.href}
-                    className="flex min-h-11 items-center rounded-full border border-[#B3CFE5]/55 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-                  >
-                    {pill.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            {/* Glas-Beispielkarte: Werte aus der echten Rechenfunktion */}
-            <div className="rounded-3xl border border-[#B3CFE5]/40 bg-white/10 p-6 shadow-2xl backdrop-blur sm:p-7">
-              <p className="text-[13px] font-extrabold uppercase tracking-[0.09em] text-[#B3CFE5]">
-                Beispiel · Brutto-Netto 2026
-              </p>
-              <dl className="num mt-5 space-y-2.5 text-base">
-                <div className="flex items-baseline justify-between gap-4">
-                  <dt>Brutto</dt>
-                  <dd className="shrink-0 whitespace-nowrap font-bold">{fmtEUR(HERO_BEISPIEL.brutto)} €</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 text-[#B3CFE5]">
-                  <dt className="min-w-0 leading-snug">Steuern &amp; Sozialabgaben</dt>
-                  <dd className="shrink-0 whitespace-nowrap">− {fmtEUR(HERO_BEISPIEL.brutto - HERO_BEISPIEL.netto)} €</dd>
-                </div>
-              </dl>
-              <div className="num mt-5 flex flex-wrap items-baseline justify-between gap-2 border-t border-[#B3CFE5]/40 pt-5">
-                <span className="font-bold">Ihr Netto</span>
-                <span className="text-4xl font-extrabold tracking-tight">{fmtEUR(HERO_BEISPIEL.netto)} €</span>
-              </div>
-              <svg viewBox="0 0 320 70" className="mt-4 w-full" aria-hidden="true">
-                <polyline points="0,58 50,48 100,52 150,34 200,38 250,20 312,12" fill="none" stroke="#B3CFE5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="312" cy="12" r="5" fill="#fff" />
-              </svg>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#B3CFE5]">
-                Steuerklasse I, kinderlos — amtlicher Programmablaufplan 2026.
-              </p>
-              <Link href="/rechner/brutto-netto-rechner" className="mt-3 inline-block text-sm font-bold text-white underline decoration-[#B3CFE5]/60 underline-offset-4 hover:decoration-white">
-                Eigenes Netto berechnen →
-              </Link>
-            </div>
-          </div>
+      {/* Kopfbereich: echter Mini-Rechner, das Ergebnis ist ein Lohnzettel */}
+      <LohnzettelHero
+        intro={`${CALCULATORS.length === 16 ? "Sechzehn" : CALCULATORS.length} kostenlose Rechner für Gehalt, Steuern, Rente und Alltag. Mit den amtlichen Werten für 2026 und Vorschau 2027. Ohne Anmeldung, ohne Tracking.`}
+      />
 
-          {/* Überschrift der Karten-Sektion (im Hero, Karten überlappen) */}
-          <div className="mt-14 lg:mt-16">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#B3CFE5]">Rechner</p>
-            <h2 id="beliebt-titel" className="hero-3d mt-1 text-2xl font-bold sm:text-3xl">
-              Alle Rechner im Überblick
-            </h2>
-            <p className="mt-2 text-sm text-white/80">
-              Alle {CALCULATORS.length} Rechner · kostenlos · ohne Anmeldung · Stand: {SITE.updated}
+      <section className="mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6 lg:px-8" aria-labelledby="beliebt-titel">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="beliebt-titel" className="text-3xl sm:text-4xl">Alle Rechner im Überblick</h2>
+            <p className="mt-2 text-sm text-navy-900/75 dark:text-white/75">
+              Alle {CALCULATORS.length} Rechner, kostenlos und ohne Anmeldung. Stand: {SITE.updated}
             </p>
           </div>
+          <div className="w-full sm:max-w-xs">
+            <SearchBox placeholder="Rechner suchen …" />
+          </div>
         </div>
+        <AllCalculatorsGrid />
       </section>
 
-      {/* RECHNER-KARTEN — News-Card-Stil, überlappen den Hero (Look 1) */}
-      <section className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 pb-12 sm:px-6 lg:-mt-24 lg:px-8" aria-labelledby="beliebt-titel">
-        <AllCalculatorsGrid newsStyle />
-      </section>
+      <BelegBand />
 
       {/* KATEGORIEN */}
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="kategorien-titel">
-        <h2 id="kategorien-titel" className="text-2xl font-bold sm:text-3xl">
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8" aria-labelledby="kategorien-titel">
+        <h2 id="kategorien-titel" className="text-2xl sm:text-3xl">
           Kategorien entdecken
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.name}
               href={`/kategorien#${categorySlug(cat.name)}`}
-              className="group rounded-[20px] border border-navy-900/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-navy-850"
+              className="group block border-t-2 border-navy-850 pt-3 dark:border-gold-400"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400">
-                <CalcIcon slug={CALCULATORS.find((c) => c.categories.includes(cat.name))?.slug ?? "taschenrechner-online"} className="h-7 w-7" />
-              </span>
-              <span className="mt-3 block text-lg font-bold group-hover:text-gold-600 dark:group-hover:text-gold-300">
+              <span className="block text-lg font-bold group-hover:text-gold-600 dark:group-hover:text-gold-300">
                 {cat.name}
               </span>
               <span className="mt-1 block text-sm text-navy-900/75 dark:text-white/75">
@@ -174,10 +144,10 @@ export default function Home() {
 
       {/* TRUST STRIP — Verlässliche Datenquellen */}
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="quellen-titel">
-        <h2 id="quellen-titel" className="text-center text-lg font-bold">
+        <h2 id="quellen-titel" className="text-2xl sm:text-3xl">
           Verlässliche Datenquellen
         </h2>
-        <div className="mt-4 flex flex-col items-center justify-center gap-3 rounded-[20px] border border-navy-900/10 bg-white px-6 py-5 text-center shadow-sm sm:flex-row sm:flex-wrap sm:gap-8 dark:border-white/10 dark:bg-navy-850">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-10">
           <span className="flex items-center gap-2 text-sm">
             <CheckIcon className="h-5 w-5 text-gold-600 dark:text-gold-400" />
             <strong>BMF</strong>&nbsp;Bundesfinanzministerium
@@ -195,30 +165,30 @@ export default function Home() {
             <strong>Destatis</strong>&nbsp;Statistisches Bundesamt
           </span>
         </div>
-        <p className="mt-3 text-center text-xs text-navy-900/75 dark:text-white/75">
+        <p className="mt-4 text-sm text-navy-900/75 dark:text-white/75">
           Berechnung lokal in Ihrem Browser · kein Tracking · Aktualisiert für 2026
         </p>
       </section>
 
       {/* WARUM */}
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8" aria-labelledby="warum-titel">
-        <h2 id="warum-titel" className="text-2xl font-bold sm:text-3xl">
+        <h2 id="warum-titel" className="text-2xl sm:text-3xl">
           Warum RechnerOnlineKostenlos?
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { t: "Kostenlos", d: "Alle Rechner sind gratis und ohne Anmeldung nutzbar." },
             { t: "Sofort", d: "Ergebnisse erscheinen direkt im Browser — ohne App und ohne Installation." },
             { t: "Transparent", d: "Jede Berechnung wird Schritt für Schritt erklärt, mit Beispiel und FAQ." },
             { t: "Aktuell", d: "Steuersätze und Beitragssätze werden regelmäßig geprüft und aktualisiert." },
           ].map((x) => (
-            <div key={x.t} className="rounded-[20px] border border-navy-900/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-850">
+            <div key={x.t} className="border-t-2 border-navy-900 pt-3 dark:border-white">
               <h3 className="font-bold">{x.t}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">{x.d}</p>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center text-xs leading-relaxed text-navy-900/75 dark:text-white/75">
+        <p className="mt-10 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">
           Stand: {SITE.updated}. Alle Ergebnisse sind unverbindliche Richtwerte. Für
           verbindliche Auskünfte wenden Sie sich bitte an Ihren Steuerberater oder
           Ihre Krankenkasse. Mehr über uns:{" "}
@@ -227,7 +197,7 @@ export default function Home() {
           </Link>
           .
         </p>
-        <p className="mt-2 text-center text-xs">
+        <p className="mt-2 text-sm">
           <Link href={calcUrl("brutto-netto-rechner")} className="underline hover:text-gold-600 dark:hover:text-gold-300">
             Brutto-Netto-Rechner 2026
           </Link>
