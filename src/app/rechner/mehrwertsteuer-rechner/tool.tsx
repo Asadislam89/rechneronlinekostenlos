@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ersterFehler, fmtEUR, mwst, parseZahl } from "@/lib/calc";
-import { FehlerBox } from "@/components/GatedCalcShell";
+import { FehlerBox, SlipTitel } from "@/components/GatedCalcShell";
 import { useSession } from "@/components/Providers";
 
 export default function MwstTool() {
@@ -37,7 +37,8 @@ export default function MwstTool() {
   );
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="text-sm font-semibold">Betrag in €</span>
@@ -90,7 +91,10 @@ export default function MwstTool() {
         </fieldset>
       </div>
 
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip slip-bon" aria-live="polite">
+        <SlipTitel name="Kassenbon" zusatz={`${satz} % MwSt.`} />
         {fehler ? <FehlerBox fehler={fehler} /> : !result ? (
           <FehlerBox fehler="Bitte geben Sie einen Betrag über 0 € ein." />
         ) : (
@@ -100,8 +104,11 @@ export default function MwstTool() {
               Satzwechsel neu auf, damit sie nie den alten Satz zeigt
               (live: Überschrift blieb bei 19 %, obwohl 7 % gewählt war).
             */}
-            <h2 key={`satz-${satz}`} className="text-lg font-bold">Ihr Ergebnis ({satz} % MwSt.)</h2>
-            <table className="mt-3 w-full text-sm">
+            <h2 key={`satz-${satz}`} className="slip-label">Ihr Ergebnis ({satz} % MwSt.)</h2>
+            <p key={`wert-${typ}-${result.netto}-${result.brutto}`} className="num slip-wert">
+              <mark>{typ === "netto" ? fmtEUR(result.brutto) : fmtEUR(result.netto)} €</mark>
+            </p>
+            <table className="slip-tab num mt-3 w-full text-sm">
               <tbody>
                 {row("Nettobetrag", `${fmtEUR(result.netto)} €`)}
                 {row(`+ Mehrwertsteuer (${satz} %)`, `${fmtEUR(result.mwst)} €`)}
@@ -110,7 +117,7 @@ export default function MwstTool() {
             </table>
             <p
               key={`formel-${typ}-${satz}-${result.netto}-${result.brutto}`}
-              className="mt-3 text-sm text-navy-900/65 dark:text-white/65"
+              className="mt-3 text-sm text-navy-900/75 dark:text-white/75"
             >
               {typ === "netto"
                 ? `Brutto = Netto × (1 + ${satz} / 100) = ${fmtEUR(result.netto)} × ${(1 + satz / 100).toLocaleString("de-DE")} = ${fmtEUR(result.brutto)} €`

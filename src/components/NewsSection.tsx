@@ -16,12 +16,13 @@ type NewsItem = {
   datum: string;
   jahr: string;
   rechner: { label: string; href: string };
-  icon: "euro" | "rente" | "steuer" | "sozial";
+  zahl: string;
 };
 
 const MELDUNGEN: NewsItem[] = [
   {
     rubrik: "Mindestlohn",
+    zahl: "14,60 €",
     titel: "Mindestlohn steigt auf 14,60 € — Minijob-Grenze 633 €",
     text: "Ab dem 1. Januar 2027 liegt der gesetzliche Mindestlohn bei 14,60 € brutto pro Stunde. Damit steigt auch die Minijob-Grenze auf 633 € im Monat.",
     quelle: "Minijob-Zentrale — Minijob 2027: Verdienstgrenze und Mindestlohn steigen",
@@ -29,10 +30,10 @@ const MELDUNGEN: NewsItem[] = [
     datum: "Gilt ab 01.01.2027 · Stand: 14.12.2026",
     jahr: "2027",
     rechner: { label: "Stundenlohnrechner öffnen", href: "/rechner/stundenlohnrechner" },
-    icon: "euro",
   },
   {
     rubrik: "Sozialversicherung",
+    zahl: "8.850 €",
     titel: "Beitragsbemessungsgrenzen 2027 verkündet: 8.850 € und 6.375 €",
     text: "Die neuen Beitragsbemessungsgrenzen für 2027 sind im Bundesgesetzblatt veröffentlicht (BGBl. 2026 I Nr. 387). Ab 1. Januar 2027 zählen Einkommen bis 8.850 € in der Renten- und bis 6.375 € in der Krankenversicherung. Der durchschnittliche Zusatzbeitrag bleibt bei 2,9 %. Unser Rechner nutzt noch die Werte für 2026.",
     quelle: "recht.bund.de — Sozialversicherungsrechengrößen-Verordnung 2027 (BGBl. 2026 I Nr. 387)",
@@ -40,10 +41,10 @@ const MELDUNGEN: NewsItem[] = [
     datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
     jahr: "2027",
     rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
-    icon: "sozial",
   },
   {
     rubrik: "Sozialversicherung",
+    zahl: "4,5 %",
     titel: "Pflegeversicherung 2027: Kinderlose zahlen 4,5 %",
     text: "Der Bundesrat hat die Pflegereform gebilligt: Ab 1. Januar 2027 steigt der Beitragszuschlag für Kinderlose auf 0,9 %, insgesamt 4,5 % des Bruttoeinkommens. Die Beitragsbemessungsgrenze der Pflegeversicherung steigt auf 6.375 € im Monat. Unser Rechner nutzt noch die Werte für 2026.",
     quelle: "BundesratKOMPAKT — Pflegereform (1071. Sitzung, TOP 50)",
@@ -51,10 +52,10 @@ const MELDUNGEN: NewsItem[] = [
     datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
     jahr: "2027",
     rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
-    icon: "sozial",
   },
   {
     rubrik: "Steuern",
+    zahl: "Januar",
     titel: "Lohnsteuer Januar 2027: vorerst nach den Regeln von 2026",
     text: "Für den Lohnsteuerabzug ab Januar 2027 hat das Bundesfinanzministerium eine Übergangsregelung festgelegt. Die endgültigen Programmablaufpläne für 2027 stehen noch aus.",
     quelle: "BMF — Berechnung der Lohnsteuer ab Januar 2027 (Schreiben vom 04.12.2026)",
@@ -62,83 +63,39 @@ const MELDUNGEN: NewsItem[] = [
     datum: "Gilt ab Januar 2027 · Stand: 14.12.2026",
     jahr: "2027",
     rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
-    icon: "steuer",
   },
 ];
 
-function NewsIcon({ kind }: { kind: NewsItem["icon"] }) {
-  const common = "h-16 w-16 text-[#B3CFE5]";
-  if (kind === "euro")
-    return (
-      <svg viewBox="0 0 64 64" className={common} fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-        <circle cx="32" cy="32" r="24" />
-        <path d="M42 22c-2.5-3-6-4.5-10-4.5-7 0-12 6.5-12 14.5S25 46.5 32 46.5c4 0 7.5-1.5 10-4.5M17 28h13M17 36h13" strokeLinecap="round" />
-      </svg>
-    );
-  if (kind === "rente")
-    return (
-      <svg viewBox="0 0 64 64" className={common} fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-        <path d="M10 52h44M16 52V34M28 52V26M40 52V18M52 52V12" strokeLinecap="round" />
-        <path d="M14 30l14-8 12 4 12-10" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  if (kind === "steuer")
-    return (
-      <svg viewBox="0 0 64 64" className={common} fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-        <rect x="14" y="8" width="36" height="48" rx="4" />
-        <path d="M22 22h20M22 32h20M22 42h12" strokeLinecap="round" />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 64 64" className={common} fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-      <path d="M32 8l18 6v14c0 12-7.5 21-18 26C21.5 49 14 40 14 28V14z" strokeLinejoin="round" />
-      <path d="M23 32l6 6 12-12" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function NewsSection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="news-titel">
-      <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="news-titel">
+      <p className="text-xs font-bold text-gold-600 dark:text-gold-400">
         Änderungen &amp; Termine
       </p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <h2 id="news-titel" className="text-2xl font-bold sm:text-3xl">
           Aktuelles zu Lohn, Rente &amp; Steuern
         </h2>
-        <span className="rounded-full bg-[#E3EDF7] px-2.5 py-1 text-xs font-bold text-navy-900 dark:bg-white/10 dark:text-white">
+        <span className="rounded-lg bg-[#DCE8DC] px-2.5 py-1 text-xs font-bold text-navy-900 dark:bg-white/10 dark:text-white">
           Stand: 21. Dezember 2026
         </span>
       </div>
-      <div className="tick-line mt-3 w-40" aria-hidden="true" />
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-900/75 dark:text-white/75">
         Kurze Hinweise, wenn sich Werte ändern — zum Beispiel Mindestlohn,
         Rentenwert oder Beitragsgrenzen. Jede Meldung mit eigener
         Zusammenfassung und Link zur amtlichen Quelle.
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {MELDUNGEN.map((n) => (
-          <article
-            key={n.titel}
-            className="flex flex-col overflow-hidden rounded-[20px] border border-navy-900/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-navy-850"
-          >
-            <div className="news-visual relative flex h-36 items-center justify-center">
-              <NewsIcon kind={n.icon} />
-              <span className="absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy-900">
-                {n.rubrik}
-              </span>
-              <span className="absolute bottom-3 right-3 rounded bg-[#101D3C]/85 px-2 py-0.5 text-[11px] font-bold text-white">
-                {n.jahr}
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col p-4">
-              <h3 className="text-[15px] font-bold leading-snug">{n.titel}</h3>
+          <article key={n.titel} className="flex flex-col border-t-2 border-navy-900 pt-3 dark:border-white">
+              <p className="text-sm font-semibold">{n.rubrik}, {n.jahr}</p>
+              <p className="num font-display text-4xl font-bold leading-tight text-navy-850 dark:text-gold-400">{n.zahl}</p>
+              <h3 className="mt-1 text-base font-bold leading-snug">{n.titel}</h3>
               <p className="mt-1.5 flex-1 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">
                 {n.text}
               </p>
-              <p className="mt-3 text-xs text-navy-900/60 dark:text-white/60">
+              <p className="mt-3 text-xs text-navy-900/75 dark:text-white/75">
                 {n.datum} · Quelle:{" "}
                 <a
                   href={n.quelleUrl}
@@ -155,7 +112,6 @@ export function NewsSection() {
               >
                 {n.rechner.label} →
               </a>
-            </div>
           </article>
         ))}
       </div>

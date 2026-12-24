@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { arbeitszeit, ersterFehler, fmtNum, minToHM, mindestpause, parseZahl } from "@/lib/calc";
-import { FehlerBox } from "@/components/GatedCalcShell";
+import { FehlerBox, SlipTitel } from "@/components/GatedCalcShell";
 import { useSession } from "@/components/Providers";
 
 export default function ArbeitszeitTool() {
@@ -47,7 +47,8 @@ export default function ArbeitszeitTool() {
   );
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="text-sm font-semibold">Arbeitsbeginn</span>
@@ -93,13 +94,22 @@ export default function ArbeitszeitTool() {
         </label>
       </div>
 
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip slip-stempel" aria-live="polite">
+        <SlipTitel name="Stempelkarte" zusatz={`ein Arbeitstag`} />
         {eingabeFehler ? <FehlerBox fehler={eingabeFehler} /> : result.fehler ? (
           <FehlerBox fehler={result.fehler} />
         ) : (
           <>
-            <h2 className="text-lg font-bold">Ihr Ergebnis</h2>
-            <table className="mt-3 w-full text-sm">
+            <div className="stempel num">
+              <div><small>Kommen</small>{start || "–"}</div>
+              <div><small>Pause</small>{fmtNum(Math.max(0, pause), 0)} min</div>
+              <div><small>Gehen</small>{ende || "–"}</div>
+            </div>
+            <h2 className="slip-label mt-5">Ihr Ergebnis</h2>
+            <p className="num slip-wert"><mark>{fmtNum(result.arbeitDezimal)} Stunden</mark></p>
+            <table className="slip-tab num mt-3 w-full text-sm">
               <tbody>
                 {row("Anwesenheitszeit", minToHM(result.anwesenheit))}
                 {row("− Pause", `− ${fmtNum(Math.max(0, pause), 0)} Min.`)}

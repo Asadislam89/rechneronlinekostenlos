@@ -14,6 +14,7 @@ export default function Tool() {
   const x = useMemo(() => dreisatz(a, b, c, umgekehrt), [a, b, c, umgekehrt]);
   return (
     <ToolBox>
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block"><span className="text-sm font-semibold">Art</span>
           <select value={umgekehrt ? "u" : "p"} onChange={(e) => setUmgekehrt(e.target.value === "u")} aria-label="Art" className={inputCls}>
@@ -28,7 +29,9 @@ export default function Tool() {
         <label className="block"><span className="text-sm font-semibold">C (neue Menge)</span>
           <input type="text" inputMode="decimal" value={cStr} onChange={(e) => setCStr(e.target.value)} aria-label="C" className={inputCls} /></label>
       </div>
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip" aria-live="polite">
         {fehler ? <FehlerBox fehler={fehler} /> : x === null ? (
           <FehlerBox fehler={`Bitte gültige Werte eingeben: ${umgekehrt ? "C" : "A"} darf nicht 0 sein.`} />
         ) : (

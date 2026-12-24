@@ -21,7 +21,7 @@ export function FehlerBox({ fehler }: { fehler: string }) {
 
 export function ToolBox({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
       {children}
     </div>
   );
@@ -29,18 +29,27 @@ export function ToolBox({ children }: { children: ReactNode }) {
 
 export function ResultBox({ label, main, sub }: { label: string; main: string; sub?: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-navy-900 px-5 pb-5 pt-6 text-white dark:bg-navy-950">
-      <span className="tick-line-light -mx-5 -mt-6 mb-4 block" aria-hidden="true" />
-      <h2 className="text-sm font-extrabold uppercase tracking-[0.16em] text-[#A3B8D5]">{label}</h2>
-      <p className="num mt-2 text-3xl font-extrabold sm:text-4xl">{main}</p>
-      {sub ? <p className="num mt-1 text-sm text-[#B3CFE5]">{sub}</p> : null}
+    <div className="slip-kopf">
+      <h2 className="slip-label">{label}</h2>
+      <p className="num slip-wert"><mark>{main}</mark></p>
+      {sub ? <p className="num mt-1.5 text-sm text-navy-900/75 dark:text-white/75">{sub}</p> : null}
     </div>
+  );
+}
+
+/** Name des Belegs oben auf dem Ergebnis (Lohnzettel, Kassenbon, Stempelkarte …). */
+export function SlipTitel({ name, zusatz }: { name: string; zusatz?: string }) {
+  return (
+    <p className="slip-titel">
+      <span>{name}</span>
+      {zusatz ? <small>{zusatz}</small> : null}
+    </p>
   );
 }
 
 export function Rows({ rows }: { rows: [string, string, boolean?][] }) {
   return (
-    <table className="num mt-4 w-full text-sm">
+    <table className="slip-tab num mt-4 w-full text-sm">
       <tbody>
         {rows.map(([k, v, bold]) => (
           <tr key={k} className={bold ? "font-bold" : ""}>
@@ -69,28 +78,28 @@ export interface GatedPageProps {
 
 export function GatedCalcPage(p: GatedPageProps) {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <Breadcrumb items={[
         { label: "Startseite", href: "/" },
         { label: p.category, href: "/kategorien" },
         { label: p.h1 },
       ]} />
       <div className="mt-4">
-        <span className="inline-block rounded-full bg-gold-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-600 dark:text-gold-400">{p.category}</span>
-        <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{p.h1}</h1>
+        <span className="inline-block rounded-lg bg-gold-500/15 px-3 py-1 text-xs font-bold text-gold-600 dark:text-gold-400">{p.category}</span>
+        <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{p.h1}</h1>
         <div className="mt-3 flex flex-wrap gap-2">
           {["Aktualisiert 21.12.2026", "Kostenlos", "Ohne Anmeldung", `Autor: ${SITE.autor}`].map((b) => (
-            <span key={b} className="rounded-full border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70">{b}</span>
+            <span key={b} className="rounded-lg border border-navy-900/15 px-3 py-1 text-xs font-semibold text-navy-900/70 dark:border-white/15 dark:text-white/70">{b}</span>
           ))}
         </div>
       </div>
 
       <h2 className="mt-6 text-xl font-bold">Kurz erklärt</h2>
-      <p className="mt-2 text-base leading-relaxed text-navy-900/75 dark:text-white/75">{p.kurz}</p>
+      <p className="mt-2 max-w-3xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">{p.kurz}</p>
 
       <div className="mt-5">{p.tool}</div>
 
-      <div className="mt-10 space-y-10">
+      <div className="mt-12 max-w-3xl space-y-10">
         <section aria-labelledby="so-wird-gerechnet">
           <h2 id="so-wird-gerechnet" className="text-2xl font-bold">So wird gerechnet</h2>
           <div className="mt-3 space-y-3 text-sm leading-relaxed text-navy-900/75 dark:text-white/75">{p.formel}</div>

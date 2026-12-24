@@ -135,8 +135,8 @@ export default function HilfeChat() {
     }
   }
 
-  const knopfAbstand = hinweisGesehen ? "bottom-5" : "bottom-44 sm:bottom-36";
-  const panelAbstand = hinweisGesehen ? "bottom-24" : "bottom-60 sm:bottom-52";
+  const knopfAbstand = hinweisGesehen ? "bottom-5" : "bottom-24 sm:bottom-20";
+  const panelAbstand = hinweisGesehen ? "bottom-24" : "bottom-40 sm:bottom-36";
 
   return (
     <>
@@ -147,9 +147,9 @@ export default function HilfeChat() {
           onKeyDown={(e) => {
             if (e.key === "Escape") schliessen();
           }}
-          className={`fixed right-4 left-4 z-40 flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-2xl sm:left-auto sm:w-96 dark:border-white/10 dark:bg-navy-850 ${panelAbstand}`}
+          className={`fixed right-4 left-4 z-40 flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-2xl sm:left-auto sm:w-96 dark:border-white/10 dark:bg-navy-800 ${panelAbstand}`}
         >
-          <div className="flex items-center justify-between bg-navy-900 px-4 py-3 text-white dark:bg-navy-950">
+          <div className="flex items-center justify-between auf-gruen bg-navy-850 px-4 py-3 text-white dark:bg-navy-950">
             <div>
               <p className="text-sm font-bold">Hilfe-Assistent</p>
               <p className="text-xs text-white/75">
@@ -181,7 +181,7 @@ export default function HilfeChat() {
                   className={`inline-block max-w-[90%] rounded-2xl px-3.5 py-2.5 text-left text-sm leading-relaxed ${
                     n.von === "nutzer"
                       ? "bg-navy-850 text-white"
-                      : "bg-[#EAF2FA] text-navy-900 dark:bg-white/10 dark:text-white"
+                      : "bg-[#E0EADF] text-navy-900 dark:bg-white/10 dark:text-white"
                   }`}
                 >
                   {n.von === "bot" ? mitLinks(n.text, () => setOffen(false)) : n.text}
@@ -193,7 +193,7 @@ export default function HilfeChat() {
                         key={l.href + l.label}
                         href={l.href}
                         onClick={() => setOffen(false)}
-                        className="inline-flex min-h-11 items-center rounded-full border border-gold-500/60 px-3 py-1.5 text-xs font-bold text-gold-600 transition hover:bg-gold-500/10 dark:text-gold-400"
+                        className="inline-flex min-h-11 items-center rounded-lg border border-gold-500/60 px-3 py-1.5 text-xs font-bold text-gold-600 transition hover:bg-gold-500/10 dark:text-gold-400"
                       >
                         {l.label} →
                       </Link>
@@ -216,7 +216,7 @@ export default function HilfeChat() {
                 key={chip.label}
                 type="button"
                 onClick={() => senden(chip.frage)}
-                className="inline-flex min-h-11 items-center rounded-full bg-navy-900/5 px-3 py-1.5 text-xs font-semibold text-navy-900 transition hover:bg-navy-900/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+                className="inline-flex min-h-11 items-center rounded-lg bg-navy-900/5 px-3 py-1.5 text-xs font-semibold text-navy-900 transition hover:bg-navy-900/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
               >
                 {chip.label}
               </button>
@@ -236,13 +236,13 @@ export default function HilfeChat() {
               maxLength={500}
               disabled={wartet}
               aria-label="Ihre Frage an den Hilfe-Assistenten"
-              className="min-h-11 w-full rounded-full border border-navy-900/20 bg-white px-4 py-2 text-sm outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30 dark:border-white/20 dark:bg-navy-900"
+              className="min-h-11 w-full rounded-lg border border-navy-900/20 bg-white px-4 py-2 text-sm outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30 dark:border-white/20 dark:bg-navy-900"
             />
             <button
               type="button"
               onClick={() => senden(eingabe)}
               aria-label="Frage senden"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-850 text-white transition hover:bg-navy-800"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-850 text-white transition hover:bg-navy-950"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -258,7 +258,7 @@ export default function HilfeChat() {
         onClick={() => (offen ? schliessen() : setOffen(true))}
         aria-expanded={offen}
         aria-label={offen ? "Hilfe-Assistent schließen" : "Hilfe-Assistent öffnen"}
-        className={`fixed right-4 z-40 flex min-h-11 items-center gap-2 rounded-full bg-navy-850 py-3 pr-5 pl-4 text-sm font-bold text-white shadow-xl transition hover:bg-navy-800 ${knopfAbstand}`}
+        className={`nicht-drucken fixed right-4 z-40 flex min-h-11 items-center gap-2 rounded-lg border border-white/60 bg-navy-850 px-3 py-3 text-sm font-bold text-white shadow-xl sm:pr-5 sm:pl-4 transition hover:bg-navy-950 ${knopfAbstand}`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path
@@ -268,7 +268,7 @@ export default function HilfeChat() {
           />
           <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" strokeLinecap="round" strokeWidth="2.6" />
         </svg>
-        Hilfe
+        <span className="hidden sm:inline">Hilfe</span>
       </button>
     </>
   );

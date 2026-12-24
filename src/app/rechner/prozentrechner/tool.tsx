@@ -111,7 +111,8 @@ export default function ProzentTool() {
   }, [mode, p, g, w, preis, rabatt, art]);
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <label className="block">
         <span className="text-sm font-semibold">Was möchten Sie berechnen?</span>
         <select
@@ -167,18 +168,22 @@ export default function ProzentTool() {
         )}
       </div>
 
-      <div className="mt-6 rounded-2xl bg-navy-900 p-5 text-white dark:bg-navy-950" aria-live="polite">
-        <p className="text-sm text-white/75">Ergebnis</p>
+      </div>
+
+      <div className="slip">
+      <div className="slip-kopf" aria-live="polite">
+        <p className="text-sm font-semibold">Ergebnis</p>
         {/*
           key an den berechneten Werten: React baut diese Zeilen bei jeder
           Änderung neu auf, damit Rechenweg und Ergebnis nie hinter den
           Eingaben zurückbleiben (live beobachteter Anzeigefehler).
         */}
-        <p key={`text-${out.text}`} className="mt-1 text-2xl font-extrabold text-[#B3CFE5] sm:text-3xl">{out.text}</p>
-        <p key={`steps-${out.steps}`} className="mt-2 text-sm text-white/70">Rechenweg: {out.steps}</p>
+        <p key={`text-${out.text}`} className="slip-wert num slip-wert-lang"><mark>{out.text}</mark></p>
+        <p key={`steps-${out.steps}`} className="mt-2 text-sm text-navy-900/75 dark:text-white/75">Rechenweg: {out.steps}</p>
         {"warn" in out && out.warn && (
-          <p className="mt-2 rounded-lg bg-red-500/20 px-3 py-2 text-sm font-semibold text-red-200">{out.warn}</p>
+          <p className="mt-2 rounded-lg bg-red-500/10 px-3 py-2 text-sm font-semibold text-red-800 dark:text-red-200">{out.warn}</p>
         )}
+      </div>
       </div>
     </div>
   );

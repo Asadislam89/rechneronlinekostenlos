@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumb, NewsStyleCard } from "@/components/CalcShell";
+import { Breadcrumb, RechnerListe } from "@/components/CalcShell";
 import { CALCULATORS, CATEGORIES, SITE, categorySlug, socialMeta } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function Page() {
       <Breadcrumb
         items={[{ label: "Startseite", href: "/" }, { label: "Kategorien" }]}
       />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Rechner nach Kategorien</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Rechner nach Kategorien</h1>
       <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-900/75 dark:text-white/75">
         Unsere Rechner sind nach Themen sortiert — vom Gehalt über Steuern bis
         zur Alltagsmathematik. Manche Rechner stehen in zwei Kategorien.
@@ -35,10 +35,8 @@ export default function Page() {
                 </span>
               </h2>
               <p className="mt-1 text-sm text-navy-900/75 dark:text-white/75">{cat.description}</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {calcs.map((c) => (
-                  <NewsStyleCard key={c.slug} calc={c} />
-                ))}
+              <div className="mt-4 border-t-2 border-navy-850 dark:border-gold-400 [&_ul]:gap-x-14 [&_li]:break-inside-avoid lg:[&_ul]:columns-2">
+                <RechnerListe rechner={calcs} />
               </div>
             </section>
           );

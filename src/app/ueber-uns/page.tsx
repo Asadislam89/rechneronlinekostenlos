@@ -17,7 +17,7 @@ export default function Page() {
       <Breadcrumb
         items={[{ label: "Startseite", href: "/" }, { label: "Über uns" }]}
       />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Über uns</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Über uns</h1>
       <p className="mt-4 text-base leading-relaxed text-navy-900/80 dark:text-white/80">
         RechnerOnlineKostenlos ist eine Sammlung kostenloser Online-Rechner für
         den Alltag: vom Brutto-Netto-Rechner über den Prozentrechner bis zum

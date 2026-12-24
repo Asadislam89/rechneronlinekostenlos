@@ -130,7 +130,8 @@ export default function RentenTool() {
   const r = out.r;
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
           label="Geburtsjahr"
@@ -161,7 +162,7 @@ export default function RentenTool() {
           onChange={setEpStr}
           suffix="EP"
         />
-        <label className="flex items-end gap-2 pb-2.5">
+        <label className="flex items-start gap-2.5 sm:col-span-2">
           <input
             type="checkbox"
             checked={kinderlos}
@@ -175,15 +176,18 @@ export default function RentenTool() {
         </label>
       </div>
 
+      </div>
+
+      <div className="slip">
       <div
-        className="mt-6 rounded-2xl bg-navy-900 p-5 text-white dark:bg-navy-950"
+        className="slip-kopf"
         aria-live="polite"
       >
         {out.fehler || !r ? (
-          <p className="text-sm font-semibold text-white">{out.fehler}</p>
+          <p className="text-sm font-semibold">{out.fehler}</p>
         ) : (
           <>
-            <p className="text-sm text-white/75">
+            <p className="text-sm font-semibold">
               Geschätzte Bruttorente mit {fmtNum(parseDE(wunschalterStr), 0)} Jahren
             </p>
             {/*
@@ -193,11 +197,9 @@ export default function RentenTool() {
             */}
             <p
               key={`text-${out.text}`}
-              className="mt-1 text-2xl font-extrabold text-[#B3CFE5] sm:text-3xl"
-            >
-              {out.text}
-            </p>
-            <p key={`steps-${out.steps}`} className="mt-2 text-sm text-white/70">
+              className="slip-wert num slip-wert-lang"
+            ><mark>{out.text}</mark></p>
+            <p key={`steps-${out.steps}`} className="mt-2 text-sm text-navy-900/75 dark:text-white/75">
               Rechenweg: {out.steps}
             </p>
           </>
@@ -205,9 +207,9 @@ export default function RentenTool() {
       </div>
 
       {r && (
-        <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10">
+        <div className="mt-5">
           <h2 className="text-lg font-bold">Aufschlüsselung</h2>
-          <table className="mt-3 w-full text-sm">
+          <table className="slip-tab num mt-3 w-full text-sm">
             <tbody>
               {row("Regelaltersgrenze für Ihr Geburtsjahr", alterText(r.regelaltersgrenzeMonate))}
               {row("Entgeltpunkte pro Beitragsjahr", fmtNum(r.epProJahr, 4))}
@@ -274,6 +276,7 @@ export default function RentenTool() {
           </p>
         </div>
       )}
+      </div>
     </div>
   );
 }

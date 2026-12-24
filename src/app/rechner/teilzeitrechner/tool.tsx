@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FehlerBox } from "@/components/GatedCalcShell";
+import { FehlerBox, SlipTitel } from "@/components/GatedCalcShell";
 import { ersterFehler, fmtEUR, fmtNum, parseZahl, teilzeit, type Steuerklasse, type TeilzeitBetragResult } from "@/lib/calc";
 
 const KLASSEN: { value: Steuerklasse; label: string }[] = [
@@ -48,12 +48,12 @@ export default function TeilzeitTool() {
   );
 
   const spalte = (titel: string, std: number, r: TeilzeitBetragResult) => (
-    <div className="rounded-2xl border border-navy-900/10 bg-[#EAF2FA] p-4 dark:border-white/10 dark:bg-white/5">
-      <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-gold-600 dark:text-gold-400">
+    <div className="rounded-2xl border border-navy-900/10 bg-navy-900/5 p-3.5 dark:border-white/10 dark:bg-white/5">
+      <h3 className="text-sm font-bold text-gold-600 dark:text-gold-400">
         {titel} · {fmtNum(std, std % 1 === 0 ? 0 : 1)} Std./Woche
       </h3>
-      <p className="num mt-2 text-2xl font-extrabold">{fmtEUR(r.netto)} € netto</p>
-      <table className="num mt-3 w-full text-sm">
+      <p className="num mt-2 text-2xl font-bold">{fmtEUR(r.netto)} € netto</p>
+      <table className="slip-tab num mt-3 w-full text-sm">
         <tbody>
           <tr><td className="py-1 pr-2">Brutto / Monat</td><td className="py-1 text-right font-semibold">{fmtEUR(r.brutto)} €</td></tr>
           <tr><td className="py-1 pr-2">− Sozialabgaben (Arbeitnehmer)</td><td className="py-1 text-right">− {fmtEUR(r.svArbeitnehmer)} €</td></tr>
@@ -79,14 +79,15 @@ export default function TeilzeitTool() {
   );
 
   return (
-    <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-navy-850">
+    <div className="tool">
+      <div className="tool-form">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <span className="text-sm font-semibold">Rechenjahr</span>
           <div className="mt-1.5 flex gap-2" role="group" aria-label="Rechenjahr">
             {([2026, 2027] as const).map((j) => (
               <button key={j} type="button" onClick={() => setJahr(j)} aria-pressed={jahr === j}
-                className={jahr === j ? "rounded-xl bg-[#1A3D63] px-5 py-2.5 font-bold text-white" : "rounded-xl border border-navy-900/20 px-5 py-2.5 font-semibold dark:border-white/20"}>
+                className={jahr === j ? "rounded-xl bg-navy-850 px-5 py-2.5 font-bold text-white" : "rounded-xl border border-navy-900/20 px-5 py-2.5 font-semibold dark:border-white/20"}>
                 {j}{j === 2027 ? " (Vorschau)" : ""}
               </button>
             ))}
@@ -125,13 +126,16 @@ export default function TeilzeitTool() {
             <option value={9}>9 % (übrige Bundesländer)</option>
           </select>
         </label>
-        <label className="flex items-end gap-2.5 pb-1">
+        <label className="flex items-start gap-2.5 sm:col-span-2">
           <input type="checkbox" checked={kinderlos} onChange={(e) => setKinderlos(e.target.checked)} className="h-5 w-5 shrink-0 accent-gold-500" />
           <span className="text-sm font-semibold">Kinderlos und über 23 Jahre alt (Pflege-Zuschlag +{jahr === 2027 ? "0,9" : "0,6"} %)</span>
         </label>
       </div>
 
-      <div className="mt-6 border-t border-navy-900/10 pt-5 dark:border-white/10" aria-live="polite">
+      </div>
+
+      <div className="slip" aria-live="polite">
+        <SlipTitel name="Lohnzettel" zusatz={`Vollzeit und Teilzeit`} />
         {fehler ? <FehlerBox fehler={fehler} /> : !result ? (
           <FehlerBox fehler="Bitte gültige Werte eingeben: Brutto über 0 € und Teilzeitstunden höchstens so viele wie Vollzeitstunden." />
         ) : (

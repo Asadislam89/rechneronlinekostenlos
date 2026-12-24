@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: "Startseite", href: "/" }, { label: "Rechner einbinden" }]} />
-      <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Rechner auf Ihrer Website einbinden</h1>
+      <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Rechner auf Ihrer Website einbinden</h1>
       <p className="mt-4 text-base leading-relaxed text-navy-900/80 dark:text-white/80">
         Sie können ausgewählte Rechner von RechnerOnlineKostenlos kostenlos auf
         Ihrer eigenen Website einbinden. Kopieren Sie dazu den Code unter dem
