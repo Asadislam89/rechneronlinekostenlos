@@ -46,10 +46,10 @@ const MELDUNGEN: NewsItem[] = [
     rubrik: "Sozialversicherung",
     zahl: "4,5 %",
     titel: "Pflegeversicherung 2027: Kinderlose zahlen 4,5 %",
-    text: "Der Bundesrat hat die Pflegereform gebilligt: Ab 1. Januar 2027 steigt der Beitragszuschlag für Kinderlose auf 0,9 %, insgesamt 4,5 % des Bruttoeinkommens. Die Beitragsbemessungsgrenze der Pflegeversicherung steigt auf 6.375 € im Monat. Unser Rechner nutzt noch die Werte für 2026.",
-    quelle: "BundesratKOMPAKT — Pflegereform (1071. Sitzung, TOP 50)",
-    quelleUrl: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/50.html",
-    datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",
+    text: "Das Pflegeneuordnungsgesetz ist verkündet (BGBl. 2026 I Nr. 438 vom 30.12.2026): Ab 1. Januar 2027 steigt der Beitragszuschlag für Kinderlose auf 0,9 %, insgesamt 4,5 % des Bruttoeinkommens. Die Beitragsbemessungsgrenze der Pflegeversicherung steigt auf 6.375 € im Monat.",
+    quelle: "recht.bund.de — Pflegeneuordnungsgesetz (BGBl. 2026 I Nr. 438)",
+    quelleUrl: "https://www.recht.bund.de/bgbl/1/2026/438/VO.html",
+    datum: "Gilt ab 01.01.2027 · Stand: 30.12.2026",
     jahr: "2027",
     rechner: { label: "Brutto-Netto-Rechner öffnen", href: "/rechner/brutto-netto-rechner" },
   },
@@ -77,7 +77,7 @@ export function NewsSection() {
           Aktuelles zu Lohn, Rente &amp; Steuern
         </h2>
         <span className="rounded-lg bg-[#DCE8DC] px-2.5 py-1 text-xs font-bold text-navy-900 dark:bg-white/10 dark:text-white">
-          Stand: 21. Dezember 2026
+          Stand: 30. Dezember 2026
         </span>
       </div>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-900/75 dark:text-white/75">

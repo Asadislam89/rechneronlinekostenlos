@@ -155,8 +155,8 @@ export type Rechenjahr = 2026 | 2027;
  * BBG RV/AV 8.850 €, KV/PV 6.375 € (BGBl. 2026 I Nr. 387, verkündet);
  * Pflege 3,6 %, Kinderlosenzuschlag 0,9 % (gesamt 4,5 %), Sachsen
  * AN-Anteil 2,3 % (kinderlos 3,2 %), Kinderabschlag 0,25 % je Kind
- * ab dem 2. — Bundesrat 18.12.2026 gebilligt, Verkündung noch
- * ausstehend (AOK/TK Beitragstabellen 2027). Zusatzbeitrag 2,9 %
+ * ab dem 2. — verkündet BGBl. 2026 I Nr. 438 vom 30.12.2026
+ * (AOK/TK Beitragstabellen 2027). Zusatzbeitrag 2,9 %
  * (BMG 30.10.2026). Mindestlohn 14,60 €, Minijob-Grenze 633 €
  * (MiLoV5 / Minijob-Zentrale). Lohnsteuer: PAP 2027 amtlich noch
  * nicht bekannt — Übergangsregelung BMF 04.12.2026, daher PAP 2026
@@ -1020,7 +1020,7 @@ export function alg1(bruttoMonat: number, klasse: Steuerklasse, mitKind: boolean
  * (5.812,50 €/30 = 193,75 € 2026; 6.375 €/30 = 212,50 € 2027).
  * Abzüge aus dem Krankengeld: RV 9,3 %, AV 1,3 %, PV 1,8 %
  * (Abschlag 0,25 Punkte je Kind ab dem 2., max. 4), Kinderlosen-
- * zuschlag 0,6 % (2026) / 0,9 % (2027, gebilligt) aus 80 % des
+ * zuschlag 0,6 % (2026) / 0,9 % (2027, verkündet BGBl. 2026 I Nr. 438) aus 80 % des
  * begrenzten Regelentgelts. Kein KV-Beitrag (§ 224 SGB V).
  * Monat = 30 Kalendertage. Modell: festes Monatsgehalt.
  */

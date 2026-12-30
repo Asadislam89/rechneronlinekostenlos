@@ -18,7 +18,7 @@ export default function Page() {
     tool={<Tool />}
     formel={<>
       <p><strong>Krankengeld = 70 % des Regelentgelts, höchstens 90 % des Nettoarbeitsentgelts</strong> und höchstens das kalendertägliche Netto (§ 47 Abs. 1 SGB V). Das Regelentgelt ist Ihr regelmäßiges beitragspflichtiges Entgelt, gedeckelt an der kalendertäglichen Beitragsbemessungsgrenze: 193,75 € pro Tag 2026 (5.812,50 € ÷ 30), 212,50 € ab 2027.</p>
-      <p>Vom Brutto-Krankengeld gehen Ihre Anteile ab: Rentenversicherung 9,3 %, Arbeitslosenversicherung 1,3 % und Pflegeversicherung 1,8 % (Abschlag 0,25 Punkte je Kind ab dem zweiten). Kinderlose ab 23 zahlen den Zuschlag 0,6 % (2027: 0,9 %, gebilligt) aus 80 % des begrenzten Regelentgelts. Krankenversicherungsbeitrag fällt nicht an (§ 224 SGB V). Ein Monat zählt 30 Kalendertage.</p>
+      <p>Vom Brutto-Krankengeld gehen Ihre Anteile ab: Rentenversicherung 9,3 %, Arbeitslosenversicherung 1,3 % und Pflegeversicherung 1,8 % (Abschlag 0,25 Punkte je Kind ab dem zweiten). Kinderlose ab 23 zahlen den Zuschlag 0,6 % (2027: 0,9 %, verkündet, BGBl. 2026 I Nr. 438) aus 80 % des begrenzten Regelentgelts. Krankenversicherungsbeitrag fällt nicht an (§ 224 SGB V). Ein Monat zählt 30 Kalendertage.</p>
       <p>Modell für festes Monatsgehalt ohne Einmalzahlungen. Verbindlich rechnet Ihre Krankenkasse aus dem Bemessungszeitraum.</p>
     </>}
     beispiel={<ol className="list-decimal space-y-2 pl-5">

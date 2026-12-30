@@ -71,7 +71,7 @@ export default function BruttoNettoTool() {
           {jahr === 2027 && (
             <p className="mt-2 text-xs text-navy-900/75 dark:text-white/75">
               Vorschau 2027: Sozialabgaben mit den Werten 2027 (BBG 8.850 € / 6.375 €,
-              Pflege kinderlos 4,5 % — Bundesrat gebilligt, Verkündung ausstehend).
+              Pflege kinderlos 4,5 % — verkündet, BGBl. 2026 I Nr. 438 vom 30.12.2026).
               Lohnsteuer nach Übergangsregelung noch nach PAP 2026.
             </p>
           )}

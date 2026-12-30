@@ -51,7 +51,7 @@ export default function Tool() {
         </>)}
         <p className="mt-4 text-xs leading-relaxed text-navy-900/75 dark:text-white/75">
           Kein Krankenversicherungsbeitrag auf Krankengeld (§ 224 SGB V). Einmalzahlungen und
-          Stundenlohn-Fälle sind nicht eingerechnet. {jahr === 2027 ? "2027: PV-Zuschlag 0,9 % gebilligt, Verkündung ausstehend — Vorschau. " : ""}
+          Stundenlohn-Fälle sind nicht eingerechnet. {jahr === 2027 ? "2027: PV-Zuschlag 0,9 % verkündet (BGBl. 2026 I Nr. 438 vom 30.12.2026). " : ""}
           Verbindlich rechnet Ihre Krankenkasse. Unverbindliche Berechnung, keine Steuer- oder Rechtsberatung.
         </p>
       </div>
