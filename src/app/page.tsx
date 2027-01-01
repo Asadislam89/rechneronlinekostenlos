@@ -93,7 +93,7 @@ export default function Home() {
       <HomeJsonLd />
       {/* Kopfbereich: echter Mini-Rechner, das Ergebnis ist ein Lohnzettel */}
       <LohnzettelHero
-        intro={`${CALCULATORS.length === 16 ? "Sechzehn" : CALCULATORS.length} kostenlose Rechner für Gehalt, Steuern, Rente und Alltag. Mit den amtlichen Werten für 2026 und Vorschau 2027. Ohne Anmeldung, ohne Tracking.`}
+        intro={`${CALCULATORS.length === 16 ? "Sechzehn" : CALCULATORS.length} kostenlose Rechner für Gehalt, Steuern, Rente und Alltag. Mit den amtlichen Werten für 2026 und 2027. Ohne Anmeldung, ohne Tracking.`}
       />
 
       <section className="mx-auto max-w-7xl px-4 pb-6 pt-14 sm:px-6 lg:px-8" aria-labelledby="beliebt-titel">

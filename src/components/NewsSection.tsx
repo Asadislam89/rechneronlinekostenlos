@@ -35,7 +35,7 @@ const MELDUNGEN: NewsItem[] = [
     rubrik: "Sozialversicherung",
     zahl: "8.850 €",
     titel: "Beitragsbemessungsgrenzen 2027 verkündet: 8.850 € und 6.375 €",
-    text: "Die neuen Beitragsbemessungsgrenzen für 2027 sind im Bundesgesetzblatt veröffentlicht (BGBl. 2026 I Nr. 387). Ab 1. Januar 2027 zählen Einkommen bis 8.850 € in der Renten- und bis 6.375 € in der Krankenversicherung. Der durchschnittliche Zusatzbeitrag bleibt bei 2,9 %. Unser Rechner nutzt noch die Werte für 2026.",
+    text: "Die neuen Beitragsbemessungsgrenzen für 2027 sind im Bundesgesetzblatt veröffentlicht (BGBl. 2026 I Nr. 387). Ab 1. Januar 2027 zählen Einkommen bis 8.850 € in der Renten- und bis 6.375 € in der Krankenversicherung. Der durchschnittliche Zusatzbeitrag bleibt bei 2,9 %. Die Werte 2027 sind im Rechner wählbar.",
     quelle: "recht.bund.de — Sozialversicherungsrechengrößen-Verordnung 2027 (BGBl. 2026 I Nr. 387)",
     quelleUrl: "https://www.recht.bund.de/bgbl/1/2026/387/VO.html",
     datum: "Gilt ab 01.01.2027 · Stand: 21.12.2026",

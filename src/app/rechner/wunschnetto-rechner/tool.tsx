@@ -63,13 +63,13 @@ export default function WunschnettoTool() {
             {([2026, 2027] as const).map((j) => (
               <button key={j} type="button" onClick={() => setJahr(j)} aria-pressed={jahr === j}
                 className={jahr === j ? "rounded-xl bg-navy-850 px-5 py-2.5 font-bold text-white" : "rounded-xl border border-navy-900/20 px-5 py-2.5 font-semibold dark:border-white/20"}>
-                {j}{j === 2027 ? " (Vorschau)" : ""}
+                {j}
               </button>
             ))}
           </div>
           {jahr === 2027 && (
             <p className="mt-2 text-xs text-navy-900/75 dark:text-white/75">
-              Vorschau 2027: Sozialabgaben mit den Werten 2027 (BBG 8.850 € / 6.375 €,
+              2027: Sozialabgaben mit den Werten 2027 (BBG 8.850 € / 6.375 €,
               Pflege kinderlos 4,5 % — verkündet, BGBl. 2026 I Nr. 438 vom 30.12.2026).
               Lohnsteuer nach Übergangsregelung noch nach PAP 2026.
             </p>

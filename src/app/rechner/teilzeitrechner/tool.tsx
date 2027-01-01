@@ -88,13 +88,13 @@ export default function TeilzeitTool() {
             {([2026, 2027] as const).map((j) => (
               <button key={j} type="button" onClick={() => setJahr(j)} aria-pressed={jahr === j}
                 className={jahr === j ? "rounded-xl bg-navy-850 px-5 py-2.5 font-bold text-white" : "rounded-xl border border-navy-900/20 px-5 py-2.5 font-semibold dark:border-white/20"}>
-                {j}{j === 2027 ? " (Vorschau)" : ""}
+                {j}
               </button>
             ))}
           </div>
           {jahr === 2027 && (
             <p className="mt-2 text-xs text-navy-900/75 dark:text-white/75">
-              Vorschau 2027: Minijob-Grenze 633 €, Sozialabgaben-Werte 2027. Lohnsteuer nach
+              2027: Minijob-Grenze 633 €, Sozialabgaben-Werte 2027. Lohnsteuer nach
               Übergangsregelung noch nach PAP 2026, Midijob-Faktor F 0,6619 als Vorschau (BMAS-Bekanntgabe ausstehend)
               (amtliche Bekanntgabe durch das BMAS steht noch aus).
             </p>
